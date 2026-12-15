@@ -8917,11 +8917,34 @@ function createServiceContext(kit, storage, getOrigin, options) {
 var ZH_LOCALE_RE = /^zh(?:[-_.]|$)/i;
 var EN_LOCALE_RE = /^en(?:[-_.]|$)/i;
 var DOMESTIC_TIME_ZONE = /^(Asia\/(Shanghai|Chongqing|Chungking|Harbin|Urumqi|Beijing)|PRC)$/i;
-function parseAppleLanguages(output2) {
-  const match = /^\(\s*(?:"([^"]+)"|([^\s,)]+))/m.exec(output2);
-  return match?.[1] ?? match?.[2] ?? "";
-}
 var posixLocale = (env2) => (env2.LC_ALL || env2.LC_MESSAGES || env2.LANG || "").trim();
+var hasZh = (locales) => locales.some((l) => ZH_LOCALE_RE.test(l.trim()));
+function parseAppleLanguageList(output2) {
+  const body = /^\s*\(([\s\S]*?)\)\s*$/.exec(output2)?.[1];
+  if (!body)
+    return [];
+  const list2 = [];
+  const re = /"([^"]+)"|([^\s,)]+)/g;
+  let m;
+  while ((m = re.exec(body)) !== null) {
+    const val = (m[1] ?? m[2] ?? "").trim();
+    if (val)
+      list2.push(val);
+  }
+  return list2;
+}
+function parseWindowsLanguages(output2) {
+  const raw = /Languages\s+REG_\w+\s+(.+)/i.exec(output2)?.[1];
+  if (!raw)
+    return [];
+  return raw.split(/\\0|\0|[\s,;]+/).map((s) => s.trim()).filter(Boolean);
+}
+function hasZhPosixEnv(envMap) {
+  const langList = (envMap.LANGUAGE || "").split(":").map((s) => s.trim()).filter(Boolean);
+  if (hasZh(langList))
+    return true;
+  return ZH_LOCALE_RE.test(posixLocale(envMap));
+}
 function systemLocaleProbe() {
   let timeZone = "";
   let intlLocale = "";
@@ -8947,25 +8970,40 @@ function resolveOsLocale(kit, probe) {
     return "en";
   if (DOMESTIC_TIME_ZONE.test(probe.timeZone))
     return "zh";
-  let language = "";
   if (probe.platform === "darwin") {
     try {
-      language = parseAppleLanguages(probe.run("defaults", ["read", "-g", "AppleLanguages"]));
+      const output2 = probe.run("defaults", ["read", "-g", "AppleLanguages"]);
+      return hasZh(parseAppleLanguageList(output2)) ? "zh" : "en";
     } catch {
-      language = posixLocale(probe.env);
+      return hasZhPosixEnv(probe.env) ? "zh" : "en";
     }
-  } else if (probe.platform === "win32") {
+  }
+  if (probe.platform === "win32") {
+    let foundAny = false;
+    try {
+      const langs = parseWindowsLanguages(probe.run("reg", ["query", "HKCU\\Control Panel\\International\\User Profile", "/v", "Languages"]));
+      if (langs.length > 0) {
+        foundAny = true;
+        if (hasZh(langs))
+          return "zh";
+      }
+    } catch {
+    }
     try {
       const output2 = probe.run("reg", ["query", "HKCU\\Control Panel\\International", "/v", "LocaleName"]);
-      language = /LocaleName\s+REG_\w+\s+(\S+)/i.exec(output2)?.[1] ?? "";
+      const localeName = /LocaleName\s+REG_\w+\s+(\S+)/i.exec(output2)?.[1] ?? "";
+      if (localeName) {
+        foundAny = true;
+        if (ZH_LOCALE_RE.test(localeName))
+          return "zh";
+      }
     } catch {
     }
-    if (!language)
-      language = probe.intlLocale;
-  } else {
-    language = posixLocale(probe.env);
+    if (foundAny)
+      return "en";
+    return ZH_LOCALE_RE.test(probe.intlLocale) ? "zh" : "en";
   }
-  return ZH_LOCALE_RE.test(language) ? "zh" : "en";
+  return hasZhPosixEnv(probe.env) ? "zh" : "en";
 }
 function detectOsLocale(kit) {
   const explicit = (process.env[env(kit, "LOCALE")] || "").trim();
@@ -9745,7 +9783,7 @@ async function mustPayFirst(ctx) {
   return ctx.current.trialUntil !== void 0 && ctx.current.trialUntil <= Date.now();
 }
 function usageTier(ctx) {
-  return ctx.current.pro ? "pro" : (ctx.current.trialUntil ?? 0) > Date.now() ? "trial" : "expired";
+  return ctx.current.pro ? ctx.current.trial ? "trial" : "pro" : (ctx.current.trialUntil ?? 0) > Date.now() ? "trial" : "expired";
 }
 function countForReview(ctx, event, count) {
   ctx.reviewCounting = ctx.reviewCounting.then(async () => {
@@ -11257,7 +11295,7 @@ data: ${JSON.stringify(shown)}
           return { item: null };
         const item = await promo.kit.next({
           form: binding.account === "restore" ? "inline" : formOf(body.form),
-          tier: state.pro ? "pro" : "trial",
+          tier: state.pro && !state.trial ? "pro" : "trial",
           completed: await promo.completed(binding, request),
           locale: promo.locale(),
           placement,
@@ -11439,7 +11477,7 @@ var import_node_path14 = require("node:path");
 // package.json
 var package_default = {
   name: "domcraft",
-  version: "0.1.3",
+  version: "0.1.5",
   private: true,
   type: "module",
   description: "AI slop UI linter & WCAG contrast: audit HTML, JSX, Vue and CSS with 12 local rules (purple gradients, neon glow, off-grid spacing), get contrast fixes, locate elements to file:line, apply 10 design system presets. No LLM calls.",
