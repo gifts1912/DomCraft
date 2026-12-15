@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 (2026-12-14)
+
+- DomCraft Pro is now a subscription: ¥3.9 / month in mainland China or $19.9 / year elsewhere, with a 7-day free trial for new subscribers. Cancel any time. Earlier one-time purchases remain valid forever. The trial without an account is gone.
+- Built-in example results can now be viewed without a subscription.
+
 ## 0.1.2 (2026-12-12)
 
 - The first paid command says the trial has started. Color fixes stay in the patch, both reserve buttons are found, and stylesheets over 512 KB name that limit.

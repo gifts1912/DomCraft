@@ -7265,7 +7265,7 @@ __export(cli_exports, {
 module.exports = __toCommonJS(cli_exports);
 var import_node_child_process3 = require("node:child_process");
 var import_node_fs16 = require("node:fs");
-var import_node_path19 = require("node:path");
+var import_node_path18 = require("node:path");
 var import_node_util2 = require("node:util");
 
 // ../../packages/kit-hosts/dist/types.js
@@ -9127,6 +9127,14 @@ function releaseEntitlement(origin, token) {
     signal: AbortSignal.timeout(5e3)
   });
 }
+function cancelSubscriptionRequest(origin, token) {
+  return fetch(origin + api("/billing/v1/subscription/cancel"), {
+    method: "POST",
+    headers: { authorization: "Bearer " + token },
+    redirect: "error",
+    signal: AbortSignal.timeout(15e3)
+  });
+}
 function telemetryRequest(origin, payload) {
   return fetch(origin + api("/billing/v1/telemetry"), {
     method: "POST",
@@ -9181,12 +9189,18 @@ function applyEntitlement(ctx, state) {
   const account = typeof state.account === "string" ? state.account.trim().slice(0, 64) : "";
   if (!connected && state.pending === true && ctx.current.connected)
     return;
+  const expiresAt = typeof state.expiresAt === "string" ? Date.parse(state.expiresAt) : NaN;
+  if (active && Number.isFinite(expiresAt))
+    ctx.subscription = { expiresAt, renews: state.renews === true, ...state.trial === true && { trial: true } };
+  else
+    delete ctx.subscription;
   update(ctx, active, connected, account);
 }
 function update(ctx, pro, connected = false, account, signInAgain = false) {
   const effectivePro = pro || Boolean(ctx.appleTx?.transactionId);
   const cleanAccount = (connected || signInAgain) && account ? account : void 0;
-  if (ctx.current.pro === effectivePro && Boolean(ctx.current.connected) === connected && ctx.current.account === cleanAccount && Boolean(ctx.current.signInAgain) === signInAgain)
+  const subscription = pro ? ctx.subscription : void 0;
+  if (ctx.current.pro === effectivePro && Boolean(ctx.current.connected) === connected && ctx.current.account === cleanAccount && Boolean(ctx.current.signInAgain) === signInAgain && ctx.current.expiresAt === subscription?.expiresAt && ctx.current.renews === subscription?.renews && Boolean(ctx.current.trial) === Boolean(subscription?.trial))
     return;
   ctx.current = {
     pro: effectivePro,
@@ -9194,6 +9208,7 @@ function update(ctx, pro, connected = false, account, signInAgain = false) {
     ...connected && { connected: true },
     ...cleanAccount && { account: cleanAccount },
     ...signInAgain && { signInAgain: true },
+    ...subscription && { expiresAt: subscription.expiresAt, renews: subscription.renews, ...subscription.trial && { trial: true } },
     ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn }
   };
   notify(ctx);
@@ -9715,7 +9730,7 @@ async function startTrial(ctx) {
     return;
   const trialUntil = trial.deadline;
   ctx.current = { ...ctx.current, trialUntil };
-  if (trial.startedNow)
+  if (trial.startedNow && trialUntil > Date.now())
     ctx.trialStartedNow = true;
   scheduleTrialExpiry(ctx, trialUntil);
 }
@@ -10017,6 +10032,35 @@ async function revokeApplePurchase(ctx, tx) {
   update(ctx, false, Boolean(ctx.current.connected), ctx.current.account);
   return ctx.current;
 }
+async function cancelSubscription(ctx) {
+  await hydrateSession(ctx);
+  let origin;
+  let token;
+  try {
+    ({ origin, token } = JSON.parse(await ctx.storage.read() ?? "{}"));
+  } catch {
+  }
+  if (typeof token !== "string" || origin !== billingOrigin(ctx.kit, ctx.getOrigin()))
+    return { ok: false, reason: "signedOut" };
+  try {
+    const res = await cancelSubscriptionRequest(origin, token);
+    if (res.status === 401)
+      return { ok: false, reason: "signedOut" };
+    if (res.status === 404)
+      return { ok: false, reason: "none" };
+    if (!res.ok)
+      return { ok: false, reason: "unavailable" };
+    const answer = await res.json().catch(() => null);
+    const expiresAt = typeof answer?.expiresAt === "string" ? Date.parse(answer.expiresAt) : NaN;
+    if (!Number.isFinite(expiresAt))
+      return { ok: false, reason: "unavailable" };
+    ctx.subscription = { expiresAt, renews: false, ...ctx.subscription?.trial && { trial: true } };
+    update(ctx, ctx.current.pro, Boolean(ctx.current.connected), ctx.current.account, Boolean(ctx.current.signInAgain));
+    return { ok: true, value: ctx.current };
+  } catch {
+    return { ok: false, reason: "unavailable" };
+  }
+}
 async function deactivate(ctx) {
   await hydrateSession(ctx);
   ctx.pendingAppleBind = void 0;
@@ -10206,6 +10250,72 @@ async function orderPro(ctx, localeHint) {
     return ordered;
   ctx.pendingCheckout = { ...flow, at: Date.now(), ...existingToken && { forToken: existingToken } };
   return { status: "needsPhone" };
+}
+
+// ../../packages/kit-node/dist/license/mcp-host.js
+var noted;
+function hostFromMcpClientName(name) {
+  const n = (name ?? "").trim().toLowerCase();
+  if (!n)
+    return void 0;
+  if (n.includes("antigravity"))
+    return "antigravity";
+  if (n.includes("cursor"))
+    return "cursor";
+  if (n.includes("codex"))
+    return "codex";
+  if (n.includes("windsurf"))
+    return "windsurf";
+  if (n.includes("qoder"))
+    return "qoder";
+  if (n.includes("trae"))
+    return "trae";
+  if (n.includes("workbuddy") || n.includes("work buddy"))
+    return "workbuddy";
+  if (n.includes("deepseek") || n.includes("dsh") || n.includes("harness"))
+    return "deepseek";
+  if (n.includes("visual studio code") || n.includes("vscode") || n.includes("vs code") || n.includes("vscodium"))
+    return "vscode";
+  if (/claude[\s_-]?code/.test(n))
+    return "claude-code";
+  if (n.includes("claude"))
+    return "claude";
+  return void 0;
+}
+function noteMcpClient(name) {
+  const host = hostFromMcpClientName(name);
+  if (host)
+    noted = host;
+}
+function notedMcpHost() {
+  return noted;
+}
+var UNRESOLVED = /* @__PURE__ */ new Set(["mcp", "mcp-app"]);
+function inferMcpSpawnHost() {
+  if (process.env.NODE_TEST_CONTEXT || process.env.VITEST || process.env.JEST_WORKER_ID)
+    return void 0;
+  const env2 = process.env;
+  if (env2.ANTIGRAVITY_CONFIG_DIR || env2.ANTIGRAVITY_AGENT)
+    return "antigravity";
+  if (env2.CLAUDECODE === "1" || env2.CLAUDE_PLUGIN_ROOT || env2.CLAUDE_CODE_ENTRYPOINT)
+    return "claude-code";
+  for (const key of Object.keys(env2)) {
+    if (key.startsWith("CURSOR_"))
+      return "cursor";
+  }
+  return void 0;
+}
+function refineTelemetryHost(host) {
+  if (!host || !UNRESOLVED.has(host))
+    return host;
+  return noted || inferMcpSpawnHost() || host;
+}
+function bindMcpClient(server) {
+  const prev = server.server.oninitialized;
+  server.server.oninitialized = () => {
+    noteMcpClient(server.server.getClientVersion?.()?.name);
+    prev?.();
+  };
 }
 
 // ../../packages/kit-node/dist/license/telemetry.js
@@ -10600,7 +10710,7 @@ async function sendPendingTelemetry(ctx) {
   ctx.pendingEvents.clear();
   const tier = usageTier(ctx);
   const os = process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "other";
-  const hostName = ctx.detectedHost || inferNodeHost(ctx.kit);
+  const hostName = refineTelemetryHost(ctx.detectedHost) || inferNodeHost(ctx.kit);
   await telemetryRequest(origin, {
     product: ctx.kit.config.id,
     installId: id,
@@ -10616,8 +10726,11 @@ async function sendPendingTelemetry(ctx) {
 function track(ctx, event, count = 1, hostHint) {
   if (ctx.disposed || !event || typeof event !== "string" || count <= 0)
     return;
-  if (hostHint)
-    ctx.detectedHost = hostHint;
+  const hinted = refineTelemetryHost(hostHint);
+  if (hinted)
+    ctx.detectedHost = hinted;
+  else
+    ctx.detectedHost = refineTelemetryHost(ctx.detectedHost) || ctx.detectedHost;
   if (!ctx.sentAppOpen && !PASSIVE_TELEMETRY_EVENTS.has(event)) {
     ctx.sentAppOpen = true;
     ctx.pendingEvents.set("app_open", (ctx.pendingEvents.get("app_open") ?? 0) + 1);
@@ -10671,7 +10784,7 @@ async function feedbackHeaders(ctx, origin, hostHint) {
   const token = await readStoredToken(ctx, origin);
   const installId = await (ctx.installIdPromise ??= localInstallId(ctx.kit).catch(() => void 0));
   const os = process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "other";
-  const hostName = hostHint || ctx.detectedHost || inferNodeHost(ctx.kit);
+  const hostName = refineTelemetryHost(hostHint) || refineTelemetryHost(ctx.detectedHost) || inferNodeHost(ctx.kit);
   const locale = clientLocale(ctx.kit);
   return {
     [ctx.kit.config.localeHeader]: locale,
@@ -10715,7 +10828,7 @@ function normalizeTicket(raw) {
   };
 }
 function storeReviewUrl(ctx, hostHint) {
-  const hostName = hostHint || ctx.detectedHost || inferNodeHost(ctx.kit);
+  const hostName = refineTelemetryHost(hostHint) || refineTelemetryHost(ctx.detectedHost) || inferNodeHost(ctx.kit);
   return productStoreReviewUrl(ctx.kit.config.id, hostName);
 }
 async function listFeedback(ctx, hostHint, live = false) {
@@ -10847,6 +10960,7 @@ function createLicenseKit(config3) {
         syncApplePurchase: (tx) => syncApplePurchase(ctx, tx),
         revokeApplePurchase: (tx) => revokeApplePurchase(ctx, tx)
       },
+      cancelSubscription: () => cancelSubscription(ctx),
       deactivate: () => deactivate(ctx),
       trialStartedNow: () => ctx.trialStartedNow === true,
       onChange(listener) {
@@ -10891,7 +11005,7 @@ var FEEDBACK_ITEM_REPLY = /^feedback\/(fb_[0-9a-f]{24,32})\/messages$/;
 var FEEDBACK_CATEGORIES = /* @__PURE__ */ new Set(["bug", "feature", "billing", "ux", "other"]);
 var PROMO_EVENTS = /* @__PURE__ */ new Set(["shown", "clicked", "dismissed", "dismissed_app", "opted_out"]);
 var GET_PATHS = /* @__PURE__ */ new Set(["state", "events", "feedback", "feedback-thread"]);
-var POST_PATHS = /* @__PURE__ */ new Set(["checkout", "order-pro", "phone-send", "phone-verify", "signout", "track", "feedback", "feedback-reply", "review-open"]);
+var POST_PATHS = /* @__PURE__ */ new Set(["checkout", "order-pro", "phone-send", "phone-verify", "signout", "subscription-cancel", "track", "feedback", "feedback-reply", "review-open"]);
 var PROMO_PATHS = /* @__PURE__ */ new Set(["promo", "promo-event", "promo-off"]);
 var Refusal = class extends Error {
   status;
@@ -10912,6 +11026,7 @@ function stateFields(state) {
     ...typeof state.account === "string" && { account: state.account },
     ...typeof state.lastSignIn === "string" && { lastSignIn: state.lastSignIn },
     ...state.signInAgain === true && { signInAgain: true },
+    ...typeof state.expiresAt === "number" && Number.isFinite(state.expiresAt) && { expiresAt: state.expiresAt, renews: state.renews === true, ...state.trial === true && { trial: true } },
     ...state.reviewPrompt === true && { reviewPrompt: true },
     ...(opens > 0 || edits > 0) && { usage: { opens, edits } }
   };
@@ -11082,6 +11197,13 @@ data: ${JSON.stringify(shown)}
         const result = await license.signInByPhone(text2(body.phone), text2(body.code), ...locale);
         const answer = result.ok ? { ok: true, value: await present(result.value, binding, request) } : { ok: false, reason: result.reason };
         return { result: answer };
+      }
+      case "subscription-cancel": {
+        const license = service(binding);
+        if (typeof license.cancelSubscription !== "function")
+          throw new Refusal(501, "not supported", { error: "not supported" });
+        const result = await license.cancelSubscription();
+        return { result: result.ok ? { ok: true, value: await present(result.value, binding, request) } : result };
       }
       case "signout": {
         const license = service(binding);
@@ -11257,6 +11379,59 @@ var import_node_fs11 = require("node:fs");
 var import_node_os5 = require("node:os");
 var import_node_path13 = require("node:path");
 
+// ../../packages/kit-node/dist/demo.js
+var import_node_crypto3 = require("node:crypto");
+function canonical(value) {
+  if (typeof value === "string")
+    return value.replace(/\r\n?/g, "\n");
+  if (Array.isArray(value))
+    return value.map((item) => item === void 0 ? null : canonical(item));
+  if (value && typeof value === "object") {
+    const out = {};
+    for (const key of Object.keys(value).sort()) {
+      const item = value[key];
+      if (item !== void 0)
+        out[key] = canonical(item);
+    }
+    return out;
+  }
+  return value;
+}
+function canonicalDemoJson(value) {
+  return JSON.stringify(canonical(value)) ?? "null";
+}
+function builtInDemos(demos, options = {}) {
+  const normalize = options.normalize ?? ((input2) => input2);
+  const digestOf = (input2) => (0, import_node_crypto3.createHash)("sha256").update(canonicalDemoJson(normalize(input2)), "utf8").digest();
+  const held = /* @__PURE__ */ new Map();
+  for (const [id, input2] of Object.entries(demos)) {
+    held.set(id, { json: JSON.stringify(input2), digest: digestOf(input2) });
+  }
+  const has = (id) => typeof id === "string" && held.has(id);
+  return {
+    ids: [...held.keys()],
+    has,
+    get(id) {
+      return has(id) ? JSON.parse(held.get(id).json) : void 0;
+    },
+    match(input2) {
+      if (input2 === void 0 || input2 === null)
+        return void 0;
+      let digest;
+      try {
+        digest = digestOf(input2);
+      } catch {
+        return void 0;
+      }
+      for (const [id, demo] of held) {
+        if ((0, import_node_crypto3.timingSafeEqual)(digest, demo.digest))
+          return id;
+      }
+      return void 0;
+    }
+  };
+}
+
 // src/product.ts
 var import_node_os6 = require("node:os");
 var import_node_path14 = require("node:path");
@@ -11264,7 +11439,7 @@ var import_node_path14 = require("node:path");
 // package.json
 var package_default = {
   name: "domcraft",
-  version: "0.1.2",
+  version: "0.1.3",
   private: true,
   type: "module",
   description: "AI slop UI linter & WCAG contrast: audit HTML, JSX, Vue and CSS with 12 local rules (purple gradients, neon glow, off-grid spacing), get contrast fixes, locate elements to file:line, apply 10 design system presets. No LLM calls.",
@@ -11314,7 +11489,7 @@ var product_default = {
   homeDir: ".domcraft",
   generated: "src/product.generated.ts",
   productId: "domcraft-pro",
-  trialDays: 7
+  trialDays: 0
 };
 
 // src/product.generated.ts
@@ -11323,9 +11498,12 @@ var PRODUCT_CONFIG = {
   entitlement: "domcraft.pro",
   appName: "DomCraft",
   homeDir: ".domcraft",
-  trialDays: 7
+  trialDays: 0,
+  billingPeriod: "month",
+  cardBillingPeriod: "year",
+  subscriptionTrialDays: 7
 };
-var PRICE = { zh: "\xA549.9", en: "$24.9", fen: 4990, cents: 2490 };
+var PRICE = { zh: "\xA53.9", en: "$19.9", fen: 390, cents: 1990 };
 
 // src/product.ts
 var config = PRODUCT_CONFIG;
@@ -11369,7 +11547,7 @@ function createAccount(product = PRODUCT) {
     return found;
   }
   function bind(hostHint, accountHint) {
-    const host = (hostHint || env2("HOST") || "browser").trim().toLowerCase() || "browser";
+    const host = (hostHint || env2("HOST") || notedMcpHost() || "browser").trim().toLowerCase() || "browser";
     const mode = accountHint === "restore" || RESTORE_ONLY_HOSTS.has(host) ? "restore" : "purchase";
     return { service: service(mode, host), account: mode, host };
   }
@@ -40962,7 +41140,6 @@ var ALL_PRESET_IDS = [
 
 // src/work.ts
 var import_node_fs14 = require("node:fs");
-var import_node_path17 = require("node:path");
 
 // src/core/component-locator.ts
 function fileExtension(filePath) {
@@ -42030,6 +42207,7 @@ function auditWorkspace(input2) {
             messageZh: `<${el.tag}> \u5185\u8054\u914D\u8272\u5BF9\u6BD4\u5EA6\u4EC5 ${ratio}:1\uFF0C\u672A\u8FBE WCAG ${required2}:1 \u6807\u51C6\u3002`,
             fix: `Set color to ${suggested}.${suggestedBackground ? ` Or keep the text color and use background ${suggestedBackground}.` : ""}`,
             fixZh: `\u5C06\u6587\u5B57\u989C\u8272\u4FEE\u6539\u4E3A ${suggested}\u3002${suggestedBackground ? `\u6216\u4FDD\u6301\u5B57\u8272\uFF0C\u628A\u80CC\u666F\u8272\u6539\u4E3A ${suggestedBackground}\u3002` : ""}`,
+            patchPreview: `color: ${suggested};`,
             contrast: pair
           });
         }
@@ -42650,6 +42828,12 @@ function generateDesignMd(options) {
     extracted
   };
 }
+function replaceQuotedProp(line, property, value, oldValue) {
+  const match = new RegExp(`(${escapeRegExp2(property)}\\s*:\\s*)(["'\`])([^"'\`]*)\\2`, "i").exec(line);
+  if (!match || match.index === void 0) return void 0;
+  if (oldValue && match[3].trim() !== oldValue.trim()) return void 0;
+  return `${line.slice(0, match.index)}${match[1]}${match[2]}${value}${match[2]}${line.slice(match.index + match[0].length)}`;
+}
 function escapeRegExp2(text3) {
   return text3.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -42703,6 +42887,7 @@ function tryFix(finding, audit, lines, extra) {
   const rule = workspace.cssRules.find((r) => r.file === finding.file && r.properties.some((p) => p.line === finding.line && p.col === finding.col));
   const decl = rule?.properties.find((p) => p.line === finding.line && p.col === finding.col);
   if (!rule && finding.ruleId === "AI_PURPLE_GRADIENT") return tryFixInlineGradient(finding, audit, lines, extra, workspace);
+  if (!rule && finding.ruleId === "WCAG_CONTRAST_LOW") return tryFixInlineContrast(finding, audit, lines, extra, workspace);
   if (!rule || !decl || !finding.patchPreview) return { reason: finding.fix };
   const vars = {};
   for (const r of workspace.cssRules) Object.assign(vars, r.customVarsDeclared);
@@ -42765,6 +42950,32 @@ function tryFix(finding, audit, lines, extra) {
     reason = problem ?? "the text would still fail WCAG contrast on the new background";
   }
   return { reason };
+}
+function tryFixInlineContrast(finding, audit, lines, extra, workspace) {
+  const suggested = finding.contrast?.suggestedForeground;
+  if (!suggested || !/^#[0-9a-fA-F]{3,8}$/.test(suggested)) return { reason: finding.fix };
+  const el = workspace.elements.find((e) => e.file === finding.file && e.line === finding.line && e.col === finding.col);
+  const old = el?.inlineStyles.color?.trim();
+  const fileLines = lines.get(finding.file);
+  if (!el || !old || !fileLines) return { reason: finding.fix };
+  let at = -1;
+  let distance = Number.POSITIVE_INFINITY;
+  fileLines.forEach((line, index) => {
+    if (replaceQuotedProp(line, "color", suggested, old) === void 0) return;
+    const next2 = Math.abs(index + 1 - finding.line);
+    if (next2 < distance) {
+      at = index;
+      distance = next2;
+    }
+  });
+  if (at < 0) return { reason: finding.fix };
+  const next = new Map([...lines].map(([file2, content]) => [file2, [...content]]));
+  const target = next.get(finding.file);
+  const replaced = replaceQuotedProp(target[at] ?? "", "color", suggested, old);
+  if (replaced === void 0 || replaced === target[at]) return { reason: finding.fix };
+  target[at] = replaced;
+  const problem = provenBetter(audit, auditWorkspace(joinFiles(next, extra)), finding);
+  return problem ? { reason: problem } : { lines: next };
 }
 function tryFixInlineGradient(finding, audit, lines, extra, workspace) {
   const el = workspace.elements.find((e) => e.file === finding.file && e.line === finding.line && e.col === finding.col);
@@ -42999,6 +43210,12 @@ ${/^(\s*)/.exec(line)?.[1] || "  "}${added}`;
     const content = lines.get(matchedEl.file);
     const lineNum = adj.line ?? matchedEl.line;
     const before = content[lineNum - 1] ?? "";
+    const quoted = replaceQuotedProp(before, property, adj.value, adj.oldValue);
+    if (quoted !== void 0 && quoted !== before) {
+      content[lineNum - 1] = quoted;
+      note(matchedEl.file, lineNum, adj.reason || `Set ${adj.property}: ${adj.value} on <${matchedEl.tag}>`);
+      continue;
+    }
     const styleAttrRe = /\bstyle\s*=\s*"([^"]*)"/;
     let after = before;
     if (styleAttrRe.test(before)) {
@@ -43063,6 +43280,87 @@ ${content[0] ?? ""}`;
   };
 }
 
+// src/core/index.ts
+var DEMO_BUNDLE = {
+  title: "SaaS Landing Hero & Pricing Card (AI-Slop Rescue Demo)",
+  titleZh: "SaaS \u843D\u5730\u9875\u9996\u5C4F\u4E0E\u5B9A\u4EF7\u5361\u7247\uFF08\u53BB AI \u5473\u7CBE\u4FEE\u793A\u4F8B\uFF09",
+  defaultQuery: ".hero-cta",
+  defaultPreset: "supabase-emerald",
+  files: [
+    {
+      path: "src/components/HeroSection.tsx",
+      content: `export function HeroSection() {
+  return (
+    <section className="hero-shell">
+      <div className="hero-card">
+        <h1 className="hero-title">\u{1F680} \u2728 Ship AI Apps 10x Faster</h1>
+        <p className="hero-subtitle">
+          Automate your entire workflow with next-gen intelligence.
+        </p>
+        <div className="hero-actions">
+          <button id="hero-cta" className="hero-cta">
+            Start Free Trial
+          </button>
+          <button className="icon-btn">
+            <svg viewBox="0 0 16 16" width="16" height="16" />
+          </button>
+        </div>
+        <img src="/preview.png" className="hero-shot" />
+      </div>
+    </section>
+  );
+}`
+    },
+    {
+      path: "src/styles/hero.css",
+      content: `.hero-shell {
+  background-color: #0f172a;
+  padding: 23px 19px;
+  font-family: "Inter", sans-serif;
+}
+
+.hero-card {
+  width: 520px;
+  background-color: #1e293b;
+  border-radius: 17px;
+  padding: 21px;
+  box-shadow: 0 0 32px rgba(168, 85, 247, 0.55), 0 0 64px rgba(99, 102, 241, 0.35);
+  z-index: 9999;
+}
+
+.hero-title {
+  color: #f8fafc;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 32px;
+  border-radius: 3px;
+}
+
+.hero-subtitle {
+  color: #475569;
+  background-color: #1e293b;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  border-radius: 5px;
+}
+
+.hero-cta {
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  color: #c7d2fe;
+  padding: 13px 19px;
+  border-radius: 11px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+}
+
+.icon-btn {
+  background-color: #111827;
+  color: #94a3b8;
+  border-radius: 7px;
+}`
+    }
+  ]
+};
+
 // src/core/workspace.ts
 var import_node_fs13 = require("node:fs");
 var import_node_path16 = require("node:path");
@@ -43124,13 +43422,25 @@ function collectWorkspaceFiles(repoPath, limit = MAX_WORKSPACE_FILES, skipped = 
 }
 
 // src/work.ts
-var TrialExpired = class extends Error {
+var ProRequired = class extends Error {
   constructor() {
-    super("trialExpired");
-    this.name = "TrialExpired";
+    super("proRequired");
+    this.name = "ProRequired";
   }
 };
-var TRIAL_ENDED_MCP = "The DomCraft trial has ended. Tell the user that, and stop. Do not work around it.";
+var PRICE_ZH = PRODUCT.sold?.price.zh ?? "\xA53.9";
+var PRICE_EN = PRODUCT.sold?.price.en ?? "$19.9";
+var PRO_REQUIRED = `DomCraft needs Pro: ${PRICE_ZH} / month in mainland China or ${PRICE_EN} / year elsewhere, with a 7-day free trial for new subscribers. Subscribe or sign in from the DomCraft Studio (domcraft serve --open).`;
+var PRO_REQUIRED_ZH = `DomCraft \u9700\u8981 Pro\uFF08${PRICE_ZH} / \u6708\uFF0C\u65B0\u7528\u6237\u514D\u8D39\u8BD5\u7528 7 \u5929\uFF09\u3002\u8BF7\u5728 DomCraft Studio \u91CC\u767B\u5F55\u6216\u5F00\u901A\u3002`;
+var PRO_REQUIRED_MCP = `${PRO_REQUIRED} Tell the user that, and stop. Do not work around it.`;
+function createDemo() {
+  const files = () => DEMO_BUNDLE.files.map((file2) => ({ ...file2 }));
+  return {
+    audit: () => auditWorkspace(files()),
+    locate: () => locateElements(files(), DEMO_BUNDLE.defaultQuery),
+    designMd: () => generateDesignMd({ files: files(), presetId: DEMO_BUNDLE.defaultPreset, projectName: PRODUCT.name })
+  };
+}
 var NoSource = class extends Error {
   /** 页面按它挑中英文说明。 */
   code;
@@ -43171,13 +43481,10 @@ function resolveFiles(input2, skipped = []) {
   if (collected.length === 0) throw new NoSource(`No UI source files (HTML, JSX/TSX, Vue, Svelte, CSS/SCSS) found in ${repoPath}. Pass files or another repoPath.`, "noUiFiles", repoPath);
   return collected;
 }
-function trialStarted(product = PRODUCT) {
-  return (0, import_node_fs14.existsSync)((0, import_node_path17.join)(productHome(product), "trial-start"));
-}
 function createDomCraft(account, host) {
   const ensure = async () => {
     if (account && !await account.allowed()) {
-      throw new TrialExpired();
+      throw new ProRequired();
     }
   };
   const track2 = (event, value = 1) => {
@@ -43188,6 +43495,7 @@ function createDomCraft(account, host) {
   };
   return {
     ensure,
+    demo: createDemo(),
     async audit(input2 = {}) {
       await ensure();
       const skipped = [];
@@ -43255,7 +43563,7 @@ var AdjustmentSchema = external_exports.object({
 function refused() {
   return {
     isError: true,
-    content: [{ type: "text", text: TRIAL_ENDED_MCP }]
+    content: [{ type: "text", text: PRO_REQUIRED_MCP }]
   };
 }
 function failed(text3) {
@@ -43265,6 +43573,7 @@ function createMcpServer(options = {}) {
   const product = options.product ?? PRODUCT;
   const account = options.account;
   const server = new McpServer({ name: product.slug, version: product.version });
+  bindMcpClient(server);
   const service = createDomCraft(account, options.host ?? "mcp");
   server.registerTool(
     "domcraft_audit",
@@ -43288,7 +43597,7 @@ function createMcpServer(options = {}) {
           structuredContent: result
         };
       } catch (error62) {
-        if (error62 instanceof TrialExpired) return refused();
+        if (error62 instanceof ProRequired) return refused();
         if (error62 instanceof NoSource) return failed(error62.message);
         throw error62;
       }
@@ -43314,7 +43623,7 @@ function createMcpServer(options = {}) {
           structuredContent: result
         };
       } catch (error62) {
-        if (error62 instanceof TrialExpired) return refused();
+        if (error62 instanceof ProRequired) return refused();
         if (error62 instanceof NoSource) return failed(error62.message);
         throw error62;
       }
@@ -43340,7 +43649,7 @@ function createMcpServer(options = {}) {
           structuredContent: result
         };
       } catch (error62) {
-        if (error62 instanceof TrialExpired) return refused();
+        if (error62 instanceof ProRequired) return refused();
         if (error62 instanceof NoSource) return failed(error62.message);
         throw error62;
       }
@@ -43367,7 +43676,7 @@ function createMcpServer(options = {}) {
           structuredContent: result
         };
       } catch (error62) {
-        if (error62 instanceof TrialExpired) return refused();
+        if (error62 instanceof ProRequired) return refused();
         if (error62 instanceof NoSource) return failed(error62.message);
         throw error62;
       }
@@ -43394,7 +43703,7 @@ function createMcpServer(options = {}) {
 // src/server.ts
 var import_node_fs15 = require("node:fs");
 var import_node_http = require("node:http");
-var import_node_path18 = require("node:path");
+var import_node_path17 = require("node:path");
 var PAGE_FILES = {
   "/": ["index.html", "text/html; charset=utf-8"],
   "/main.js": ["main.js", "text/javascript; charset=utf-8"],
@@ -43402,6 +43711,14 @@ var PAGE_FILES = {
 };
 var LOOPBACK_HOST2 = /^(?:127\.0\.0\.1|localhost|\[::1\])(?::[0-9]+)?$/;
 var MAX_BODY_BYTES = 2 * 1024 * 1024;
+var DEMOS = builtInDemos({ sample: DEMO_BUNDLE });
+var DEMO_PATHS = /* @__PURE__ */ new Set(["/api/audit", "/api/locate", "/api/design-system"]);
+function demoRequest(body, res) {
+  if (body.demo === void 0) return void 0;
+  if (DEMOS.has(body.demo)) return "demo";
+  sendJson(res, 400, { error: "unknownDemo" });
+  return "refused";
+}
 function sendJson(res, status, body) {
   res.writeHead(status, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
   res.end(JSON.stringify(body));
@@ -43442,7 +43759,7 @@ function completedCounter(file2) {
     read,
     add() {
       try {
-        (0, import_node_fs15.mkdirSync)((0, import_node_path18.dirname)(file2), { recursive: true });
+        (0, import_node_fs15.mkdirSync)((0, import_node_path17.dirname)(file2), { recursive: true });
         (0, import_node_fs15.writeFileSync)(file2, String(read() + 1));
       } catch {
       }
@@ -43460,7 +43777,7 @@ async function startServer(options) {
   const product = options.product ?? PRODUCT;
   const account = options.account;
   const domcraft = createDomCraft(account, options.host ?? "browser");
-  const completed = completedCounter((0, import_node_path18.join)(productHome(product), "completed"));
+  const completed = completedCounter((0, import_node_path17.join)(productHome(product), "completed"));
   const fallbackRepo = options.defaultRepoPath ?? "";
   const accountRoutes = account ? createAccountRoutes({
     resolve: (request) => account.bind(request.host, request.account),
@@ -43495,6 +43812,13 @@ async function startServer(options) {
         if (write) {
           const body = await readJson(req);
           if (!body) return sendJson(res, 400, { error: "invalid json" });
+          if (DEMO_PATHS.has(path)) {
+            const demo = demoRequest(body, res);
+            if (demo === "refused") return;
+            if (demo && path === "/api/audit") return sendJson(res, 200, domcraft.demo.audit());
+            if (demo && path === "/api/locate") return sendJson(res, 200, domcraft.demo.locate());
+            if (demo) return sendJson(res, 200, domcraft.demo.designMd());
+          }
           const files = parseSourceFiles(body.files);
           const repoPath = typeof body.repoPath === "string" && body.repoPath.trim() ? body.repoPath.trim() : fallbackRepo || void 0;
           try {
@@ -43528,8 +43852,8 @@ async function startServer(options) {
               return sendJson(res, 200, result);
             }
           } catch (error62) {
-            if (error62 instanceof TrialExpired) {
-              return sendJson(res, 402, { error: "trialExpired" });
+            if (error62 instanceof ProRequired) {
+              return sendJson(res, 402, { error: "proRequired" });
             }
             if (error62 instanceof NoSource) return sendJson(res, 400, { error: error62.message, code: error62.code, detail: error62.detail });
             throw error62;
@@ -43539,8 +43863,8 @@ async function startServer(options) {
       }
       const page = req.method === "GET" ? PAGE_FILES[path] : void 0;
       if (page) {
-        const file2 = (0, import_node_path18.resolve)(options.webDir, page[0]);
-        if (file2.startsWith((0, import_node_path18.resolve)(options.webDir)) && (0, import_node_fs15.existsSync)(file2)) {
+        const file2 = (0, import_node_path17.resolve)(options.webDir, page[0]);
+        if (file2.startsWith((0, import_node_path17.resolve)(options.webDir)) && (0, import_node_fs15.existsSync)(file2)) {
           res.writeHead(200, { "content-type": page[1], "cache-control": "no-store" });
           return void res.end((0, import_node_fs15.readFileSync)(file2));
         }
@@ -43581,14 +43905,14 @@ Usage: ${PRODUCT.slug} <mcp|serve|audit|locate|design-md|install|uninstall|versi
 `;
 function programDir() {
   const entry2 = process.argv[1] ? (0, import_node_fs16.realpathSync)(process.argv[1]) : "";
-  if (entry2.endsWith(`${PRODUCT.slug}.cjs`)) return (0, import_node_path19.dirname)(entry2);
-  return (0, import_node_path19.join)((0, import_node_path19.dirname)(entry2), "..", "dist", "bin");
+  if (entry2.endsWith(`${PRODUCT.slug}.cjs`)) return (0, import_node_path18.dirname)(entry2);
+  return (0, import_node_path18.join)((0, import_node_path18.dirname)(entry2), "..", "dist", "bin");
 }
 function webDir() {
-  const beside = (0, import_node_path19.join)(programDir(), "web");
-  if ((0, import_node_fs16.existsSync)((0, import_node_path19.join)(beside, "index.html"))) return beside;
-  const built = (0, import_node_path19.join)(programDir(), "..", "dist", "bin", "web");
-  if ((0, import_node_fs16.existsSync)((0, import_node_path19.join)(built, "index.html"))) return built;
+  const beside = (0, import_node_path18.join)(programDir(), "web");
+  if ((0, import_node_fs16.existsSync)((0, import_node_path18.join)(beside, "index.html"))) return beside;
+  const built = (0, import_node_path18.join)(programDir(), "..", "dist", "bin", "web");
+  if ((0, import_node_fs16.existsSync)((0, import_node_path18.join)(built, "index.html"))) return built;
   return beside;
 }
 function openInBrowser(url2) {
@@ -43648,14 +43972,6 @@ async function runCli(argv = process.argv.slice(2), machine = thisMachine()) {
   }
   const account = createAccount(PRODUCT);
   const service = createDomCraft(account, command === "mcp" ? "mcp" : "cli");
-  const trialWasStarted = !account || trialStarted();
-  const noteTrialStart = () => {
-    if (trialWasStarted || !trialStarted()) return;
-    process.stderr.write(
-      `${PRODUCT.name}: ${PRODUCT.sold?.config.trialDays ?? 7}-day free trial started. Its start time is kept in ${(0, import_node_path19.join)(productHome(PRODUCT), "trial-start")} (set ${PRODUCT.envPrefix}_HOME to use another folder).
-`
-    );
-  };
   try {
     if (command === "mcp") {
       let panel;
@@ -43692,7 +44008,6 @@ async function runCli(argv = process.argv.slice(2), machine = thisMachine()) {
       if (values.json) process.stdout.write(JSON.stringify(result, null, 2) + "\n");
       else process.stdout.write(`${result.summary}
 `);
-      noteTrialStart();
       return 0;
     }
     if (command === "locate") {
@@ -43706,7 +44021,6 @@ async function runCli(argv = process.argv.slice(2), machine = thisMachine()) {
 `);
         }
       }
-      noteTrialStart();
       return 0;
     }
     if (command === "design-md") {
@@ -43716,7 +44030,6 @@ async function runCli(argv = process.argv.slice(2), machine = thisMachine()) {
       if (values.json) process.stdout.write(JSON.stringify(result, null, 2) + "\n");
       else process.stdout.write(`${result.markdown}
 `);
-      noteTrialStart();
       return 0;
     }
     process.stderr.write(`Unknown command: ${command}
@@ -43724,8 +44037,10 @@ async function runCli(argv = process.argv.slice(2), machine = thisMachine()) {
 ${HELP}`);
     return 2;
   } catch (error62) {
-    if (error62 instanceof TrialExpired) {
-      process.stderr.write("trialExpired\n");
+    if (error62 instanceof ProRequired) {
+      process.stderr.write(`proRequired
+${PRO_REQUIRED}
+`);
       return 2;
     }
     throw error62;

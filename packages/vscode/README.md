@@ -9,4 +9,4 @@ DomCraft turns AI-generated frontend drafts into production-grade interfaces wit
 - **10 Commercial Design Systems & `DESIGN.md`**: Switch between `linear-dark`, `stripe-clean`, `vercel-geist`, `apple-hig`, `notion-warm`, `github-primer`, `supabase-emerald`, `raycast-obsidian`, `figma-canvas`, and `editorial-serif`.
 - **`<domcraft_patch>` Compiler**: Compiles visual style and token edits into deterministic diffs for Cursor, Claude Code, Codex, and Antigravity.
 
-7-day full-feature free trial, then one-time Pro purchase (¥49.9 / $24.9). Homepage: https://zhiyuanv.com/domcraft.html
+Pro subscription: ¥3.9 / month in mainland China (WeChat Pay) or $19.9 / year elsewhere (card), with a 7-day free trial for new subscribers; cancel any time. Homepage: https://zhiyuanv.com/domcraft.html

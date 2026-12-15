@@ -3,7 +3,7 @@
   "name": "io.github.zhiyuanvision-lang/domcraft",
   "title": "AI Slop UI Linter & WCAG Contrast · DomCraft",
   "description": "AI slop UI linter & WCAG contrast: 12 local rules, file:line locator and 10 design system presets.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "websiteUrl": "https://zhiyuanv.com/domcraft.html",
   "icons": [
     {
@@ -22,7 +22,7 @@
     {
       "registryType": "npm",
       "identifier": "domcraft-mcp",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "transport": {
         "type": "stdio"
       },

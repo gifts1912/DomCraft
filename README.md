@@ -1,5 +1,7 @@
 # AI Slop UI Linter & WCAG Contrast · DomCraft
 
+[![zhiyuanvision-lang/DomCraft MCP server](https://glama.ai/mcp/servers/zhiyuanvision-lang/DomCraft/badges/score.svg)](https://glama.ai/mcp/servers/zhiyuanvision-lang/DomCraft)
+
 ![DomCraft Demo](assets/demo-domcraft-en.gif)
 
 > **Eliminate AI-slop UIs locally with zero LLM cost: 12 deterministic anti-slop & WCAG contrast rules, exact HTML/JSX/Vue/CSS source coordinates (`file:line:col`), 10 commercial design systems, and `<domcraft_patch>` diffs for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.**
@@ -94,10 +96,11 @@ npx -y domcraft-mcp@latest serve --open
 
 ## Pricing
 
-7-day full-feature free trial, then a one-time Pro purchase (¥49.9 / $24.9, no subscription).
+DomCraft Pro is a subscription: **¥3.9 / month** in mainland China (WeChat Pay) or **$19.9 / year** elsewhere (card), renewing automatically. New subscribers get a 7-day free trial: sign in, then sign the WeChat auto-renewal contract or enter a card; nothing is charged that day, and the first charge comes 7 days later. Cancel any time: cancelling during the trial costs nothing, and after cancelling access lasts to the end of the paid period. Earlier one-time purchases remain valid forever.
 
-- **Which price you see**: the edition follows your computer's language and time zone. A Chinese system shows the Chinese Studio, ¥49.9 and WeChat Pay; any other system shows the English Studio, $24.9 and card payment. Set `DOMCRAFT_LOCALE=zh` or `DOMCRAFT_LOCALE=en` to choose.
-- **When the trial starts and where it is kept**: the first `audit`, `locate` or `design-md` (CLI or MCP), or opening the Studio, starts the 7-day trial and writes its start time to `~/.domcraft/trial-start`; the CLI says so once on stderr. Set `DOMCRAFT_HOME` to keep it in another folder. `version`, `--help`, `install` and `uninstall` never start the trial.
+- **Which price you see**: the edition follows your computer's language and time zone. A Chinese system shows the Chinese Studio, ¥3.9 / month and WeChat Pay; any other system shows the English Studio, $19.9 / year and card payment. Set `DOMCRAFT_LOCALE=zh` or `DOMCRAFT_LOCALE=en` to choose.
+- **Try before you subscribe**: the built-in example in the Studio ("Try example") runs without Pro and without signing in, so you see the full audit, the located element and the generated DESIGN.md first. Running it on your own code, compiling a patch, and copying or downloading the DESIGN.md need Pro.
+- **Without Pro**: there is no trial without an account. `audit`, `locate`, `design-md` (CLI: exit code 2 and a line on stderr) and the four MCP tools answer that DomCraft needs Pro; the Studio opens so you can sign in or subscribe, and `version`, `--help`, `install` and `uninstall` always work. Your sign-in is kept in `~/.domcraft` (set `DOMCRAFT_HOME` to use another folder).
 - **File size**: each source file is audited up to 512 KB. Larger files are skipped and named in the result ("Not audited: …"), never treated as clean.
 
 ## Links
