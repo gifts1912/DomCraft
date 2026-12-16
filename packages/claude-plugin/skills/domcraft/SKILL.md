@@ -28,4 +28,4 @@ Choose an intentional design system (`linear-dark`, `stripe-clean`, `vercel-geis
 
 ## Documentation & Visual Studio
 
-Full documentation, interactive WCAG contrast studio, and IDE integrations: https://zhiyuanv.com/domcraft.html and https://github.com/zhiyuanvision-lang/DomCraft.
+Full documentation, interactive WCAG contrast studio, and IDE integrations: https://zhiyuanv.com/domcraft.html and https://github.com/gifts1912/DomCraft.

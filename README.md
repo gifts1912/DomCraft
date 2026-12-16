@@ -1,6 +1,6 @@
 # AI Slop UI Linter & WCAG Contrast · DomCraft
 
-[![zhiyuanvision-lang/DomCraft MCP server](https://glama.ai/mcp/servers/zhiyuanvision-lang/DomCraft/badges/score.svg)](https://glama.ai/mcp/servers/zhiyuanvision-lang/DomCraft)
+[![gifts1912/DomCraft MCP server](https://glama.ai/mcp/servers/gifts1912/DomCraft/badges/score.svg)](https://glama.ai/mcp/servers/gifts1912/DomCraft)
 
 ![DomCraft Demo](assets/demo-domcraft-en.gif)
 
@@ -35,11 +35,11 @@ Install **AI Slop UI Linter & WCAG Contrast · DomCraft** (`inkmap.domcraft-vsco
 
 ### ChatGPT & OpenAI Codex (Universal Agent Plugin & GitHub Marketplace)
 
-- **ChatGPT Web & Desktop (`chatgpt.com/plugins`)**: Download `domcraft-chatgpt-plugin.zip` from [GitHub Releases](https://github.com/zhiyuanvision-lang/DomCraft/releases/latest) and click **Add → Upload plugin archive**.
+- **ChatGPT Web & Desktop (`chatgpt.com/plugins`)**: Download `domcraft-chatgpt-plugin.zip` from [GitHub Releases](https://github.com/gifts1912/DomCraft/releases/latest) and click **Add → Upload plugin archive**.
 - **Codex CLI & Enterprise GitHub Marketplace**:
 
 ```bash
-codex plugin marketplace add zhiyuanvision-lang/DomCraft
+codex plugin marketplace add gifts1912/DomCraft
 ```
 
 ## Features
@@ -106,5 +106,15 @@ DomCraft Pro is a subscription: **¥3.9 / month** in mainland China (WeChat Pay)
 ## Links
 
 - Homepage: https://zhiyuanv.com/domcraft.html
-- Issues & Support: https://github.com/zhiyuanvision-lang/DomCraft/issues
+- Issues & Support: https://github.com/gifts1912/DomCraft/issues
 - Privacy Policy: https://zhiyuanv.com/software.html#domcraft-privacy
+
+---
+
+## More Local-First Tools by Zhiyuan Vision
+
+- **[AI Notes, Memo & Second Brain · NoteRecall](https://www.zhiyuanv.com/en/noterecall.html?utm_source=github_crosspromo)** ([GitHub](https://github.com/gifts1912/NoteRecall)) — Native macOS, Windows & Linux desktop app + local `stdio` MCP server. Keep plain-text Markdown notes in `~/NoteRecall` and your own LLM API keys strictly in `~/.noterecall` (zero cloud upload, GDPR / UK-GDPR / PIPEDA / PDPA friendly), with confirm-before-filing capture, per-item TODO progress, and character-verified date-cited Q&A (`brew install --cask gifts1912/tap/noterecall`).
+- **[Inkmap](https://www.zhiyuanv.com/en/inkmap.html?utm_source=github_crosspromo)** ([GitHub](https://github.com/gifts1912/InkMap)) — Two-way editable Markdown mind map, logic chart & Mermaid visual canvas.
+- **[ClaimDiff](https://www.zhiyuanv.com/en/claimdiff.html?utm_source=github_crosspromo)** ([GitHub](https://github.com/gifts1912/ClaimDiff)) — Feature-grouped AI git diff verification & split-commit studio.
+- **[WarmPass](https://www.zhiyuanv.com/en/warmpass.html?utm_source=github_crosspromo)** ([GitHub](https://github.com/gifts1912/WarmPass)) — Cross-agent (<1,500-token) live coding session handoff across Cursor, Claude Code, Codex & Antigravity.
+

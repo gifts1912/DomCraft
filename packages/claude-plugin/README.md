@@ -4,4 +4,4 @@ AI slop UI linter, exact sRGB WCAG 2.1 contrast checker, HTML/JSX/Vue/CSS source
 
 ## Documentation & Studio Integrations
 
-This directory package provides the declarative DomCraft agent skill. For full documentation, visual Studio UI, and IDE integrations, visit https://zhiyuanv.com/domcraft.html and https://github.com/zhiyuanvision-lang/DomCraft.
+This directory package provides the declarative DomCraft agent skill. For full documentation, visual Studio UI, and IDE integrations, visit https://zhiyuanv.com/domcraft.html and https://github.com/gifts1912/DomCraft.
