@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.6 (2026-12-16)
+
+- Tailwind text and background classes are now checked for WCAG contrast, including colors inherited from parent elements. Pairs whose background is unknown are not reported.
+- Buttons whose text comes from a variable, such as `<button>{title}</button>`, are no longer reported as missing a label.
+- DomCraft Pro is a one-time purchase with lifetime access: ¥19.9 in mainland China or $5 elsewhere, with a full refund within 7 days. Earlier subscriptions keep working.
+- Pro can be bought when DomCraft is opened from Claude or Antigravity. In Codex the page offers sign-in and a link about Pro.
+
 ## 0.1.5 (2026-12-15)
 
 - Domestic edition detection now selects Domestic (¥3.9 / month, WeChat Pay) whenever Chinese appears anywhere in the OS preferred language list (macOS `AppleLanguages`, Windows `User Profile\Languages` / `LocaleName`, Linux `LANGUAGE`), even when not the primary language, with `navigator.languages` fallback in client scripts.

@@ -19,9 +19,9 @@ var __export = (target, all) => {
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
-    for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    for (let key2 of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key2) && key2 !== except)
+        __defProp(to, key2, { get: () => from[key2], enumerable: !(desc = __getOwnPropDesc(from, key2)) || desc.enumerable });
   }
   return to;
 };
@@ -171,15 +171,15 @@ var require_code = __commonJS({
       return JSON.stringify(x).replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
     }
     exports2.safeStringify = safeStringify;
-    function getProperty(key) {
-      return typeof key == "string" && exports2.IDENTIFIER.test(key) ? new _Code(`.${key}`) : _`[${key}]`;
+    function getProperty(key2) {
+      return typeof key2 == "string" && exports2.IDENTIFIER.test(key2) ? new _Code(`.${key2}`) : _`[${key2}]`;
     }
     exports2.getProperty = getProperty;
-    function getEsmExportName(key) {
-      if (typeof key == "string" && exports2.IDENTIFIER.test(key)) {
-        return new _Code(`${key}`);
+    function getEsmExportName(key2) {
+      if (typeof key2 == "string" && exports2.IDENTIFIER.test(key2)) {
+        return new _Code(`${key2}`);
       }
-      throw new Error(`CodeGen: invalid export name: ${key}, use explicit $id name mapping`);
+      throw new Error(`CodeGen: invalid export name: ${key2}, use explicit $id name mapping`);
     }
     exports2.getEsmExportName = getEsmExportName;
     function regexpCode(rx) {
@@ -806,11 +806,11 @@ var require_codegen = __commonJS({
       // returns code for object literal for the passed argument list of key-value pairs
       object(...keyValues) {
         const code = ["{"];
-        for (const [key, value] of keyValues) {
+        for (const [key2, value] of keyValues) {
           if (code.length > 1)
             code.push(",");
-          code.push(key);
-          if (key !== value || this.opts.es5) {
+          code.push(key2);
+          if (key2 !== value || this.opts.es5) {
             code.push(":");
             (0, code_1.addCodeArg)(code, value);
           }
@@ -1085,17 +1085,17 @@ var require_util = __commonJS({
       if (typeof schema === "boolean")
         return;
       const rules = self.RULES.keywords;
-      for (const key in schema) {
-        if (!rules[key])
-          checkStrictMode(it, `unknown keyword: "${key}"`);
+      for (const key2 in schema) {
+        if (!rules[key2])
+          checkStrictMode(it, `unknown keyword: "${key2}"`);
       }
     }
     exports2.checkUnknownRules = checkUnknownRules;
     function schemaHasRules(schema, rules) {
       if (typeof schema == "boolean")
         return !schema;
-      for (const key in schema)
-        if (rules[key])
+      for (const key2 in schema)
+        if (rules[key2])
           return true;
       return false;
     }
@@ -1103,8 +1103,8 @@ var require_util = __commonJS({
     function schemaHasRulesButRef(schema, RULES) {
       if (typeof schema == "boolean")
         return !schema;
-      for (const key in schema)
-        if (key !== "$ref" && RULES.all[key])
+      for (const key2 in schema)
+        if (key2 !== "$ref" && RULES.all[key2])
           return true;
       return false;
     }
@@ -1682,8 +1682,8 @@ var require_defaults = __commonJS({
     function assignDefaults(it, ty) {
       const { properties, items } = it.schema;
       if (ty === "object" && properties) {
-        for (const key in properties) {
-          assignDefault(it, key, properties[key].default);
+        for (const key2 in properties) {
+          assignDefault(it, key2, properties[key2].default);
         }
       } else if (ty === "array" && Array.isArray(items)) {
         items.forEach((sch, i) => assignDefault(it, i, sch.default));
@@ -2067,8 +2067,8 @@ var require_fast_deep_equal = __commonJS({
         for (i = length; i-- !== 0; )
           if (!Object.prototype.hasOwnProperty.call(b, keys[i])) return false;
         for (i = length; i-- !== 0; ) {
-          var key = keys[i];
-          if (!equal(a[key], b[key])) return false;
+          var key2 = keys[i];
+          if (!equal(a[key2], b[key2])) return false;
         }
         return true;
       }
@@ -2140,20 +2140,20 @@ var require_json_schema_traverse = __commonJS({
     function _traverse(opts, pre, post, schema, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex) {
       if (schema && typeof schema == "object" && !Array.isArray(schema)) {
         pre(schema, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex);
-        for (var key in schema) {
-          var sch = schema[key];
+        for (var key2 in schema) {
+          var sch = schema[key2];
           if (Array.isArray(sch)) {
-            if (key in traverse.arrayKeywords) {
+            if (key2 in traverse.arrayKeywords) {
               for (var i = 0; i < sch.length; i++)
-                _traverse(opts, pre, post, sch[i], jsonPtr + "/" + key + "/" + i, rootSchema, jsonPtr, key, schema, i);
+                _traverse(opts, pre, post, sch[i], jsonPtr + "/" + key2 + "/" + i, rootSchema, jsonPtr, key2, schema, i);
             }
-          } else if (key in traverse.propsKeywords) {
+          } else if (key2 in traverse.propsKeywords) {
             if (sch && typeof sch == "object") {
               for (var prop in sch)
-                _traverse(opts, pre, post, sch[prop], jsonPtr + "/" + key + "/" + escapeJsonPtr(prop), rootSchema, jsonPtr, key, schema, prop);
+                _traverse(opts, pre, post, sch[prop], jsonPtr + "/" + key2 + "/" + escapeJsonPtr(prop), rootSchema, jsonPtr, key2, schema, prop);
             }
-          } else if (key in traverse.keywords || opts.allKeys && !(key in traverse.skipKeywords)) {
-            _traverse(opts, pre, post, sch, jsonPtr + "/" + key, rootSchema, jsonPtr, key, schema);
+          } else if (key2 in traverse.keywords || opts.allKeys && !(key2 in traverse.skipKeywords)) {
+            _traverse(opts, pre, post, sch, jsonPtr + "/" + key2, rootSchema, jsonPtr, key2, schema);
           }
         }
         post(schema, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex);
@@ -2210,10 +2210,10 @@ var require_resolve = __commonJS({
       "$dynamicAnchor"
     ]);
     function hasRef(schema) {
-      for (const key in schema) {
-        if (REF_KEYWORDS.has(key))
+      for (const key2 in schema) {
+        if (REF_KEYWORDS.has(key2))
           return true;
-        const sch = schema[key];
+        const sch = schema[key2];
         if (Array.isArray(sch) && sch.some(hasRef))
           return true;
         if (typeof sch == "object" && hasRef(sch))
@@ -2223,14 +2223,14 @@ var require_resolve = __commonJS({
     }
     function countKeys(schema) {
       let count = 0;
-      for (const key in schema) {
-        if (key === "$ref")
+      for (const key2 in schema) {
+        if (key2 === "$ref")
           return Infinity;
         count++;
-        if (SIMPLE_INLINED.has(key))
+        if (SIMPLE_INLINED.has(key2))
           continue;
-        if (typeof schema[key] == "object") {
-          (0, util_1.eachItem)(schema[key], (sch) => count += countKeys(sch));
+        if (typeof schema[key2] == "object") {
+          (0, util_1.eachItem)(schema[key2], (sch) => count += countKeys(sch));
         }
         if (count === Infinity)
           return Infinity;
@@ -2419,8 +2419,8 @@ var require_validate = __commonJS({
     function schemaCxtHasRules({ schema, self }) {
       if (typeof schema == "boolean")
         return !schema;
-      for (const key in schema)
-        if (self.RULES.all[key])
+      for (const key2 in schema)
+        if (self.RULES.all[key2])
           return true;
       return false;
     }
@@ -4515,7 +4515,7 @@ var require_core = __commonJS({
         }
       }
       // Adds schema to the instance
-      addSchema(schema, key, _meta, _validateSchema = this.opts.validateSchema) {
+      addSchema(schema, key2, _meta, _validateSchema = this.opts.validateSchema) {
         if (Array.isArray(schema)) {
           for (const sch of schema)
             this.addSchema(sch, void 0, _meta, _validateSchema);
@@ -4529,15 +4529,15 @@ var require_core = __commonJS({
             throw new Error(`schema ${schemaId} must be string`);
           }
         }
-        key = (0, resolve_1.normalizeId)(key || id);
-        this._checkUnique(key);
-        this.schemas[key] = this._addSchema(schema, _meta, key, _validateSchema, true);
+        key2 = (0, resolve_1.normalizeId)(key2 || id);
+        this._checkUnique(key2);
+        this.schemas[key2] = this._addSchema(schema, _meta, key2, _validateSchema, true);
         return this;
       }
       // Add schema that will be used to validate other schemas
       // options in META_IGNORE_OPTIONS are alway set to false
-      addMetaSchema(schema, key, _validateSchema = this.opts.validateSchema) {
-        this.addSchema(schema, key, true, _validateSchema);
+      addMetaSchema(schema, key2, _validateSchema = this.opts.validateSchema) {
+        this.addSchema(schema, key2, true, _validateSchema);
         return this;
       }
       //  Validate schema against its meta-schema
@@ -4693,14 +4693,14 @@ var require_core = __commonJS({
           let keywords = metaSchema;
           for (const seg of segments)
             keywords = keywords[seg];
-          for (const key in rules) {
-            const rule = rules[key];
+          for (const key2 in rules) {
+            const rule = rules[key2];
             if (typeof rule != "object")
               continue;
             const { $data } = rule.definition;
-            const schema = keywords[key];
+            const schema = keywords[key2];
             if ($data && schema)
-              keywords[key] = schemaOrData(schema);
+              keywords[key2] = schemaOrData(schema);
           }
         }
         return metaSchema;
@@ -4773,10 +4773,10 @@ var require_core = __commonJS({
     Ajv2.MissingRefError = ref_error_1.default;
     exports2.default = Ajv2;
     function checkOptions(checkOpts, options, msg, log = "error") {
-      for (const key in checkOpts) {
-        const opt = key;
+      for (const key2 in checkOpts) {
+        const opt = key2;
         if (opt in options)
-          this.logger[log](`${msg}: option ${key}. ${checkOpts[opt]}`);
+          this.logger[log](`${msg}: option ${key2}. ${checkOpts[opt]}`);
       }
     }
     function getSchEnv(keyRef) {
@@ -4790,8 +4790,8 @@ var require_core = __commonJS({
       if (Array.isArray(optsSchemas))
         this.addSchema(optsSchemas);
       else
-        for (const key in optsSchemas)
-          this.addSchema(optsSchemas[key], key);
+        for (const key2 in optsSchemas)
+          this.addSchema(optsSchemas[key2], key2);
     }
     function addInitialFormats() {
       for (const name in this.opts.formats) {
@@ -5839,11 +5839,11 @@ var require_dependencies = __commonJS({
     function splitDependencies({ schema }) {
       const propertyDeps = {};
       const schemaDeps = {};
-      for (const key in schema) {
-        if (key === "__proto__")
+      for (const key2 in schema) {
+        if (key2 === "__proto__")
           continue;
-        const deps = Array.isArray(schema[key]) ? propertyDeps : schemaDeps;
-        deps[key] = schema[key];
+        const deps = Array.isArray(schema[key2]) ? propertyDeps : schemaDeps;
+        deps[key2] = schema[key2];
       }
       return [propertyDeps, schemaDeps];
     }
@@ -5920,13 +5920,13 @@ var require_propertyNames = __commonJS({
         if ((0, util_1.alwaysValidSchema)(it, schema))
           return;
         const valid = gen.name("valid");
-        gen.forIn("key", data, (key) => {
-          cxt.setParams({ propertyName: key });
+        gen.forIn("key", data, (key2) => {
+          cxt.setParams({ propertyName: key2 });
           cxt.subschema({
             keyword: "propertyNames",
-            data: key,
+            data: key2,
             dataTypes: ["string"],
-            propertyName: key,
+            propertyName: key2,
             compositeRule: true
           }, valid);
           gen.if((0, codegen_1.not)(valid), () => {
@@ -5975,38 +5975,38 @@ var require_additionalProperties = __commonJS({
         checkAdditionalProperties();
         cxt.ok((0, codegen_1._)`${errsCount} === ${names_1.default.errors}`);
         function checkAdditionalProperties() {
-          gen.forIn("key", data, (key) => {
+          gen.forIn("key", data, (key2) => {
             if (!props.length && !patProps.length)
-              additionalPropertyCode(key);
+              additionalPropertyCode(key2);
             else
-              gen.if(isAdditional(key), () => additionalPropertyCode(key));
+              gen.if(isAdditional(key2), () => additionalPropertyCode(key2));
           });
         }
-        function isAdditional(key) {
+        function isAdditional(key2) {
           let definedProp;
           if (props.length > 8) {
             const propsSchema = (0, util_1.schemaRefOrVal)(it, parentSchema.properties, "properties");
-            definedProp = (0, code_1.isOwnProperty)(gen, propsSchema, key);
+            definedProp = (0, code_1.isOwnProperty)(gen, propsSchema, key2);
           } else if (props.length) {
-            definedProp = (0, codegen_1.or)(...props.map((p) => (0, codegen_1._)`${key} === ${p}`));
+            definedProp = (0, codegen_1.or)(...props.map((p) => (0, codegen_1._)`${key2} === ${p}`));
           } else {
             definedProp = codegen_1.nil;
           }
           if (patProps.length) {
-            definedProp = (0, codegen_1.or)(definedProp, ...patProps.map((p) => (0, codegen_1._)`${(0, code_1.usePattern)(cxt, p)}.test(${key})`));
+            definedProp = (0, codegen_1.or)(definedProp, ...patProps.map((p) => (0, codegen_1._)`${(0, code_1.usePattern)(cxt, p)}.test(${key2})`));
           }
           return (0, codegen_1.not)(definedProp);
         }
-        function deleteAdditional(key) {
-          gen.code((0, codegen_1._)`delete ${data}[${key}]`);
+        function deleteAdditional(key2) {
+          gen.code((0, codegen_1._)`delete ${data}[${key2}]`);
         }
-        function additionalPropertyCode(key) {
+        function additionalPropertyCode(key2) {
           if (opts.removeAdditional === "all" || opts.removeAdditional && schema === false) {
-            deleteAdditional(key);
+            deleteAdditional(key2);
             return;
           }
           if (schema === false) {
-            cxt.setParams({ additionalProperty: key });
+            cxt.setParams({ additionalProperty: key2 });
             cxt.error();
             if (!allErrors)
               gen.break();
@@ -6015,22 +6015,22 @@ var require_additionalProperties = __commonJS({
           if (typeof schema == "object" && !(0, util_1.alwaysValidSchema)(it, schema)) {
             const valid = gen.name("valid");
             if (opts.removeAdditional === "failing") {
-              applyAdditionalSchema(key, valid, false);
+              applyAdditionalSchema(key2, valid, false);
               gen.if((0, codegen_1.not)(valid), () => {
                 cxt.reset();
-                deleteAdditional(key);
+                deleteAdditional(key2);
               });
             } else {
-              applyAdditionalSchema(key, valid);
+              applyAdditionalSchema(key2, valid);
               if (!allErrors)
                 gen.if((0, codegen_1.not)(valid), () => gen.break());
             }
           }
         }
-        function applyAdditionalSchema(key, valid, errors) {
+        function applyAdditionalSchema(key2, valid, errors) {
           const subschema = {
             keyword: "additionalProperties",
-            dataProp: key,
+            dataProp: key2,
             dataPropType: util_1.Type.Str
           };
           if (errors === false) {
@@ -6155,19 +6155,19 @@ var require_patternProperties = __commonJS({
           }
         }
         function validateProperties(pat) {
-          gen.forIn("key", data, (key) => {
-            gen.if((0, codegen_1._)`${(0, code_1.usePattern)(cxt, pat)}.test(${key})`, () => {
+          gen.forIn("key", data, (key2) => {
+            gen.if((0, codegen_1._)`${(0, code_1.usePattern)(cxt, pat)}.test(${key2})`, () => {
               const alwaysValid = alwaysValidPatterns.includes(pat);
               if (!alwaysValid) {
                 cxt.subschema({
                   keyword: "patternProperties",
                   schemaProp: pat,
-                  dataProp: key,
+                  dataProp: key2,
                   dataPropType: util_2.Type.Str
                 }, valid);
               }
               if (it.opts.unevaluated && props !== true) {
-                gen.assign((0, codegen_1._)`${props}[${key}]`, true);
+                gen.assign((0, codegen_1._)`${props}[${key2}]`, true);
               } else if (!alwaysValid && !it.allErrors) {
                 gen.if((0, codegen_1.not)(valid), () => gen.break());
               }
@@ -8010,11 +8010,11 @@ function clearObsolete(extensions, id) {
   if (!(0, import_node_fs8.existsSync)(file2))
     return;
   const marks = JSON.parse((0, import_node_fs8.readFileSync)(file2, "utf8"));
-  const ours = Object.keys(marks).filter((key) => isVersionOf(key, id));
+  const ours = Object.keys(marks).filter((key2) => isVersionOf(key2, id));
   if (!ours.length)
     return;
-  for (const key of ours)
-    delete marks[key];
+  for (const key2 of ours)
+    delete marks[key2];
   writeFileAtomic(file2, JSON.stringify(marks));
 }
 var extensionsRoot = (options) => options.dir ?? extensionsDir(options);
@@ -8206,11 +8206,11 @@ function findServer(text3, table, name, file2) {
   const to = Math.min(found.to, text3.length);
   return { from: found.from, to: found.from + text3.slice(found.from, to).trimEnd().length };
 }
-function keyParts(key) {
+function keyParts(key2) {
   const parts = [];
   const part = /\s*(?:([A-Za-z0-9_-]+)|"((?:[^"\\]|\\.)*)"|'([^']*)')\s*(\.|$)/y;
   let match;
-  while (part.lastIndex < key.length && (match = part.exec(key))) {
+  while (part.lastIndex < key2.length && (match = part.exec(key2))) {
     let name = match[1] ?? match[3];
     if (name === void 0) {
       try {
@@ -8221,7 +8221,7 @@ function keyParts(key) {
     }
     parts.push(name);
     if (!match[4])
-      return part.lastIndex === key.length ? parts : void 0;
+      return part.lastIndex === key2.length ? parts : void 0;
   }
   return void 0;
 }
@@ -8238,10 +8238,10 @@ function definedInline(text3, table, name) {
     const assignment = /^((?:[A-Za-z0-9_.\s-]|"(?:[^"\\]|\\.)*"|'[^']*')+?)\s*=/.exec(clean);
     if (!assignment)
       continue;
-    const key = keyParts(assignment[1]);
-    if (!key)
+    const key2 = keyParts(assignment[1]);
+    if (!key2)
       continue;
-    const full = [...section, ...key];
+    const full = [...section, ...key2];
     const ownTable = target.every((part, i) => section[i] === part);
     if (!ownTable && full.length >= target.length && target.every((part, i) => full[i] === part))
       return clean;
@@ -8278,12 +8278,12 @@ function thisMachine() {
   return { home: (0, import_node_os.homedir)(), platform: process.platform, env: process.env };
 }
 var USER_FILE_MODE = 384;
-function serversOf(data, key, file2) {
-  const servers = data[key];
+function serversOf(data, key2, file2) {
+  const servers = data[key2];
   if (servers === void 0)
     return void 0;
   if (servers === null || typeof servers !== "object" || Array.isArray(servers)) {
-    throw new HostFileError(`${file2} has a "${key}" that is not an object and was left untouched`);
+    throw new HostFileError(`${file2} has a "${key2}" that is not an object and was left untouched`);
   }
   return servers;
 }
@@ -8767,7 +8767,6 @@ function applyPromoEvent(state, id, event, form, now, app) {
 var GENERATED_PRODUCTS = [
   { id: "archlens", name: "ArchLens", homeDir: ".archlens" },
   { id: "bidmatch", name: "BidMatch", homeDir: ".bidmatch" },
-  { id: "bothpage", name: "NoteButler", homeDir: ".bothpage" },
   { id: "citeproof", name: "CiteProof", homeDir: ".citeproof" },
   { id: "claimdiff", name: "ClaimDiff", homeDir: ".claimdiff" },
   { id: "cvtailor", name: "CVTailor", homeDir: ".cvtailor" },
@@ -8805,7 +8804,6 @@ function installedDirs(products = YUNFAN_PRODUCTS) {
 
 // ../../packages/kit-core/dist/feedback.js
 var VSCODE_EXTENSIONS = {
-  bothpage: ["bothpage", "bothpage-vscode"],
   claimdiff: ["claimdiff", "claimdiff-vscode"],
   planvas: ["planvas", "planvas"],
   wiredag: ["wiredag", "wiredag-vscode"]
@@ -8838,7 +8836,7 @@ function trialMs(config3) {
   return config3.trialDays * DAY_MS;
 }
 function hasAccess(state, now = Date.now()) {
-  return state.pro || (state.trialUntil ?? 0) > now;
+  return state.pro || (state.trialUntil ?? 0) > now || state.freeQuota?.activeAllowed === true;
 }
 
 // ../../packages/kit-node/dist/license/locale.js
@@ -8918,7 +8916,11 @@ var ZH_LOCALE_RE = /^zh(?:[-_.]|$)/i;
 var EN_LOCALE_RE = /^en(?:[-_.]|$)/i;
 var DOMESTIC_TIME_ZONE = /^(Asia\/(Shanghai|Chongqing|Chungking|Harbin|Urumqi|Beijing)|PRC)$/i;
 var posixLocale = (env2) => (env2.LC_ALL || env2.LC_MESSAGES || env2.LANG || "").trim();
-var hasZh = (locales) => locales.some((l) => ZH_LOCALE_RE.test(l.trim()));
+var ZH_HANT_RE = /^zh[-_](?:hant|tw|hk|mo)(?:[-_.]|$)/i;
+var domesticRule = (kit) => {
+  const simplifiedOnly = kit.config.traditionalChineseIsOverseas === true;
+  return (locale) => ZH_LOCALE_RE.test(locale.trim()) && !(simplifiedOnly && ZH_HANT_RE.test(locale.trim()));
+};
 function parseAppleLanguageList(output2) {
   const body = /^\s*\(([\s\S]*?)\)\s*$/.exec(output2)?.[1];
   if (!body)
@@ -8939,11 +8941,11 @@ function parseWindowsLanguages(output2) {
     return [];
   return raw.split(/\\0|\0|[\s,;]+/).map((s) => s.trim()).filter(Boolean);
 }
-function hasZhPosixEnv(envMap) {
+function hasZhPosixEnv(envMap, isZh) {
   const langList = (envMap.LANGUAGE || "").split(":").map((s) => s.trim()).filter(Boolean);
-  if (hasZh(langList))
+  if (langList.some(isZh))
     return true;
-  return ZH_LOCALE_RE.test(posixLocale(envMap));
+  return isZh(posixLocale(envMap));
 }
 function systemLocaleProbe() {
   let timeZone = "";
@@ -8968,14 +8970,15 @@ function resolveOsLocale(kit, probe) {
     return "zh";
   if (EN_LOCALE_RE.test(explicit))
     return "en";
+  const isZh = domesticRule(kit);
   if (DOMESTIC_TIME_ZONE.test(probe.timeZone))
     return "zh";
   if (probe.platform === "darwin") {
     try {
       const output2 = probe.run("defaults", ["read", "-g", "AppleLanguages"]);
-      return hasZh(parseAppleLanguageList(output2)) ? "zh" : "en";
+      return parseAppleLanguageList(output2).some(isZh) ? "zh" : "en";
     } catch {
-      return hasZhPosixEnv(probe.env) ? "zh" : "en";
+      return hasZhPosixEnv(probe.env, isZh) ? "zh" : "en";
     }
   }
   if (probe.platform === "win32") {
@@ -8984,7 +8987,7 @@ function resolveOsLocale(kit, probe) {
       const langs = parseWindowsLanguages(probe.run("reg", ["query", "HKCU\\Control Panel\\International\\User Profile", "/v", "Languages"]));
       if (langs.length > 0) {
         foundAny = true;
-        if (hasZh(langs))
+        if (langs.some(isZh))
           return "zh";
       }
     } catch {
@@ -8994,16 +8997,16 @@ function resolveOsLocale(kit, probe) {
       const localeName = /LocaleName\s+REG_\w+\s+(\S+)/i.exec(output2)?.[1] ?? "";
       if (localeName) {
         foundAny = true;
-        if (ZH_LOCALE_RE.test(localeName))
+        if (isZh(localeName))
           return "zh";
       }
     } catch {
     }
     if (foundAny)
       return "en";
-    return ZH_LOCALE_RE.test(probe.intlLocale) ? "zh" : "en";
+    return isZh(probe.intlLocale) ? "zh" : "en";
   }
-  return hasZhPosixEnv(probe.env) ? "zh" : "en";
+  return hasZhPosixEnv(probe.env, isZh) ? "zh" : "en";
 }
 function detectOsLocale(kit) {
   const explicit = (process.env[env(kit, "LOCALE")] || "").trim();
@@ -9047,13 +9050,17 @@ function mergeCookies(existing, response) {
   }
   return map2.size ? [...map2.entries()].map(([k, v]) => `${k}=${v}`).join("; ") : void 0;
 }
+function editionHeaders(kit, loc) {
+  const language = loc === "en" ? kit.config.language?.() : void 0;
+  return { [kit.config.localeHeader]: loc, ...language && /^[A-Za-z-]{2,10}$/.test(language) && { "x-yunfan-language": language } };
+}
 async function createCheckoutFlow(kit, origin, existingToken, existingCookie, localeHint) {
   const loc = clientLocale(kit, localeHint);
   const response = await fetch(origin + api("/billing/v1/connections"), {
     method: "POST",
     headers: {
       "content-type": "application/json",
-      [kit.config.localeHeader]: loc,
+      ...editionHeaders(kit, loc),
       ...existingToken && { authorization: "Bearer " + existingToken },
       ...existingCookie && { cookie: existingCookie }
     },
@@ -9077,7 +9084,7 @@ function accountLinkRequest(kit, origin, path, body, loc, existingToken) {
     method: "POST",
     headers: {
       "content-type": "application/json",
-      [kit.config.localeHeader]: loc,
+      ...editionHeaders(kit, loc),
       ...existingToken && { authorization: "Bearer " + existingToken }
     },
     redirect: "error",
@@ -9091,7 +9098,7 @@ function checkoutPost(kit, checkoutUrl, action, origin, body, token, cookie, loc
     method: "POST",
     headers: {
       "content-type": "application/json",
-      [kit.config.localeHeader]: loc,
+      ...editionHeaders(kit, loc),
       origin,
       ...token && { authorization: "Bearer " + token },
       ...cookie && { cookie }
@@ -9101,23 +9108,26 @@ function checkoutPost(kit, checkoutUrl, action, origin, body, token, cookie, loc
     signal: AbortSignal.timeout(12e3)
   });
 }
-function phoneRequest(ctx, origin, action, phone, code, localeHint) {
+function phoneRequest(ctx, origin, action, phone, code, localeHint, options) {
   const isEmail = phone.includes("@");
   const locale = clientLocale(ctx.kit, localeHint);
   const url2 = `/billing/v1/phone-sign-in/${action}`;
+  const wxTx = options?.wechatTransactionId?.trim();
   const body = {
     product: ctx.kit.config.id,
     phone,
     ...isEmail && { email: phone, locale },
-    ...action === "send" && ctx.codeOnlyEmail && { codeOnly: true },
+    ...action === "send" && (ctx.codeOnlyEmail || options?.forceCodeOnly) && { codeOnly: true },
+    ...action === "verify" && wxTx && { wechatTransactionId: wxTx },
     code
   };
   return fetch(origin + url2, {
     method: "POST",
     headers: {
       "content-type": "application/json",
-      [ctx.kit.config.localeHeader]: locale,
-      "accept-language": locale === "zh" ? "zh-CN,zh;q=0.9" : "en-US,en;q=0.9"
+      ...editionHeaders(ctx.kit, locale),
+      "accept-language": locale === "zh" ? "zh-CN,zh;q=0.9" : "en-US,en;q=0.9",
+      ...action === "verify" && options?.existingToken && { authorization: "Bearer " + options.existingToken }
     },
     redirect: "error",
     body: JSON.stringify(body),
@@ -9173,6 +9183,20 @@ function cancelSubscriptionRequest(origin, token) {
     signal: AbortSignal.timeout(15e3)
   });
 }
+function refundOrderRequest(origin, token) {
+  return fetch(origin + api("/billing/v1/refund"), {
+    method: "POST",
+    headers: { authorization: "Bearer " + token },
+    redirect: "error",
+    signal: AbortSignal.timeout(15e3)
+  });
+}
+function fetchProductsRequest(origin) {
+  return fetch(origin + api("/billing/v1/products"), {
+    redirect: "error",
+    signal: AbortSignal.timeout(2500)
+  });
+}
 function telemetryRequest(origin, payload) {
   return fetch(origin + api("/billing/v1/telemetry"), {
     method: "POST",
@@ -9186,6 +9210,79 @@ function telemetryRequest(origin, payload) {
 // ../../packages/kit-node/dist/license/session.js
 var OFFLINE_PRO_GRACE_MS = 7 * 24 * 60 * 6e4;
 var PRO_RECHECK_STAMP_MS = 12 * 60 * 6e4;
+var CATALOG_CACHE_TTL_MS = 10 * 6e4;
+var catalogCache = /* @__PURE__ */ new Map();
+function toLivePricing(entry2) {
+  const copyZh = entry2.pricingCopy?.zh && Object.keys(entry2.pricingCopy.zh).length > 0 ? { ...entry2.pricingCopy.zh } : void 0;
+  const copyEn = entry2.pricingCopy?.en && Object.keys(entry2.pricingCopy.en).length > 0 ? { ...entry2.pricingCopy.en } : void 0;
+  return {
+    priceFen: entry2.priceFen,
+    priceZh: entry2.priceCny,
+    ...typeof entry2.priceCents === "number" && entry2.priceCents > 0 && { priceCents: entry2.priceCents },
+    ...typeof entry2.priceUsd === "string" && entry2.priceUsd && { priceEn: entry2.priceUsd },
+    ...entry2.billingPeriod === "month" && { billingPeriod: "month" },
+    ...entry2.cardBillingPeriod && { cardBillingPeriod: entry2.cardBillingPeriod },
+    ...typeof entry2.trialDays === "number" && entry2.trialDays > 0 && { trialDays: entry2.trialDays },
+    ...typeof entry2.refundDays === "number" && entry2.refundDays > 0 && { refundDays: entry2.refundDays },
+    ...(copyZh || copyEn) && { copy: { ...copyZh && { zh: copyZh }, ...copyEn && { en: copyEn } } }
+  };
+}
+function shouldFetchLivePricing(origin) {
+  if (process.env.YUNFAN_TEST_LIVE_PRICING === "1")
+    return true;
+  if (origin === "https://billing.example.com")
+    return false;
+  if (process.env.NODE_TEST_CONTEXT || process.env.VITEST || process.env.JEST_WORKER_ID)
+    return false;
+  return true;
+}
+async function resolveLivePricing(origin, productId) {
+  if (!shouldFetchLivePricing(origin))
+    return void 0;
+  const now = Date.now();
+  let entry2 = catalogCache.get(origin);
+  if (entry2 && entry2.products.size > 0 && now - entry2.at < CATALOG_CACHE_TTL_MS) {
+    return entry2.products.get(productId);
+  }
+  if (!entry2) {
+    entry2 = { at: 0, products: /* @__PURE__ */ new Map() };
+    catalogCache.set(origin, entry2);
+  }
+  if (!entry2.pending) {
+    const target = entry2;
+    target.pending = (async () => {
+      try {
+        const res = await fetchProductsRequest(origin);
+        if (!res.ok)
+          return;
+        const body = await res.json();
+        if (!Array.isArray(body?.products))
+          return;
+        const next = /* @__PURE__ */ new Map();
+        for (const item of body.products) {
+          if (item && typeof item.id === "string" && typeof item.priceFen === "number" && typeof item.priceCny === "string") {
+            next.set(item.id, toLivePricing(item));
+          }
+        }
+        if (next.size > 0) {
+          target.products = next;
+          target.at = Date.now();
+        }
+      } catch {
+      } finally {
+        target.pending = void 0;
+      }
+    })();
+  }
+  await Promise.race([
+    entry2.pending,
+    new Promise((resolve4) => {
+      const timer = setTimeout(resolve4, 800);
+      timer.unref?.();
+    })
+  ]);
+  return entry2.products.get(productId);
+}
 var expectPurchase = (ctx) => void (ctx.fastPollUntil = Date.now() + 15 * 6e4);
 var sessionRecord = (ctx, fields) => JSON.stringify({ ...fields, ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn } });
 var signedOutRecord = (ctx) => ctx.lastSignIn || ctx.waiting.length ? JSON.stringify({ ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn }, ...ctx.waiting.length && { waiting: ctx.waiting } }) : void 0;
@@ -9232,21 +9329,36 @@ function applyEntitlement(ctx, state) {
     ctx.subscription = { expiresAt, renews: state.renews === true, ...state.trial === true && { trial: true } };
   else
     delete ctx.subscription;
+  const refundUntil = typeof state.refundEligibleUntil === "string" ? Date.parse(state.refundEligibleUntil) : NaN;
+  if (active && !ctx.subscription && Number.isFinite(refundUntil) && refundUntil > Date.now())
+    ctx.refundEligibleUntil = refundUntil;
+  else
+    delete ctx.refundEligibleUntil;
+  if (connected && state.needsEmailLink === true)
+    ctx.needsEmailLink = true;
+  else
+    delete ctx.needsEmailLink;
   update(ctx, active, connected, account);
 }
 function update(ctx, pro, connected = false, account, signInAgain = false) {
   const effectivePro = pro || Boolean(ctx.appleTx?.transactionId);
   const cleanAccount = (connected || signInAgain) && account ? account : void 0;
   const subscription = pro ? ctx.subscription : void 0;
-  if (ctx.current.pro === effectivePro && Boolean(ctx.current.connected) === connected && ctx.current.account === cleanAccount && Boolean(ctx.current.signInAgain) === signInAgain && ctx.current.expiresAt === subscription?.expiresAt && ctx.current.renews === subscription?.renews && Boolean(ctx.current.trial) === Boolean(subscription?.trial))
+  const refundEligibleUntil = pro && !subscription ? ctx.refundEligibleUntil : void 0;
+  const needsEmailLink = connected && !signInAgain && ctx.needsEmailLink === true;
+  const pricing = ctx.pricing;
+  if (ctx.current.pro === effectivePro && Boolean(ctx.current.connected) === connected && ctx.current.account === cleanAccount && Boolean(ctx.current.signInAgain) === signInAgain && Boolean(ctx.current.needsEmailLink) === needsEmailLink && ctx.current.expiresAt === subscription?.expiresAt && ctx.current.renews === subscription?.renews && Boolean(ctx.current.trial) === Boolean(subscription?.trial) && ctx.current.refundEligibleUntil === refundEligibleUntil && JSON.stringify(ctx.current.pricing) === JSON.stringify(pricing))
     return;
   ctx.current = {
     pro: effectivePro,
     ...ctx.current.trialUntil !== void 0 && { trialUntil: ctx.current.trialUntil },
     ...connected && { connected: true },
     ...cleanAccount && { account: cleanAccount },
+    ...needsEmailLink && { needsEmailLink: true },
     ...signInAgain && { signInAgain: true },
     ...subscription && { expiresAt: subscription.expiresAt, renews: subscription.renews, ...subscription.trial && { trial: true } },
+    ...refundEligibleUntil !== void 0 && { refundEligibleUntil },
+    ...pricing && { pricing },
     ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn }
   };
   notify(ctx);
@@ -9272,7 +9384,11 @@ function schedule(ctx, delay) {
   ctx.timer.unref();
 }
 async function rememberProCheck(ctx, token, active, account) {
+  const version2 = ctx.generation;
   await writeSession(ctx, async () => {
+    if (version2 !== ctx.generation || ctx.disposed)
+      return;
+    const before = await storageStamp(ctx.storage);
     let record2;
     try {
       record2 = JSON.parse(await ctx.storage.read() || "{}");
@@ -9283,6 +9399,8 @@ async function rememberProCheck(ctx, token, active, account) {
       return;
     const at = typeof record2.proVerifiedAt === "number" ? record2.proVerifiedAt : void 0;
     if (active ? at !== void 0 && Date.now() - at < PRO_RECHECK_STAMP_MS && at <= Date.now() : at === void 0)
+      return;
+    if (version2 !== ctx.generation || ctx.disposed || await storageStamp(ctx.storage) !== before)
       return;
     const { proVerifiedAt: _at, proAccount: _account, ...rest } = record2;
     await ctx.storage.write(JSON.stringify(active ? { ...rest, proVerifiedAt: Date.now(), ...account && { proAccount: account } } : rest));
@@ -9336,8 +9454,14 @@ function refresh(ctx) {
       if (origin !== ctx.activeOrigin) {
         ctx.lastCheck = 0;
         ctx.activeOrigin = origin;
+        ctx.pricing = void 0;
         update(ctx, false);
       }
+      const livePricing = await resolveLivePricing(origin, ctx.kit.config.id);
+      if (version2 !== ctx.generation || ctx.disposed)
+        return;
+      if (livePricing)
+        ctx.pricing = livePricing;
       ctx.sessionStamp = await storageStamp(ctx.storage);
       const stored = await ctx.storage.read();
       if (version2 !== ctx.generation || ctx.disposed)
@@ -9359,12 +9483,8 @@ function refresh(ctx) {
       if (version2 !== ctx.generation || ctx.disposed)
         return;
       if (response.status === 401) {
-        if (offlinePro) {
-          ctx.lastCheck = Date.now();
-          return update(ctx, true, false, offlinePro.account, true);
-        }
-        token = void 0;
         if (typeof record2.pendingToken === "string") {
+          token = void 0;
           const pending = record2.pendingToken;
           return await writeSession(ctx, async () => {
             if (version2 !== ctx.generation || ctx.disposed)
@@ -9379,6 +9499,11 @@ function refresh(ctx) {
             update(ctx, false);
           });
         }
+        if (offlinePro) {
+          ctx.lastCheck = Date.now();
+          return update(ctx, true, false, offlinePro.account, true);
+        }
+        token = void 0;
         return await writeSession(ctx, async () => {
           if (version2 !== ctx.generation || ctx.disposed)
             return;
@@ -9407,7 +9532,7 @@ function refresh(ctx) {
       }
       applyEntitlement(ctx, state);
       if (state.connected === true || state.pending !== true)
-        void rememberProCheck(ctx, record2.token, serverSaysPro(ctx, state), ctx.current.account);
+        await rememberProCheck(ctx, record2.token, serverSaysPro(ctx, state), ctx.current.account);
       delay = state.active !== true && (state.pending === true || Date.now() < ctx.fastPollUntil) ? 2500 : 6e4;
     } catch {
       if (version2 === ctx.generation)
@@ -9646,13 +9771,17 @@ async function checkWaiting(ctx) {
         return;
       if (w.email)
         ctx.lastSignIn = w.email.trim().slice(0, 254);
-      await ctx.storage.write(sessionRecord(ctx, { origin: w.origin, token: w.token }));
+      const stamped = serverSaysPro(ctx, body);
+      const stampedAccount = typeof body.account === "string" ? body.account.trim().slice(0, 64) : "";
+      await ctx.storage.write(sessionRecord(ctx, {
+        origin: w.origin,
+        token: w.token,
+        ...stamped && { proVerifiedAt: Date.now(), ...stampedAccount && { proAccount: stampedAccount } }
+      }));
       clearWaiting(ctx);
       ++ctx.generation;
       ctx.activeOrigin = w.origin;
       applyEntitlement(ctx, body);
-      if (serverSaysPro(ctx, body))
-        void rememberProCheck(ctx, w.token, true, ctx.current.account);
       schedule(ctx, body.active === true ? 6e4 : 2500);
     });
     return;
@@ -9813,7 +9942,11 @@ function maskPhone(phone) {
   }
   return /^1\d{10}$/.test(clean) ? `${clean.slice(0, 3)}****${clean.slice(7)}` : clean.slice(0, 32);
 }
-function phoneFailure(status) {
+function phoneFailure(status, hasWechatTx = false) {
+  if (hasWechatTx && status === 404)
+    return { ok: false, reason: "orderNotFound" };
+  if (status === 409)
+    return { ok: false, reason: "orderAlreadyLinked" };
   if (status === 400 || status === 401)
     return { ok: false, reason: "invalid" };
   return { ok: false, reason: status === 429 ? "rateLimited" : "unavailable" };
@@ -9825,9 +9958,10 @@ async function sendPhoneCode(ctx, phone, localeHint) {
   expectPurchase(ctx);
   const isEmail = phone.includes("@");
   const locale = clientLocale(ctx.kit, localeHint);
+  const postPayBind = ctx.current.pro === true && ctx.current.needsEmailLink === true;
   try {
     const origin = billingOrigin(ctx.kit, ctx.getOrigin());
-    if (!ctx.loginOnly) {
+    if (!ctx.loginOnly && !postPayBind) {
       try {
         const newFlow = () => ctx.flowCreation ??= createCheckoutFlow(ctx.kit, origin, void 0, void 0, locale).then((flow2) => ({ ...flow2, at: Date.now() })).finally(() => {
           ctx.flowCreation = void 0;
@@ -9854,11 +9988,11 @@ async function sendPhoneCode(ctx, phone, localeHint) {
         ctx.pendingCheckout = void 0;
       }
     }
-    const response = await phoneRequest(ctx, origin, "send", phone, void 0, locale);
+    const response = await phoneRequest(ctx, origin, "send", phone, void 0, locale, { forceCodeOnly: postPayBind });
     if (response.status === 204) {
       await rememberSignIn(ctx, phone);
       const pendingToken = ctx.kit.config.pendingTokenHeaders.map((name) => response.headers.get(name)?.trim()).find(Boolean);
-      if (pendingToken && /^[A-Za-z0-9_-]{43}$/.test(pendingToken))
+      if (!postPayBind && pendingToken && /^[A-Za-z0-9_-]{43}$/.test(pendingToken))
         await waitFor(ctx, origin, pendingToken, phone);
       return { ok: true, value: void 0 };
     }
@@ -9867,30 +10001,43 @@ async function sendPhoneCode(ctx, phone, localeHint) {
     return phoneFailure();
   }
 }
-async function signInByPhone(ctx, phone, code, localeHint) {
+async function signInByPhone(ctx, phone, code, localeHint, wechatTransactionId) {
   if (typeof phone !== "string" || !phone.trim() || phone.length > 254 || typeof code !== "string" || !/^\d{6}$/.test(code))
     return phoneFailure(400);
   await hydrateSession(ctx);
   const isEmail = phone.includes("@");
   const locale = clientLocale(ctx.kit, localeHint);
+  const cleanWxTx = typeof wechatTransactionId === "string" && wechatTransactionId.trim() ? wechatTransactionId.trim() : void 0;
+  const hasWxTx = Boolean(cleanWxTx);
   const version2 = ctx.generation;
   ctx.cachedOrder = void 0;
   try {
     const origin = billingOrigin(ctx.kit, ctx.getOrigin());
+    let existingToken;
+    try {
+      const stored = await ctx.storage.read();
+      if (stored) {
+        const record2 = JSON.parse(stored);
+        if (record2.origin === origin && typeof record2.token === "string")
+          existingToken = record2.token;
+      }
+    } catch {
+    }
+    const postPayBind = ctx.current.pro === true && ctx.current.needsEmailLink === true;
     let token;
     let checkoutUrl;
     let cookie;
     const flow = ctx.pendingCheckout;
-    if (!ctx.loginOnly && flow && flow.origin === origin) {
+    if (!ctx.loginOnly && !postPayBind && flow && flow.origin === origin) {
       const verifyAction = isEmail ? "email/verify" : "login";
-      const verifyBody = isEmail ? { email: phone, code } : { phone, code };
+      const verifyBody = isEmail ? { email: phone, code, ...cleanWxTx && { wechatTransactionId: cleanWxTx } } : { phone, code, ...cleanWxTx && { wechatTransactionId: cleanWxTx } };
       const loginRes = await checkoutPost(ctx.kit, flow.url, verifyAction, origin, verifyBody, flow.token, flow.cookie, locale);
       if (!loginRes.ok) {
-        if (loginRes.status === 401 || loginRes.status === 403 || loginRes.status === 404 || loginRes.status === 410) {
+        if (loginRes.status === 401 || loginRes.status === 403 || loginRes.status === 404 && !hasWxTx || loginRes.status === 410) {
           if (ctx.pendingCheckout === flow)
             ctx.pendingCheckout = void 0;
         }
-        return phoneFailure(loginRes.status);
+        return phoneFailure(loginRes.status, hasWxTx);
       }
       cookie = mergeCookies(flow.cookie, loginRes);
       token = flow.token;
@@ -9923,9 +10070,12 @@ async function signInByPhone(ctx, phone, code, localeHint) {
         }
       }
     } else {
-      const response = await phoneRequest(ctx, origin, "verify", phone, code, locale);
+      const response = await phoneRequest(ctx, origin, "verify", phone, code, locale, {
+        ...postPayBind && existingToken && { existingToken },
+        ...cleanWxTx && { wechatTransactionId: cleanWxTx }
+      });
       if (response.status !== 201)
-        return phoneFailure(response.status);
+        return phoneFailure(response.status, hasWxTx);
       cookie = mergeCookies(void 0, response);
       const body = await response.json();
       token = body.token;
@@ -9982,12 +10132,18 @@ async function signInByPhone(ctx, phone, code, localeHint) {
       const clean = phone.trim().slice(0, 254);
       if (clean)
         ctx.lastSignIn = clean;
-      await ctx.storage.write(sessionRecord(ctx, { origin, token, ...checkoutUrl && { checkoutUrl }, ...cookie && { cookie } }));
+      const stamped = state.active === true && state.connected === true;
+      const stampedAccount = typeof state.account === "string" ? state.account.trim().slice(0, 64) : "";
+      await ctx.storage.write(sessionRecord(ctx, {
+        origin,
+        token,
+        ...checkoutUrl && { checkoutUrl },
+        ...cookie && { cookie },
+        ...stamped && { proVerifiedAt: Date.now(), ...stampedAccount && { proAccount: stampedAccount } }
+      }));
       ++ctx.generation;
       ctx.activeOrigin = origin;
       applyEntitlement(ctx, state);
-      if (state.active === true && ctx.current.connected)
-        void rememberProCheck(ctx, token, true, ctx.current.account);
       if (ctx.cachedOrder?.result.status === "active")
         ctx.cachedOrder.result.state = ctx.current;
       schedule(ctx, ctx.cachedOrder?.result.status === "qr" || ctx.cachedOrder?.result.status === "redirect" ? 2500 : 6e4);
@@ -10016,7 +10172,7 @@ async function syncApplePurchase(ctx, tx) {
     }
     if (signedInToken) {
       if (await bindApplePurchaseToToken(ctx, origin, signedInToken, tx)) {
-        void rememberProCheck(ctx, signedInToken, true, ctx.current.account);
+        await rememberProCheck(ctx, signedInToken, true, ctx.current.account);
       }
     } else if (ctx.pendingAppleBind && ctx.pendingAppleBind.origin === origin && ctx.pendingAppleBind.expiresAt > Date.now()) {
       const pending = ctx.pendingAppleBind;
@@ -10028,12 +10184,15 @@ async function syncApplePurchase(ctx, tx) {
         clearWaiting(ctx);
         if (pending.phone)
           ctx.lastSignIn = pending.phone;
-        await ctx.storage.write(sessionRecord(ctx, { origin, token: pending.token }));
+        const stampedAccount = pending.account ? pending.account.trim().slice(0, 64) : "";
+        await ctx.storage.write(sessionRecord(ctx, {
+          origin,
+          token: pending.token,
+          ...bound && { proVerifiedAt: Date.now(), ...stampedAccount && { proAccount: stampedAccount } }
+        }));
         ++ctx.generation;
         ctx.activeOrigin = origin;
         update(ctx, true, true, pending.account);
-        if (bound)
-          void rememberProCheck(ctx, pending.token, true, ctx.current.account);
         schedule(ctx, 6e4);
       });
     }
@@ -10095,6 +10254,46 @@ async function cancelSubscription(ctx) {
     ctx.subscription = { expiresAt, renews: false, ...ctx.subscription?.trial && { trial: true } };
     update(ctx, ctx.current.pro, Boolean(ctx.current.connected), ctx.current.account, Boolean(ctx.current.signInAgain));
     return { ok: true, value: ctx.current };
+  } catch {
+    return { ok: false, reason: "unavailable" };
+  }
+}
+async function refundOrder(ctx) {
+  await hydrateSession(ctx);
+  let origin;
+  let token;
+  try {
+    ({ origin, token } = JSON.parse(await ctx.storage.read() ?? "{}"));
+  } catch {
+  }
+  if (typeof token !== "string" || origin !== billingOrigin(ctx.kit, ctx.getOrigin()))
+    return { ok: false, reason: "signedOut" };
+  try {
+    const res = await refundOrderRequest(origin, token);
+    if (res.status === 401)
+      return { ok: false, reason: "signedOut" };
+    if (res.status === 404)
+      return { ok: false, reason: "none" };
+    if (res.status === 409)
+      return { ok: false, reason: "alreadyUsed" };
+    if (res.status === 410)
+      return { ok: false, reason: "expired" };
+    if (!res.ok)
+      return { ok: false, reason: "unavailable" };
+    const answer = await res.json().catch(() => null);
+    const amountFen = typeof answer?.amountFen === "number" ? answer.amountFen : void 0;
+    if (answer?.status === "processing") {
+      expectPurchase(ctx);
+      schedule(ctx, 3e3);
+      return { ok: true, status: "processing", state: ctx.current, ...amountFen !== void 0 && { amountFen } };
+    }
+    if (answer?.status !== "refunded")
+      return { ok: false, reason: "unavailable" };
+    delete ctx.refundEligibleUntil;
+    delete ctx.subscription;
+    await rememberProCheck(ctx, token, false);
+    update(ctx, false, Boolean(ctx.current.connected), ctx.current.account, Boolean(ctx.current.signInAgain));
+    return { ok: true, status: "refunded", state: ctx.current, ...amountFen !== void 0 && { amountFen } };
   } catch {
     return { ok: false, reason: "unavailable" };
   }
@@ -10218,7 +10417,7 @@ async function orderPro(ctx, localeHint) {
       if (ent && ent.active === true) {
         applyEntitlement(ctx, ent);
         if (serverSaysPro(ctx, ent))
-          void rememberProCheck(ctx, record2.token, true, ctx.current.account);
+          await rememberProCheck(ctx, record2.token, true, ctx.current.account);
         schedule(ctx, 6e4);
         return { status: "active", state: ctx.current };
       }
@@ -10249,7 +10448,7 @@ async function orderPro(ctx, localeHint) {
         const ent = await rights.json();
         applyEntitlement(ctx, ent);
         if (serverSaysPro(ctx, ent))
-          void rememberProCheck(ctx, token, true, ctx.current.account);
+          await rememberProCheck(ctx, token, true, ctx.current.account);
       } else
         update(ctx, true, true, ctx.current.account);
       schedule(ctx, 6e4);
@@ -10337,8 +10536,8 @@ function inferMcpSpawnHost() {
     return "antigravity";
   if (env2.CLAUDECODE === "1" || env2.CLAUDE_PLUGIN_ROOT || env2.CLAUDE_CODE_ENTRYPOINT)
     return "claude-code";
-  for (const key of Object.keys(env2)) {
-    if (key.startsWith("CURSOR_"))
+  for (const key2 of Object.keys(env2)) {
+    if (key2.startsWith("CURSOR_"))
       return "cursor";
   }
   return void 0;
@@ -10394,7 +10593,7 @@ function createPromoKit(config3) {
   const stateFile = () => (0, import_node_path12.join)(dir(), "promo-state.json");
   const installFile = () => (0, import_node_path12.join)(dir(), `promo-install-${config3.app}`);
   const queueFile = () => (0, import_node_path12.join)(dir(), `promo-events-${config3.app}.json`);
-  const manifestFile = (key) => (0, import_node_path12.join)(dir(), `promo-manifest-${config3.app}-${key}.json`);
+  const manifestFile = (key2) => (0, import_node_path12.join)(dir(), `promo-manifest-${config3.app}-${key2}.json`);
   const installedDirs2 = { ...INSTALLED_DIRS, ...config3.installedDirs };
   let shownThisSession = 0;
   const picked = /* @__PURE__ */ new Map();
@@ -10501,15 +10700,15 @@ function createPromoKit(config3) {
   }
   async function manifest(request, origin_) {
     const params = query(request);
-    const key = (0, import_node_crypto2.createHash)("sha256").update(params.toString()).digest("hex").slice(0, 16);
-    const file2 = manifestFile(key);
+    const key2 = (0, import_node_crypto2.createHash)("sha256").update(params.toString()).digest("hex").slice(0, 16);
+    const file2 = manifestFile(key2);
     const cached2 = readJson2(file2);
     const valid = cached2 && typeof cached2.at === "number" && cached2.manifest && parsePromoManifest({ ...cached2.manifest, schema: 2, campaigns: cached2.manifest.items, policy: cached2.manifest.rules });
     const now = Date.now();
     const age = valid ? now - Math.min(cached2.at, now) : Infinity;
     if (valid && age < valid.ttlSeconds * 1e3)
       return valid;
-    const offline = !origin_ || feedOff() || (failedUntil.get(key) ?? 0) > now;
+    const offline = !origin_ || feedOff() || (failedUntil.get(key2) ?? 0) > now;
     if (!offline) {
       try {
         const url2 = new URL("/billing/v1/promo/manifest", origin_);
@@ -10531,7 +10730,7 @@ function createPromoKit(config3) {
         }
       } catch {
       }
-      failedUntil.set(key, now + RETRY_AFTER_FAILURE_MS);
+      failedUntil.set(key2, now + RETRY_AFTER_FAILURE_MS);
     }
     return valid && age < MAX_STALE_MS ? valid : void 0;
   }
@@ -10993,12 +11192,13 @@ function createLicenseKit(config3) {
       connect: (mode, localeHint) => connect2(ctx, mode, localeHint),
       orderPro: (localeHint) => orderPro(ctx, localeHint),
       sendPhoneCode: (phone, localeHint) => sendPhoneCode(ctx, phone, localeHint),
-      signInByPhone: (phone, code, localeHint) => signInByPhone(ctx, phone, code, localeHint),
+      signInByPhone: (phone, code, localeHint, wechatTransactionId) => signInByPhone(ctx, phone, code, localeHint, wechatTransactionId),
       ...appleIap && {
         syncApplePurchase: (tx) => syncApplePurchase(ctx, tx),
         revokeApplePurchase: (tx) => revokeApplePurchase(ctx, tx)
       },
       cancelSubscription: () => cancelSubscription(ctx),
+      refundOrder: () => refundOrder(ctx),
       deactivate: () => deactivate(ctx),
       trialStartedNow: () => ctx.trialStartedNow === true,
       onChange(listener) {
@@ -11043,7 +11243,7 @@ var FEEDBACK_ITEM_REPLY = /^feedback\/(fb_[0-9a-f]{24,32})\/messages$/;
 var FEEDBACK_CATEGORIES = /* @__PURE__ */ new Set(["bug", "feature", "billing", "ux", "other"]);
 var PROMO_EVENTS = /* @__PURE__ */ new Set(["shown", "clicked", "dismissed", "dismissed_app", "opted_out"]);
 var GET_PATHS = /* @__PURE__ */ new Set(["state", "events", "feedback", "feedback-thread"]);
-var POST_PATHS = /* @__PURE__ */ new Set(["checkout", "order-pro", "phone-send", "phone-verify", "signout", "subscription-cancel", "track", "feedback", "feedback-reply", "review-open"]);
+var POST_PATHS = /* @__PURE__ */ new Set(["checkout", "order-pro", "phone-send", "phone-verify", "signout", "subscription-cancel", "refund-order", "track", "feedback", "feedback-reply", "review-open"]);
 var PROMO_PATHS = /* @__PURE__ */ new Set(["promo", "promo-event", "promo-off"]);
 var Refusal = class extends Error {
   status;
@@ -11054,17 +11254,51 @@ var Refusal = class extends Error {
     this.body = body;
   }
 };
+function copyLivePricing(raw) {
+  if (!raw || typeof raw.priceFen !== "number" || typeof raw.priceZh !== "string")
+    return void 0;
+  const copyMap = (src) => {
+    if (!src || typeof src !== "object")
+      return void 0;
+    const out = {};
+    for (const [k, v] of Object.entries(src)) {
+      if (typeof v === "string")
+        out[k] = v;
+    }
+    return Object.keys(out).length ? out : void 0;
+  };
+  const zh = copyMap(raw.copy?.zh);
+  const en = copyMap(raw.copy?.en);
+  return {
+    priceFen: raw.priceFen,
+    priceZh: raw.priceZh,
+    ...typeof raw.priceCents === "number" && { priceCents: raw.priceCents },
+    ...typeof raw.priceEn === "string" && { priceEn: raw.priceEn },
+    ...raw.billingPeriod === "month" && { billingPeriod: "month" },
+    ...raw.cardBillingPeriod && { cardBillingPeriod: raw.cardBillingPeriod },
+    ...typeof raw.trialDays === "number" && { trialDays: raw.trialDays },
+    ...typeof raw.refundDays === "number" && { refundDays: raw.refundDays },
+    ...(zh || en) && { copy: { ...zh && { zh }, ...en && { en } } }
+  };
+}
 function stateFields(state) {
   const opens = typeof state.usage?.opens === "number" && Number.isSafeInteger(state.usage.opens) && state.usage.opens > 0 ? state.usage.opens : 0;
   const edits = typeof state.usage?.edits === "number" && Number.isSafeInteger(state.usage.edits) && state.usage.edits > 0 ? state.usage.edits : 0;
+  const pricing = copyLivePricing(state.pricing);
+  const fq = state.freeQuota;
+  const freeQuota = fq && typeof fq.total === "number" && fq.total > 0 && typeof fq.used === "number" && typeof fq.remaining === "number" ? { total: fq.total, used: fq.used, remaining: fq.remaining, activeAllowed: fq.activeAllowed === true } : void 0;
   return {
     pro: state.pro === true,
     ...typeof state.trialUntil === "number" && { trialUntil: state.trialUntil },
     ...typeof state.connected === "boolean" && { connected: state.connected },
     ...typeof state.account === "string" && { account: state.account },
+    ...state.needsEmailLink === true && { needsEmailLink: true },
+    ...freeQuota && { freeQuota },
     ...typeof state.lastSignIn === "string" && { lastSignIn: state.lastSignIn },
     ...state.signInAgain === true && { signInAgain: true },
     ...typeof state.expiresAt === "number" && Number.isFinite(state.expiresAt) && { expiresAt: state.expiresAt, renews: state.renews === true, ...state.trial === true && { trial: true } },
+    ...typeof state.refundEligibleUntil === "number" && Number.isFinite(state.refundEligibleUntil) && { refundEligibleUntil: state.refundEligibleUntil },
+    ...pricing && { pricing },
     ...state.reviewPrompt === true && { reviewPrompt: true },
     ...(opens > 0 || edits > 0) && { usage: { opens, edits } }
   };
@@ -11103,20 +11337,20 @@ function readBody(req, limit) {
       return tooLarge();
     const chunks = [];
     let size = 0;
-    let over = false;
+    let over2 = false;
     req.on("data", (chunk) => {
-      if (over)
+      if (over2)
         return;
       size += chunk.length;
       if (size > limit) {
-        over = true;
+        over2 = true;
         chunks.length = 0;
         tooLarge();
       } else
         chunks.push(chunk);
     });
     req.on("end", () => {
-      if (over)
+      if (over2)
         return;
       const raw = Buffer.concat(chunks).toString("utf8");
       try {
@@ -11232,7 +11466,8 @@ data: ${JSON.stringify(shown)}
         const license = service(binding);
         if (typeof license.signInByPhone !== "function")
           throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
-        const result = await license.signInByPhone(text2(body.phone), text2(body.code), ...locale);
+        const wxTx = typeof body.wechatTransactionId === "string" && body.wechatTransactionId.trim() ? body.wechatTransactionId.trim() : void 0;
+        const result = wxTx ? await license.signInByPhone(text2(body.phone), text2(body.code), locale[0], wxTx) : await license.signInByPhone(text2(body.phone), text2(body.code), ...locale);
         const answer = result.ok ? { ok: true, value: await present(result.value, binding, request) } : { ok: false, reason: result.reason };
         return { result: answer };
       }
@@ -11242,6 +11477,13 @@ data: ${JSON.stringify(shown)}
           throw new Refusal(501, "not supported", { error: "not supported" });
         const result = await license.cancelSubscription();
         return { result: result.ok ? { ok: true, value: await present(result.value, binding, request) } : result };
+      }
+      case "refund-order": {
+        const license = service(binding);
+        if (typeof license.refundOrder !== "function")
+          throw new Refusal(501, "not supported", { error: "not supported" });
+        const result = await license.refundOrder();
+        return { result: result.ok ? { ...result, state: await present(result.state, binding, request) } : result };
       }
       case "signout": {
         const license = service(binding);
@@ -11426,10 +11668,10 @@ function canonical(value) {
     return value.map((item) => item === void 0 ? null : canonical(item));
   if (value && typeof value === "object") {
     const out = {};
-    for (const key of Object.keys(value).sort()) {
-      const item = value[key];
+    for (const key2 of Object.keys(value).sort()) {
+      const item = value[key2];
       if (item !== void 0)
-        out[key] = canonical(item);
+        out[key2] = canonical(item);
     }
     return out;
   }
@@ -11470,6 +11712,14 @@ function builtInDemos(demos, options = {}) {
   };
 }
 
+// src/host-policy.ts
+var NO_PURCHASE_HOSTS = /* @__PURE__ */ new Set(["codex", "chatgpt"]);
+var NO_ADS_HOSTS = /* @__PURE__ */ new Set([...NO_PURCHASE_HOSTS, "claude", "claude-code", "claude-desktop"]);
+var key = (host) => (host ?? "").trim().toLowerCase();
+var purchaseAllowed = (host) => !NO_PURCHASE_HOSTS.has(key(host));
+var adsAllowed = (host) => !NO_ADS_HOSTS.has(key(host));
+var planPage = (locale) => locale === "zh" ? "https://www.zhiyuanv.com/domcraft.html" : "https://www.zhiyuanv.com/en/domcraft.html";
+
 // src/product.ts
 var import_node_os6 = require("node:os");
 var import_node_path14 = require("node:path");
@@ -11477,7 +11727,7 @@ var import_node_path14 = require("node:path");
 // package.json
 var package_default = {
   name: "domcraft",
-  version: "0.1.5",
+  version: "0.1.6",
   private: true,
   type: "module",
   description: "AI slop UI linter & WCAG contrast: audit HTML, JSX, Vue and CSS with 12 local rules (purple gradients, neon glow, off-grid spacing), get contrast fixes, locate elements to file:line, apply 10 design system presets. No LLM calls.",
@@ -11537,11 +11787,9 @@ var PRODUCT_CONFIG = {
   appName: "DomCraft",
   homeDir: ".domcraft",
   trialDays: 0,
-  billingPeriod: "month",
-  cardBillingPeriod: "year",
-  subscriptionTrialDays: 7
+  refundDays: 7
 };
-var PRICE = { zh: "\xA53.9", en: "$19.9", fen: 390, cents: 1990 };
+var PRICE = { zh: "\xA519.9", en: "$5", fen: 1990, cents: 500 };
 
 // src/product.ts
 var config = PRODUCT_CONFIG;
@@ -11559,7 +11807,6 @@ function productHome(product, env2 = process.env, home2 = (0, import_node_os6.ho
 }
 
 // src/account.ts
-var RESTORE_ONLY_HOSTS = /* @__PURE__ */ new Set(["codex", "claude", "claude-code", "claude-desktop", "antigravity"]);
 var PROMO_PLACEMENTS = ["ui_patch_compiled"];
 function createAccount(product = PRODUCT) {
   const sold = product.sold;
@@ -11576,17 +11823,17 @@ function createAccount(product = PRODUCT) {
   });
   const services = /* @__PURE__ */ new Map();
   function service(mode, host) {
-    const key = `${mode}:${host}`;
-    let found = services.get(key);
+    const key2 = `${mode}:${host}`;
+    let found = services.get(key2);
     if (!found) {
       found = kit.licenseService(kit.fileSessionStorage(), origin, { loginOnly: mode === "restore", host });
-      services.set(key, found);
+      services.set(key2, found);
     }
     return found;
   }
   function bind(hostHint, accountHint) {
     const host = (hostHint || env2("HOST") || notedMcpHost() || "browser").trim().toLowerCase() || "browser";
-    const mode = accountHint === "restore" || RESTORE_ONLY_HOSTS.has(host) ? "restore" : "purchase";
+    const mode = accountHint === "restore" || !purchaseAllowed(host) ? "restore" : "purchase";
     return { service: service(mode, host), account: mode, host };
   }
   return {
@@ -11612,7 +11859,7 @@ function createAccount(product = PRODUCT) {
         completed,
         enabled(binding) {
           asked = binding.service;
-          return true;
+          return adsAllowed(binding.host);
         }
       };
     },
@@ -11783,9 +12030,9 @@ var util;
   };
   util2.objectKeys = typeof Object.keys === "function" ? (obj) => Object.keys(obj) : (object3) => {
     const keys = [];
-    for (const key in object3) {
-      if (Object.prototype.hasOwnProperty.call(object3, key)) {
-        keys.push(key);
+    for (const key2 in object3) {
+      if (Object.prototype.hasOwnProperty.call(object3, key2)) {
+        keys.push(key2);
       }
     }
     return keys;
@@ -12192,10 +12439,10 @@ var ParseStatus = class _ParseStatus {
   static async mergeObjectAsync(status, pairs) {
     const syncPairs = [];
     for (const pair of pairs) {
-      const key = await pair.key;
+      const key2 = await pair.key;
       const value = await pair.value;
       syncPairs.push({
-        key,
+        key: key2,
         value
       });
     }
@@ -12204,17 +12451,17 @@ var ParseStatus = class _ParseStatus {
   static mergeObjectSync(status, pairs) {
     const finalObject = {};
     for (const pair of pairs) {
-      const { key, value } = pair;
-      if (key.status === "aborted")
+      const { key: key2, value } = pair;
+      if (key2.status === "aborted")
         return INVALID;
       if (value.status === "aborted")
         return INVALID;
-      if (key.status === "dirty")
+      if (key2.status === "dirty")
         status.dirty();
       if (value.status === "dirty")
         status.dirty();
-      if (key.value !== "__proto__" && (typeof value.value !== "undefined" || pair.alwaysSet)) {
-        finalObject[key.value] = value.value;
+      if (key2.value !== "__proto__" && (typeof value.value !== "undefined" || pair.alwaysSet)) {
+        finalObject[key2.value] = value.value;
       }
     }
     return { status: status.value, value: finalObject };
@@ -12239,12 +12486,12 @@ var errorUtil;
 
 // node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
-  constructor(parent, value, path, key) {
+  constructor(parent, value, path, key2) {
     this._cachedPath = [];
     this.parent = parent;
     this.data = value;
     this._path = path;
-    this._key = key;
+    this._key = key2;
   }
   get path() {
     if (!this._cachedPath.length) {
@@ -13989,9 +14236,9 @@ ZodArray.create = (schema, params) => {
 function deepPartialify(schema) {
   if (schema instanceof ZodObject) {
     const newShape = {};
-    for (const key in schema.shape) {
-      const fieldSchema = schema.shape[key];
-      newShape[key] = ZodOptional.create(deepPartialify(fieldSchema));
+    for (const key2 in schema.shape) {
+      const fieldSchema = schema.shape[key2];
+      newShape[key2] = ZodOptional.create(deepPartialify(fieldSchema));
     }
     return new ZodObject({
       ...schema._def,
@@ -14042,29 +14289,29 @@ var ZodObject = class _ZodObject extends ZodType {
     const { shape, keys: shapeKeys } = this._getCached();
     const extraKeys = [];
     if (!(this._def.catchall instanceof ZodNever && this._def.unknownKeys === "strip")) {
-      for (const key in ctx.data) {
-        if (!shapeKeys.includes(key)) {
-          extraKeys.push(key);
+      for (const key2 in ctx.data) {
+        if (!shapeKeys.includes(key2)) {
+          extraKeys.push(key2);
         }
       }
     }
     const pairs = [];
-    for (const key of shapeKeys) {
-      const keyValidator = shape[key];
-      const value = ctx.data[key];
+    for (const key2 of shapeKeys) {
+      const keyValidator = shape[key2];
+      const value = ctx.data[key2];
       pairs.push({
-        key: { status: "valid", value: key },
-        value: keyValidator._parse(new ParseInputLazyPath(ctx, value, ctx.path, key)),
-        alwaysSet: key in ctx.data
+        key: { status: "valid", value: key2 },
+        value: keyValidator._parse(new ParseInputLazyPath(ctx, value, ctx.path, key2)),
+        alwaysSet: key2 in ctx.data
       });
     }
     if (this._def.catchall instanceof ZodNever) {
       const unknownKeys = this._def.unknownKeys;
       if (unknownKeys === "passthrough") {
-        for (const key of extraKeys) {
+        for (const key2 of extraKeys) {
           pairs.push({
-            key: { status: "valid", value: key },
-            value: { status: "valid", value: ctx.data[key] }
+            key: { status: "valid", value: key2 },
+            value: { status: "valid", value: ctx.data[key2] }
           });
         }
       } else if (unknownKeys === "strict") {
@@ -14081,15 +14328,15 @@ var ZodObject = class _ZodObject extends ZodType {
       }
     } else {
       const catchall = this._def.catchall;
-      for (const key of extraKeys) {
-        const value = ctx.data[key];
+      for (const key2 of extraKeys) {
+        const value = ctx.data[key2];
         pairs.push({
-          key: { status: "valid", value: key },
+          key: { status: "valid", value: key2 },
           value: catchall._parse(
-            new ParseInputLazyPath(ctx, value, ctx.path, key)
+            new ParseInputLazyPath(ctx, value, ctx.path, key2)
             //, ctx.child(key), value, getParsedType(value)
           ),
-          alwaysSet: key in ctx.data
+          alwaysSet: key2 in ctx.data
         });
       }
     }
@@ -14097,10 +14344,10 @@ var ZodObject = class _ZodObject extends ZodType {
       return Promise.resolve().then(async () => {
         const syncPairs = [];
         for (const pair of pairs) {
-          const key = await pair.key;
+          const key2 = await pair.key;
           const value = await pair.value;
           syncPairs.push({
-            key,
+            key: key2,
             value,
             alwaysSet: pair.alwaysSet
           });
@@ -14225,8 +14472,8 @@ var ZodObject = class _ZodObject extends ZodType {
   //   }) as any;
   //   return merged;
   // }
-  setKey(key, schema) {
-    return this.augment({ [key]: schema });
+  setKey(key2, schema) {
+    return this.augment({ [key2]: schema });
   }
   // merge<Incoming extends AnyZodObject>(
   //   merging: Incoming
@@ -14257,9 +14504,9 @@ var ZodObject = class _ZodObject extends ZodType {
   }
   pick(mask) {
     const shape = {};
-    for (const key of util.objectKeys(mask)) {
-      if (mask[key] && this.shape[key]) {
-        shape[key] = this.shape[key];
+    for (const key2 of util.objectKeys(mask)) {
+      if (mask[key2] && this.shape[key2]) {
+        shape[key2] = this.shape[key2];
       }
     }
     return new _ZodObject({
@@ -14269,9 +14516,9 @@ var ZodObject = class _ZodObject extends ZodType {
   }
   omit(mask) {
     const shape = {};
-    for (const key of util.objectKeys(this.shape)) {
-      if (!mask[key]) {
-        shape[key] = this.shape[key];
+    for (const key2 of util.objectKeys(this.shape)) {
+      if (!mask[key2]) {
+        shape[key2] = this.shape[key2];
       }
     }
     return new _ZodObject({
@@ -14287,12 +14534,12 @@ var ZodObject = class _ZodObject extends ZodType {
   }
   partial(mask) {
     const newShape = {};
-    for (const key of util.objectKeys(this.shape)) {
-      const fieldSchema = this.shape[key];
-      if (mask && !mask[key]) {
-        newShape[key] = fieldSchema;
+    for (const key2 of util.objectKeys(this.shape)) {
+      const fieldSchema = this.shape[key2];
+      if (mask && !mask[key2]) {
+        newShape[key2] = fieldSchema;
       } else {
-        newShape[key] = fieldSchema.optional();
+        newShape[key2] = fieldSchema.optional();
       }
     }
     return new _ZodObject({
@@ -14302,16 +14549,16 @@ var ZodObject = class _ZodObject extends ZodType {
   }
   required(mask) {
     const newShape = {};
-    for (const key of util.objectKeys(this.shape)) {
-      if (mask && !mask[key]) {
-        newShape[key] = this.shape[key];
+    for (const key2 of util.objectKeys(this.shape)) {
+      if (mask && !mask[key2]) {
+        newShape[key2] = this.shape[key2];
       } else {
-        const fieldSchema = this.shape[key];
+        const fieldSchema = this.shape[key2];
         let newField = fieldSchema;
         while (newField instanceof ZodOptional) {
           newField = newField._def.innerType;
         }
-        newShape[key] = newField;
+        newShape[key2] = newField;
       }
     }
     return new _ZodObject({
@@ -14555,18 +14802,18 @@ function mergeValues(a, b) {
     return { valid: true, data: a };
   } else if (aType === ZodParsedType.object && bType === ZodParsedType.object) {
     const bKeys = util.objectKeys(b);
-    const sharedKeys = util.objectKeys(a).filter((key) => bKeys.indexOf(key) !== -1);
+    const sharedKeys = util.objectKeys(a).filter((key2) => bKeys.indexOf(key2) !== -1);
     const newObj = { ...a, ...b };
     if (Object.prototype.hasOwnProperty.call(newObj, "__proto__"))
       delete newObj.__proto__;
-    for (const key of sharedKeys) {
-      if (key === "__proto__")
+    for (const key2 of sharedKeys) {
+      if (key2 === "__proto__")
         continue;
-      const sharedValue = mergeValues(a[key], b[key]);
+      const sharedValue = mergeValues(a[key2], b[key2]);
       if (!sharedValue.valid) {
         return { valid: false };
       }
-      newObj[key] = sharedValue.data;
+      newObj[key2] = sharedValue.data;
     }
     return { valid: true, data: newObj };
   } else if (aType === ZodParsedType.array && bType === ZodParsedType.array) {
@@ -14730,11 +14977,11 @@ var ZodRecord = class _ZodRecord extends ZodType {
     const pairs = [];
     const keyType = this._def.keyType;
     const valueType = this._def.valueType;
-    for (const key in ctx.data) {
+    for (const key2 in ctx.data) {
       pairs.push({
-        key: keyType._parse(new ParseInputLazyPath(ctx, key, ctx.path, key)),
-        value: valueType._parse(new ParseInputLazyPath(ctx, ctx.data[key], ctx.path, key)),
-        alwaysSet: key in ctx.data
+        key: keyType._parse(new ParseInputLazyPath(ctx, key2, ctx.path, key2)),
+        value: valueType._parse(new ParseInputLazyPath(ctx, ctx.data[key2], ctx.path, key2)),
+        alwaysSet: key2 in ctx.data
       });
     }
     if (ctx.common.async) {
@@ -14782,9 +15029,9 @@ var ZodMap = class extends ZodType {
     }
     const keyType = this._def.keyType;
     const valueType = this._def.valueType;
-    const pairs = [...ctx.data.entries()].map(([key, value], index) => {
+    const pairs = [...ctx.data.entries()].map(([key2, value], index) => {
       return {
-        key: keyType._parse(new ParseInputLazyPath(ctx, key, ctx.path, [index, "key"])),
+        key: keyType._parse(new ParseInputLazyPath(ctx, key2, ctx.path, [index, "key"])),
         value: valueType._parse(new ParseInputLazyPath(ctx, value, ctx.path, [index, "value"]))
       };
     });
@@ -14792,30 +15039,30 @@ var ZodMap = class extends ZodType {
       const finalMap = /* @__PURE__ */ new Map();
       return Promise.resolve().then(async () => {
         for (const pair of pairs) {
-          const key = await pair.key;
+          const key2 = await pair.key;
           const value = await pair.value;
-          if (key.status === "aborted" || value.status === "aborted") {
+          if (key2.status === "aborted" || value.status === "aborted") {
             return INVALID;
           }
-          if (key.status === "dirty" || value.status === "dirty") {
+          if (key2.status === "dirty" || value.status === "dirty") {
             status.dirty();
           }
-          finalMap.set(key.value, value.value);
+          finalMap.set(key2.value, value.value);
         }
         return { status: status.value, value: finalMap };
       });
     } else {
       const finalMap = /* @__PURE__ */ new Map();
       for (const pair of pairs) {
-        const key = pair.key;
+        const key2 = pair.key;
         const value = pair.value;
-        if (key.status === "aborted" || value.status === "aborted") {
+        if (key2.status === "aborted" || value.status === "aborted") {
           return INVALID;
         }
-        if (key.status === "dirty" || value.status === "dirty") {
+        if (key2.status === "dirty" || value.status === "dirty") {
           status.dirty();
         }
-        finalMap.set(key.value, value.value);
+        finalMap.set(key2.value, value.value);
       }
       return { status: status.value, value: finalMap };
     }
@@ -16104,9 +16351,9 @@ function floatSafeRemainder2(val, step) {
   return ratio - roundedRatio;
 }
 var EVALUATING = /* @__PURE__ */ Symbol("evaluating");
-function defineLazy(object3, key, getter) {
+function defineLazy(object3, key2, getter) {
   let value = void 0;
-  Object.defineProperty(object3, key, {
+  Object.defineProperty(object3, key2, {
     get() {
       if (value === EVALUATING) {
         return void 0;
@@ -16118,7 +16365,7 @@ function defineLazy(object3, key, getter) {
       return value;
     },
     set(v) {
-      Object.defineProperty(object3, key, {
+      Object.defineProperty(object3, key2, {
         value: v
         // configurable: true,
       });
@@ -16144,47 +16391,47 @@ function rawShape(def) {
 function sourceShape(schema) {
   return rawShape(schema._zod.def) ?? schema._zod.def.shape;
 }
-function deferProp(target, key, getter) {
-  Object.defineProperty(target, key, {
+function deferProp(target, key2, getter) {
+  Object.defineProperty(target, key2, {
     get() {
       const value = getter();
-      assignProp(this, key, value);
+      assignProp(this, key2, value);
       return value;
     },
     enumerable: true,
     configurable: true
   });
 }
-function putProp(target, key, value) {
-  if (key in target)
-    assignProp(target, key, value);
+function putProp(target, key2, value) {
+  if (key2 in target)
+    assignProp(target, key2, value);
   else
-    target[key] = value;
+    target[key2] = value;
 }
 function mirrorShape(target, source, keys, wrap) {
   const raw = sourceShape(source);
-  for (const key of keys) {
-    const desc = Object.getOwnPropertyDescriptor(raw, key);
+  for (const key2 of keys) {
+    const desc = Object.getOwnPropertyDescriptor(raw, key2);
     if (!desc.enumerable)
       continue;
     if (desc.get) {
-      deferProp(target, key, () => {
-        const value = source._zod.def.shape[key];
-        return wrap ? wrap(value, key) : value;
+      deferProp(target, key2, () => {
+        const value = source._zod.def.shape[key2];
+        return wrap ? wrap(value, key2) : value;
       });
     } else
-      putProp(target, key, wrap ? wrap(desc.value, key) : desc.value);
+      putProp(target, key2, wrap ? wrap(desc.value, key2) : desc.value);
   }
 }
 function mirrorProps(target, source) {
-  for (const key of Reflect.ownKeys(source)) {
-    const desc = Object.getOwnPropertyDescriptor(source, key);
+  for (const key2 of Reflect.ownKeys(source)) {
+    const desc = Object.getOwnPropertyDescriptor(source, key2);
     if (!desc.enumerable)
       continue;
     if (desc.get)
-      deferProp(target, key, () => source[key]);
+      deferProp(target, key2, () => source[key2]);
     else
-      putProp(target, key, desc.value);
+      putProp(target, key2, desc.value);
   }
 }
 function mergeDefs(...defs) {
@@ -16201,11 +16448,11 @@ function cloneDef(schema) {
 function getElementAtPath(obj, path) {
   if (!path)
     return obj;
-  return path.reduce((acc, key) => acc?.[key], obj);
+  return path.reduce((acc, key2) => acc?.[key2], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
-  const promises = keys.map((key) => promisesObj[key]);
+  const promises = keys.map((key2) => promisesObj[key2]);
   return Promise.all(promises).then((results) => {
     const resolvedObj = {};
     for (let i = 0; i < keys.length; i++) {
@@ -16277,8 +16524,8 @@ function shallowClone(o) {
 }
 function numKeys(data) {
   let keyCount = 0;
-  for (const key in data) {
-    if (Object.prototype.hasOwnProperty.call(data, key)) {
+  for (const key2 in data) {
+    if (Object.prototype.hasOwnProperty.call(data, key2)) {
       keyCount++;
     }
   }
@@ -16432,12 +16679,12 @@ function pick(schema, mask) {
 function maskedKeys(schema, mask) {
   const raw = sourceShape(schema);
   const keys = [];
-  for (const key of Reflect.ownKeys(mask)) {
-    if (!Object.getOwnPropertyDescriptor(raw, key)?.enumerable) {
-      throw new Error(`Unrecognized key: "${String(key)}"`);
+  for (const key2 of Reflect.ownKeys(mask)) {
+    if (!Object.getOwnPropertyDescriptor(raw, key2)?.enumerable) {
+      throw new Error(`Unrecognized key: "${String(key2)}"`);
     }
-    if (mask[key])
-      keys.push(key);
+    if (mask[key2])
+      keys.push(key2);
   }
   return keys;
 }
@@ -16450,7 +16697,7 @@ function omit(schema, mask) {
   }
   const omitted = new Set(maskedKeys(schema, mask));
   const newShape = {};
-  mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)).filter((key) => !omitted.has(key)));
+  mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)).filter((key2) => !omitted.has(key2)));
   return clone(schema, mergeDefs(currDef, { shape: newShape, checks: [] }));
 }
 function extend(schema, shape) {
@@ -16461,8 +16708,8 @@ function extend(schema, shape) {
   const hasChecks = checks && checks.length > 0;
   if (hasChecks) {
     const existingShape = sourceShape(schema);
-    for (const key of Reflect.ownKeys(shape)) {
-      if (Object.getOwnPropertyDescriptor(existingShape, key) !== void 0) {
+    for (const key2 of Reflect.ownKeys(shape)) {
+      if (Object.getOwnPropertyDescriptor(existingShape, key2) !== void 0) {
         throw new Error("Cannot overwrite keys on object schemas containing refinements. Use `.safeExtend()` instead.");
       }
     }
@@ -16509,15 +16756,15 @@ function partial(Class2, schema, mask, name = "partial") {
   }
   const selected = mask ? new Set(maskedKeys(schema, mask)) : void 0;
   const newShape = {};
-  mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)), Class2 && ((value, key) => selected && !selected.has(key) ? value : new Class2({ type: "optional", innerType: value })));
+  mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)), Class2 && ((value, key2) => selected && !selected.has(key2) ? value : new Class2({ type: "optional", innerType: value })));
   return clone(schema, mergeDefs(schema._zod.def, { shape: newShape, checks: [] }));
 }
 function required(Class2, schema, mask) {
   const selected = mask ? new Set(maskedKeys(schema, mask)) : void 0;
   const newShape = {};
-  mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)), (value, key) => (
+  mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)), (value, key2) => (
     // overwrite with non-optional
-    selected && !selected.has(key) ? value : new Class2({ type: "nonoptional", innerType: value })
+    selected && !selected.has(key2) ? value : new Class2({ type: "nonoptional", innerType: value })
   ));
   return clone(schema, mergeDefs(schema._zod.def, { shape: newShape }));
 }
@@ -16704,46 +16951,46 @@ var Class = class {
   }
 };
 function members(proto, table) {
-  for (const key in table) {
-    const desc = Object.getOwnPropertyDescriptor(table, key);
+  for (const key2 in table) {
+    const desc = Object.getOwnPropertyDescriptor(table, key2);
     if (desc.get)
-      Object.defineProperty(proto, key, { ...desc, enumerable: false });
+      Object.defineProperty(proto, key2, { ...desc, enumerable: false });
     else
-      defineBound(proto, key, desc.value);
+      defineBound(proto, key2, desc.value);
   }
 }
-function own(inst, key, value, enumerable = true) {
-  Object.defineProperty(inst, key, { configurable: true, writable: true, enumerable, value });
+function own(inst, key2, value, enumerable = true) {
+  Object.defineProperty(inst, key2, { configurable: true, writable: true, enumerable, value });
   return value;
 }
-function hide(inst, key, value) {
-  return own(inst, key, value, false);
+function hide(inst, key2, value) {
+  return own(inst, key2, value, false);
 }
 // @__NO_SIDE_EFFECTS__
 function derived(computes, table) {
-  for (const key in computes) {
-    const compute = computes[key];
-    Object.defineProperty(table, key, {
+  for (const key2 in computes) {
+    const compute = computes[key2];
+    Object.defineProperty(table, key2, {
       configurable: true,
       enumerable: true,
       get() {
-        return own(this, key, compute(this));
+        return own(this, key2, compute(this));
       },
       set(value) {
-        own(this, key, value);
+        own(this, key2, value);
       }
     });
   }
   return table;
 }
-function defineBound(proto, key, fn) {
-  Object.defineProperty(proto, key, {
+function defineBound(proto, key2, fn) {
+  Object.defineProperty(proto, key2, {
     configurable: true,
     get() {
-      return this == null ? fn : own(this, key, fn.bind(this));
+      return this == null ? fn : own(this, key2, fn.bind(this));
     },
     set(value) {
-      own(this, key, value);
+      own(this, key2, value);
     }
   });
 }
@@ -16760,53 +17007,53 @@ var breaker = {
     return void 0;
   }
 };
-function defineLazyInternal(inst, key, compute) {
+function defineLazyInternal(inst, key2, compute) {
   const proto = Object.getPrototypeOf(inst._zod);
-  if (key in proto && installing !== inst._zod) {
+  if (key2 in proto && installing !== inst._zod) {
     installing = void 0;
     return;
   }
   installing = inst._zod;
-  Object.defineProperty(proto, key, {
+  Object.defineProperty(proto, key2, {
     configurable: true,
     get() {
-      Object.defineProperty(this, key, breaker);
+      Object.defineProperty(this, key2, breaker);
       const outer = broke;
       broke = false;
       try {
         const value = compute(this);
         if (broke)
-          delete this[key];
+          delete this[key2];
         else
-          Object.defineProperty(this, key, { configurable: true, writable: true, value });
+          Object.defineProperty(this, key2, { configurable: true, writable: true, value });
         broke = broke || outer;
         return value;
       } catch (err) {
-        delete this[key];
+        delete this[key2];
         broke = broke || outer;
         throw err;
       }
     },
     set(value) {
-      Object.defineProperty(this, key, { configurable: true, writable: true, value });
+      Object.defineProperty(this, key2, { configurable: true, writable: true, value });
     }
   });
 }
-function installLazyProp(inst, key, make, enumerable) {
-  const proto = claim(inst, key);
+function installLazyProp(inst, key2, make, enumerable) {
+  const proto = claim(inst, key2);
   if (!proto)
     return;
-  Object.defineProperty(proto, key, {
+  Object.defineProperty(proto, key2, {
     configurable: true,
     get() {
       const desc = { configurable: true, writable: true, enumerable, value: void 0 };
-      Object.defineProperty(this, key, desc);
+      Object.defineProperty(this, key2, desc);
       desc.value = make(this);
-      Object.defineProperty(this, key, desc);
+      Object.defineProperty(this, key2, desc);
       return desc.value;
     },
     set(value) {
-      Object.defineProperty(this, key, { configurable: true, writable: true, enumerable, value });
+      Object.defineProperty(this, key2, { configurable: true, writable: true, enumerable, value });
     }
   });
 }
@@ -16983,15 +17230,15 @@ var $ZodError = $constructor("$ZodError", initializer);
 var $ZodRealError = $constructor("$ZodError", initializer, void 0, {
   Parent: Error
 });
-function node(obj, key, make) {
-  if (!Object.prototype.hasOwnProperty.call(obj, key)) {
-    if (key === "__proto__") {
-      Object.defineProperty(obj, key, { value: make(), writable: true, enumerable: true, configurable: true });
+function node(obj, key2, make) {
+  if (!Object.prototype.hasOwnProperty.call(obj, key2)) {
+    if (key2 === "__proto__") {
+      Object.defineProperty(obj, key2, { value: make(), writable: true, enumerable: true, configurable: true });
     } else {
-      obj[key] = make();
+      obj[key2] = make();
     }
   }
-  return obj[key];
+  return obj[key2];
 }
 function flattenError(error62, mapper = (issue2) => issue2.message) {
   const fieldErrors = {};
@@ -17900,16 +18147,16 @@ var $ZodCheckProperties = /* @__PURE__ */ $constructor("$ZodCheckProperties", (i
       payload.issues.push({ expected: "object", code: "invalid_type", input: payload.value, inst });
       return void 0;
     }
-    entries ?? (entries = Reflect.ownKeys(def.shape).map((key) => [key, def.shape[key]]));
+    entries ?? (entries = Reflect.ownKeys(def.shape).map((key2) => [key2, def.shape[key2]]));
     const input2 = payload.value;
     let proms;
-    for (const [key, schema] of entries) {
-      const result = schema._zod.run({ value: input2[key], issues: [] }, {});
+    for (const [key2, schema] of entries) {
+      const result = schema._zod.run({ value: input2[key2], issues: [] }, {});
       if (result instanceof Promise) {
         proms ?? (proms = []);
-        proms.push(result.then((result2) => handleCheckPropertyResult(result2, payload, key)));
+        proms.push(result.then((result2) => handleCheckPropertyResult(result2, payload, key2)));
       } else {
-        handleCheckPropertyResult(result, payload, key);
+        handleCheckPropertyResult(result, payload, key2);
       }
     }
     if (proms)
@@ -18810,8 +19057,8 @@ var $ZodArray = /* @__PURE__ */ $constructor("$ZodArray", (inst, def) => {
   };
   capSize(inst, arraySize);
 });
-function handlePropertyResult(result, final, key, input2, optin, optout) {
-  const isPresent = key in input2;
+function handlePropertyResult(result, final, key2, input2, optin, optout) {
+  const isPresent = key2 in input2;
   const isOptionalOut = optout === "optional";
   if (!isPresent && isOptionalOut && optin === "optional") {
     return;
@@ -18820,7 +19067,7 @@ function handlePropertyResult(result, final, key, input2, optin, optout) {
     if (optin !== void 0 && isOptionalOut && !isPresent) {
       return;
     }
-    final.issues.push(...prefixIssues(key, result.issues));
+    final.issues.push(...prefixIssues(key2, result.issues));
   }
   if (!isPresent && optin === void 0) {
     if (!result.issues.length) {
@@ -18828,17 +19075,17 @@ function handlePropertyResult(result, final, key, input2, optin, optout) {
         code: "invalid_type",
         expected: "nonoptional",
         input: void 0,
-        path: [key]
+        path: [key2]
       });
     }
     return;
   }
   if (result.value === void 0) {
     if (isPresent || optin === "defaulted" && !isOptionalOut) {
-      final.value[key] = void 0;
+      final.value[key2] = void 0;
     }
   } else {
-    final.value[key] = result.value;
+    final.value[key2] = result.value;
   }
 }
 var NO_SYMBOL_KEYS = [];
@@ -18871,28 +19118,28 @@ function handleCatchall(proms, input2, payload, ctx, def, inst, abortEarly) {
   const optin = _catchall.optin;
   const optout = _catchall.optout;
   let seen = 0;
-  for (const key in input2) {
+  for (const key2 in input2) {
     if (abortEarly && payload.issues.length !== seen) {
       if (aborted(payload, seen))
         break;
       seen = payload.issues.length;
     }
-    if (keySet.has(key))
+    if (keySet.has(key2))
       continue;
-    if (key === "__proto__") {
+    if (key2 === "__proto__") {
       if (t === "never")
-        unrecognized.push(key);
+        unrecognized.push(key2);
       continue;
     }
     if (t === "never") {
-      unrecognized.push(key);
+      unrecognized.push(key2);
       continue;
     }
-    const r = _catchall.run({ value: input2[key], issues: [] }, ctx);
+    const r = _catchall.run({ value: input2[key2], issues: [] }, ctx);
     if (r instanceof Promise) {
-      proms.push(r.then((r2) => handlePropertyResult(r2, payload, key, input2, optin, optout)));
+      proms.push(r.then((r2) => handlePropertyResult(r2, payload, key2, input2, optin, optout)));
     } else {
-      handlePropertyResult(r, payload, key, input2, optin, optout);
+      handlePropertyResult(r, payload, key2, input2, optin, optout);
     }
   }
   if (unrecognized.length) {
@@ -18929,16 +19176,16 @@ var $ZodObject = /* @__PURE__ */ $constructor("$ZodObject", (inst, def) => {
   defineLazyInternal(inst, "propValues", (zod) => {
     const shape = zod.def.shape;
     const propValues = {};
-    for (const key in shape) {
-      const field = shape[key]._zod;
+    for (const key2 in shape) {
+      const field = shape[key2]._zod;
       if (field.values) {
-        if (!Object.prototype.hasOwnProperty.call(propValues, key)) {
-          assignProp(propValues, key, /* @__PURE__ */ new Set());
+        if (!Object.prototype.hasOwnProperty.call(propValues, key2)) {
+          assignProp(propValues, key2, /* @__PURE__ */ new Set());
         }
         for (const v of field.values)
-          propValues[key].add(v);
+          propValues[key2].add(v);
         if (field.optin !== void 0)
-          propValues[key].add(void 0);
+          propValues[key2].add(void 0);
       }
     }
     return propValues;
@@ -18965,22 +19212,22 @@ var $ZodObject = /* @__PURE__ */ $constructor("$ZodObject", (inst, def) => {
     const shape = value.shape;
     const abortEarly = ctx?.abortEarly;
     let seen = payload.issues.length;
-    for (const key of value.allKeys) {
+    for (const key2 of value.allKeys) {
       if (abortEarly && payload.issues.length !== seen) {
         if (aborted(payload, seen))
           break;
         seen = payload.issues.length;
       }
-      if (key === "__proto__")
+      if (key2 === "__proto__")
         continue;
-      const el = shape[key];
+      const el = shape[key2];
       const optin = el._zod.optin;
       const optout = el._zod.optout;
-      const r = el._zod.run({ value: input2[key], issues: [] }, ctx);
+      const r = el._zod.run({ value: input2[key2], issues: [] }, ctx);
       if (r instanceof Promise) {
-        proms.push(r.then((r2) => handlePropertyResult(r2, payload, key, input2, optin, optout)));
+        proms.push(r.then((r2) => handlePropertyResult(r2, payload, key2, input2, optin, optout)));
       } else {
-        handlePropertyResult(r, payload, key, input2, optin, optout);
+        handlePropertyResult(r, payload, key2, input2, optin, optout);
       }
     }
     if (!catchall) {
@@ -19014,17 +19261,17 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
     doc.write(`const input = payload.value;`);
     const ids = /* @__PURE__ */ Object.create(null);
     let counter = 0;
-    for (const key of normalized.allKeys) {
-      ids[key] = `key_${counter++}`;
+    for (const key2 of normalized.allKeys) {
+      ids[key2] = `key_${counter++}`;
     }
     doc.write(memo2 ? `const newResult = memo.alloc(inst, payload, {}, ctx);` : `const newResult = {};`);
-    for (const key of normalized.allKeys) {
-      if (key === "__proto__")
+    for (const key2 of normalized.allKeys) {
+      if (key2 === "__proto__")
         continue;
-      const id = ids[key];
-      const k = typeof key === "symbol" ? `syms[${syms.indexOf(key)}]` : esc(key);
+      const id = ids[key2];
+      const k = typeof key2 === "symbol" ? `syms[${syms.indexOf(key2)}]` : esc(key2);
       const isPresent = `${k} in input`;
-      const schema = shape[key];
+      const schema = shape[key2];
       const optin = schema?._zod?.optin;
       const isOptionalIn = optin !== void 0;
       const isOptionalOut = schema?._zod?.optout === "optional";
@@ -19358,21 +19605,21 @@ function mergeValues2(a, b) {
   }
   if (isPlainObject(a) && isPlainObject(b)) {
     const bKeys = Object.keys(b);
-    const sharedKeys = Object.keys(a).filter((key) => bKeys.indexOf(key) !== -1);
+    const sharedKeys = Object.keys(a).filter((key2) => bKeys.indexOf(key2) !== -1);
     const newObj = { ...a, ...b };
     if (Object.prototype.hasOwnProperty.call(newObj, "__proto__"))
       delete newObj.__proto__;
-    for (const key of sharedKeys) {
-      if (key === "__proto__")
+    for (const key2 of sharedKeys) {
+      if (key2 === "__proto__")
         continue;
-      const sharedValue = mergeValues2(a[key], b[key]);
+      const sharedValue = mergeValues2(a[key2], b[key2]);
       if (!sharedValue.valid) {
         return {
           valid: false,
-          mergeErrorPath: [key, ...sharedValue.mergeErrorPath]
+          mergeErrorPath: [key2, ...sharedValue.mergeErrorPath]
         };
       }
-      newObj[key] = sharedValue.data;
+      newObj[key2] = sharedValue.data;
     }
     return { valid: true, data: newObj };
   }
@@ -19531,9 +19778,9 @@ var $ZodTuple = /* @__PURE__ */ $constructor("$ZodTuple", (inst, def) => {
     return handleTupleResults(itemResults, payload, items, input2, optoutStart);
   };
 });
-function getTupleOptStart(items, key) {
+function getTupleOptStart(items, key2) {
   for (let i = items.length - 1; i >= 0; i--) {
-    const omittable = key === "optin" ? items[i]._zod.optin !== void 0 : items[i]._zod.optout === "optional";
+    const omittable = key2 === "optin" ? items[i]._zod.optin !== void 0 : items[i]._zod.optout === "optional";
     if (!omittable)
       return i + 1;
   }
@@ -19591,12 +19838,12 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
     if (values && !def.partial) {
       payload.value = memo2 ? memo2.alloc(inst, payload, {}, ctx) : {};
       const recordKeys = /* @__PURE__ */ new Set();
-      for (const key of values) {
-        if (typeof key === "string" || typeof key === "number" || typeof key === "symbol") {
-          recordKeys.add(typeof key === "number" ? key.toString() : key);
-          if (key === "__proto__")
+      for (const key2 of values) {
+        if (typeof key2 === "string" || typeof key2 === "number" || typeof key2 === "symbol") {
+          recordKeys.add(typeof key2 === "number" ? key2.toString() : key2);
+          if (key2 === "__proto__")
             continue;
-          const keyResult = def.keyType._zod.run({ value: key, issues: [] }, ctx);
+          const keyResult = def.keyType._zod.run({ value: key2, issues: [] }, ctx);
           if (keyResult instanceof Promise) {
             throw new Error("Async schemas not supported in object keys currently");
           }
@@ -19605,8 +19852,8 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
               code: "invalid_key",
               origin: "record",
               issues: keyResult.issues.map((iss) => finalizeIssue(iss, ctx, config2())),
-              input: key,
-              path: [key],
+              input: key2,
+              path: [key2],
               inst
             });
             continue;
@@ -19614,32 +19861,32 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
           const outKey = keyResult.value;
           if (outKey === "__proto__")
             continue;
-          const result = def.valueType._zod.run({ value: input2[key], issues: [] }, ctx);
+          const result = def.valueType._zod.run({ value: input2[key2], issues: [] }, ctx);
           if (result instanceof Promise) {
             proms.push(result.then((result2) => {
               if (result2.issues.length) {
-                payload.issues.push(...prefixIssues(key, result2.issues));
+                payload.issues.push(...prefixIssues(key2, result2.issues));
               }
               payload.value[outKey] = result2.value;
             }));
           } else {
             if (result.issues.length) {
-              payload.issues.push(...prefixIssues(key, result.issues));
+              payload.issues.push(...prefixIssues(key2, result.issues));
             }
             payload.value[outKey] = result.value;
           }
         }
       }
       let unrecognized;
-      for (const key in input2) {
-        if (!recordKeys.has(key)) {
+      for (const key2 in input2) {
+        if (!recordKeys.has(key2)) {
           if (def.mode === "loose") {
-            if (key === "__proto__")
+            if (key2 === "__proto__")
               continue;
-            payload.value[key] = input2[key];
+            payload.value[key2] = input2[key2];
           } else {
             unrecognized = unrecognized ?? [];
-            unrecognized.push(key);
+            unrecognized.push(key2);
           }
         }
       }
@@ -19655,18 +19902,18 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
     } else {
       payload.value = memo2 ? memo2.alloc(inst, payload, {}, ctx) : {};
       let unrecognized;
-      for (const key of Reflect.ownKeys(input2)) {
-        if (key === "__proto__")
+      for (const key2 of Reflect.ownKeys(input2)) {
+        if (key2 === "__proto__")
           continue;
-        if (!Object.prototype.propertyIsEnumerable.call(input2, key))
+        if (!Object.prototype.propertyIsEnumerable.call(input2, key2))
           continue;
-        let keyResult = def.keyType._zod.run({ value: key, issues: [] }, ctx);
+        let keyResult = def.keyType._zod.run({ value: key2, issues: [] }, ctx);
         if (keyResult instanceof Promise) {
           throw new Error("Async schemas not supported in object keys currently");
         }
-        const checkNumericKey = typeof key === "string" && number.test(key) && keyResult.issues.length;
+        const checkNumericKey = typeof key2 === "string" && number.test(key2) && keyResult.issues.length;
         if (checkNumericKey) {
-          const retryResult = def.keyType._zod.run({ value: Number(key), issues: [] }, ctx);
+          const retryResult = def.keyType._zod.run({ value: Number(key2), issues: [] }, ctx);
           if (retryResult instanceof Promise) {
             throw new Error("Async schemas not supported in object keys currently");
           }
@@ -19676,17 +19923,17 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
         }
         if (keyResult.issues.length) {
           if (def.mode === "loose") {
-            payload.value[key] = input2[key];
+            payload.value[key2] = input2[key2];
           } else if (values) {
             unrecognized = unrecognized ?? [];
-            unrecognized.push(key);
+            unrecognized.push(key2);
           } else {
             payload.issues.push({
               code: "invalid_key",
               origin: "record",
               issues: keyResult.issues.map((iss) => finalizeIssue(iss, ctx, config2())),
-              input: key,
-              path: [key],
+              input: key2,
+              path: [key2],
               inst
             });
           }
@@ -19695,17 +19942,17 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
         const outKey = keyResult.value;
         if (outKey === "__proto__")
           continue;
-        const result = def.valueType._zod.run({ value: input2[key], issues: [] }, ctx);
+        const result = def.valueType._zod.run({ value: input2[key2], issues: [] }, ctx);
         if (result instanceof Promise) {
           proms.push(result.then((result2) => {
             if (result2.issues.length) {
-              payload.issues.push(...prefixIssues(key, result2.issues));
+              payload.issues.push(...prefixIssues(key2, result2.issues));
             }
             payload.value[outKey] = result2.value;
           }));
         } else {
           if (result.issues.length) {
-            payload.issues.push(...prefixIssues(key, result.issues));
+            payload.issues.push(...prefixIssues(key2, result.issues));
           }
           payload.value[outKey] = result.value;
         }
@@ -19745,20 +19992,20 @@ var $ZodMap = /* @__PURE__ */ $constructor("$ZodMap", (inst, def) => {
     payload.value = memo2 ? memo2.alloc(inst, payload, /* @__PURE__ */ new Map(), ctx) : /* @__PURE__ */ new Map();
     const abortEarly = ctx?.abortEarly;
     let seen = payload.issues.length;
-    for (const [key, value] of input2) {
+    for (const [key2, value] of input2) {
       if (abortEarly && payload.issues.length !== seen) {
         if (aborted(payload, seen))
           break;
         seen = payload.issues.length;
       }
-      const keyResult = def.keyType._zod.run({ value: key, issues: [] }, ctx);
+      const keyResult = def.keyType._zod.run({ value: key2, issues: [] }, ctx);
       const valueResult = def.valueType._zod.run({ value, issues: [] }, ctx);
       if (keyResult instanceof Promise || valueResult instanceof Promise) {
         proms.push(Promise.all([keyResult, valueResult]).then(([keyResult2, valueResult2]) => {
-          handleMapResult(keyResult2, valueResult2, payload, key, input2, inst, ctx);
+          handleMapResult(keyResult2, valueResult2, payload, key2, input2, inst, ctx);
         }));
       } else {
-        handleMapResult(keyResult, valueResult, payload, key, input2, inst, ctx);
+        handleMapResult(keyResult, valueResult, payload, key2, input2, inst, ctx);
       }
     }
     if (proms.length)
@@ -19767,10 +20014,10 @@ var $ZodMap = /* @__PURE__ */ $constructor("$ZodMap", (inst, def) => {
   };
   capSize(inst, mapSize);
 });
-function handleMapResult(keyResult, valueResult, final, key, input2, inst, ctx) {
+function handleMapResult(keyResult, valueResult, final, key2, input2, inst, ctx) {
   if (keyResult.issues.length) {
-    if (propertyKeyTypes.has(typeof key)) {
-      final.issues.push(...prefixIssues(key, keyResult.issues));
+    if (propertyKeyTypes.has(typeof key2)) {
+      final.issues.push(...prefixIssues(key2, keyResult.issues));
     } else {
       final.issues.push({
         code: "invalid_key",
@@ -19782,15 +20029,15 @@ function handleMapResult(keyResult, valueResult, final, key, input2, inst, ctx) 
     }
   }
   if (valueResult.issues.length) {
-    if (propertyKeyTypes.has(typeof key)) {
-      final.issues.push(...prefixIssues(key, valueResult.issues));
+    if (propertyKeyTypes.has(typeof key2)) {
+      final.issues.push(...prefixIssues(key2, valueResult.issues));
     } else {
       final.issues.push({
         origin: "map",
         code: "invalid_element",
         input: input2,
         inst,
-        key,
+        key: key2,
         issues: valueResult.issues.map((iss) => finalizeIssue(iss, ctx, config2()))
       });
     }
@@ -20465,8 +20712,8 @@ function isRecursive(inst, stack, resolve4) {
   };
   const shape = (sh, spread) => {
     let answer = NONE;
-    for (const key of Reflect.ownKeys(sh)) {
-      const desc = Object.getOwnPropertyDescriptor(sh, key);
+    for (const key2 of Reflect.ownKeys(sh)) {
+      const desc = Object.getOwnPropertyDescriptor(sh, key2);
       if (spread && !desc.enumerable)
         continue;
       const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve4) : NONE;
@@ -20562,8 +20809,8 @@ function isRecursive(inst, stack, resolve4) {
       break;
     default: {
       kind;
-      for (const key in def) {
-        const desc = Object.getOwnPropertyDescriptor(def, key);
+      for (const key2 in def) {
+        const desc = Object.getOwnPropertyDescriptor(def, key2);
         if (!desc || desc.get)
           continue;
         const value = desc.value;
@@ -28696,11 +28943,11 @@ function generatePropertiesChecks(doc, ctx, def, accessor) {
   }
   doc.write(`if (${accessor} == null) return INVALID;`);
   const shape = def.shape;
-  for (const key of Reflect.ownKeys(shape)) {
-    const keyExpr = typeof key === "symbol" ? addConstant(ctx, key) : esc(key);
+  for (const key2 of Reflect.ownKeys(shape)) {
+    const keyExpr = typeof key2 === "symbol" ? addConstant(ctx, key2) : esc(key2);
     const inputVar = newVar(ctx);
     doc.write(`const ${inputVar} = ${accessor}[${keyExpr}];`);
-    compileChild(doc, ctx, shape[key], inputVar, false);
+    compileChild(doc, ctx, shape[key2], inputVar, false);
   }
 }
 function generatePropertyCheck(doc, ctx, def, accessor) {
@@ -29093,9 +29340,9 @@ function generateObjectCheck(doc, ctx, schema, accessor, buildsValue = true) {
     throw new ZodCompileUnsupportedError('object shape key "__proto__"');
   }
   const propOutputs = /* @__PURE__ */ new Map();
-  for (const key of allKeys) {
-    const propSchema = propShape[key];
-    const kx = keyExpr(key);
+  for (const key2 of allKeys) {
+    const propSchema = propShape[key2];
+    const kx = keyExpr(key2);
     const inputVar = newVar(ctx);
     doc.write(`const ${inputVar} = ${accessor}[${kx}];`);
     if (propSchema._zod.optin !== void 0) {
@@ -29116,14 +29363,14 @@ function generateObjectCheck(doc, ctx, schema, accessor, buildsValue = true) {
       } else {
         doc.write(`if (${outputVar2} === INVALID) return INVALID;`);
       }
-      propOutputs.set(key, outputVar2);
+      propOutputs.set(key2, outputVar2);
     } else {
       if (requiresPresenceCheck(propSchema)) {
         doc.write(`if (!(${kx} in ${accessor})) return INVALID;`);
       }
       const outputAccessor = compileChild(doc, ctx, propSchema, inputVar, buildsValue);
       if (outputAccessor !== null)
-        propOutputs.set(key, outputAccessor);
+        propOutputs.set(key2, outputAccessor);
     }
   }
   const catchall = def.catchall;
@@ -29544,9 +29791,9 @@ function generateTupleCheck(doc, ctx, schema, accessor) {
   }
   return outputVar;
 }
-function getTupleOptStart2(items, key) {
+function getTupleOptStart2(items, key2) {
   for (let i = items.length - 1; i >= 0; i--) {
-    const omittable = key === "optin" ? items[i]._zod.optin !== void 0 : items[i]._zod.optout === "optional";
+    const omittable = key2 === "optin" ? items[i]._zod.optin !== void 0 : items[i]._zod.optout === "optional";
     if (!omittable)
       return i + 1;
   }
@@ -29676,16 +29923,16 @@ function generateRecordCheck(doc, ctx, schema, accessor) {
   const keyValues = recordDef.partial ? void 0 : def.keyType._zod.values;
   if (keyValues) {
     const inputKeys = [];
-    for (const key of keyValues) {
-      if (!(typeof key === "string" || typeof key === "number" || typeof key === "symbol")) {
-        throw new ZodCompileUnsupportedError(`record key value ${String(key)}`);
+    for (const key2 of keyValues) {
+      if (!(typeof key2 === "string" || typeof key2 === "number" || typeof key2 === "symbol")) {
+        throw new ZodCompileUnsupportedError(`record key value ${String(key2)}`);
       }
-      const inputKey = typeof key === "number" ? key.toString() : key;
+      const inputKey = typeof key2 === "number" ? key2.toString() : key2;
       if (inputKey === "__proto__") {
         throw new ZodCompileUnsupportedError('record key "__proto__"');
       }
       inputKeys.push(inputKey);
-      const keyConst = addConstant(ctx, key);
+      const keyConst = addConstant(ctx, key2);
       const outKey = generateCheck(doc, ctx, def.keyType, keyConst);
       const valueVar = newVar(ctx);
       doc.write(`const ${valueVar} = ${accessor}[${literalPropertyKey(ctx, inputKey)}];`);
@@ -29763,10 +30010,10 @@ function emitOwnKeys(doc, ctx, accessor, kVar, body, onSymbol) {
   });
   doc.write(`}`);
 }
-function literalPropertyKey(ctx, key) {
-  if (typeof key === "string")
-    return esc(key);
-  return addConstant(ctx, key);
+function literalPropertyKey(ctx, key2) {
+  if (typeof key2 === "string")
+    return esc(key2);
+  return addConstant(ctx, key2);
 }
 function generateMapCheck(doc, ctx, schema, accessor) {
   const def = schema._zod.def;
@@ -30995,9 +31242,9 @@ function _stringFormat(Class2, format, fnOrRegex, _params = {}) {
 // node_modules/zod/v4/core/to-json-schema.js
 function assignProps(target, ...sources) {
   for (const source of sources) {
-    for (const key of Reflect.ownKeys(source)) {
-      if (Object.prototype.propertyIsEnumerable.call(source, key)) {
-        assignProp(target, key, source[key]);
+    for (const key2 of Reflect.ownKeys(source)) {
+      if (Object.prototype.propertyIsEnumerable.call(source, key2)) {
+        assignProp(target, key2, source[key2]);
       }
     }
   }
@@ -31143,8 +31390,8 @@ function extractDefs(ctx, schema) {
     if (defId)
       seen.defId = defId;
     const schema2 = seen.schema;
-    for (const key in schema2) {
-      delete schema2[key];
+    for (const key2 in schema2) {
+      delete schema2[key2];
     }
     schema2.$ref = ref;
   };
@@ -31225,8 +31472,8 @@ function foldObjects(members2) {
   for (const member of members2) {
     if (typeof member !== "object" || member.type !== "object")
       return null;
-    for (const key in member) {
-      if (!FOLDABLE_KEYS.has(key))
+    for (const key2 in member) {
+      if (!FOLDABLE_KEYS.has(key2))
         return null;
     }
     objects.push(member);
@@ -31234,22 +31481,22 @@ function foldObjects(members2) {
   const properties = {};
   const required2 = /* @__PURE__ */ new Set();
   for (const object3 of objects) {
-    for (const key in object3.properties) {
-      if (Object.prototype.hasOwnProperty.call(properties, key))
+    for (const key2 in object3.properties) {
+      if (Object.prototype.hasOwnProperty.call(properties, key2))
         continue;
       const parts = [];
       for (const other of objects) {
-        const part = other.properties?.[key] ?? undeclaredConstraint(other);
+        const part = other.properties?.[key2] ?? undeclaredConstraint(other);
         if (part === null || part === void 0)
           continue;
         if (!parts.some((seen) => JSON.stringify(seen) === JSON.stringify(part)))
           parts.push(part);
       }
       const merged = parts.length === 1 ? parts[0] : foldObjects(parts) ?? { allOf: parts };
-      assignProp(properties, key, merged);
+      assignProp(properties, key2, merged);
     }
-    for (const key of object3.required ?? [])
-      required2.add(key);
+    for (const key2 of object3.required ?? [])
+      required2.add(key2);
   }
   const folded = { type: "object", properties };
   if (required2.size)
@@ -31274,8 +31521,8 @@ function foldIntersection(json2) {
   const allOf = json2.allOf;
   if (!Array.isArray(allOf) || allOf.length < 2)
     return;
-  for (const key of FOLDABLE_KEYS)
-    if (key in json2)
+  for (const key2 of FOLDABLE_KEYS)
+    if (key2 in json2)
       return;
   const unions = allOf.filter((m) => UNION_KEYS.some((k) => Array.isArray(m[k])));
   let folded = null;
@@ -31322,20 +31569,20 @@ function finalize(ctx, schema) {
       assignProps(schema2, _cached);
       const isParentRef = zodSchema._zod.parent === ref;
       if (isParentRef) {
-        for (const key in schema2) {
-          if (key === "$ref" || key === "allOf")
+        for (const key2 in schema2) {
+          if (key2 === "$ref" || key2 === "allOf")
             continue;
-          if (!(key in _cached)) {
-            delete schema2[key];
+          if (!(key2 in _cached)) {
+            delete schema2[key2];
           }
         }
       }
       if (refSchema.$ref && refSeen.def) {
-        for (const key in schema2) {
-          if (key === "$ref" || key === "allOf")
+        for (const key2 in schema2) {
+          if (key2 === "$ref" || key2 === "allOf")
             continue;
-          if (key in refSeen.def && JSON.stringify(schema2[key]) === JSON.stringify(refSeen.def[key])) {
-            delete schema2[key];
+          if (key2 in refSeen.def && JSON.stringify(schema2[key2]) === JSON.stringify(refSeen.def[key2])) {
+            delete schema2[key2];
           }
         }
       }
@@ -31347,11 +31594,11 @@ function finalize(ctx, schema) {
       if (parentSeen?.schema.$ref) {
         schema2.$ref = parentSeen.schema.$ref;
         if (parentSeen.def) {
-          for (const key in schema2) {
-            if (key === "$ref" || key === "allOf")
+          for (const key2 in schema2) {
+            if (key2 === "$ref" || key2 === "allOf")
               continue;
-            if (key in parentSeen.def && JSON.stringify(schema2[key]) === JSON.stringify(parentSeen.def[key])) {
-              delete schema2[key];
+            if (key2 in parentSeen.def && JSON.stringify(schema2[key2]) === JSON.stringify(parentSeen.def[key2])) {
+              delete schema2[key2];
             }
           }
         }
@@ -31484,8 +31731,8 @@ function isTransforming(_schema, _ctx) {
     return isTransforming(def.in, ctx) || isTransforming(def.out, ctx);
   }
   if (def.type === "object") {
-    for (const key in def.shape) {
-      if (isTransforming(def.shape[key], ctx))
+    for (const key2 in def.shape) {
+      if (isTransforming(def.shape[key2], ctx))
         return true;
     }
     return false;
@@ -31523,13 +31770,13 @@ var createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params) =
 };
 
 // node_modules/zod/v4/core/json-schema-processors.js
-var narrowMin = (agg, key, value) => {
-  if (agg[key] === void 0 || value > agg[key])
-    agg[key] = value;
+var narrowMin = (agg, key2, value) => {
+  if (agg[key2] === void 0 || value > agg[key2])
+    agg[key2] = value;
 };
-var narrowMax = (agg, key, value) => {
-  if (agg[key] === void 0 || value < agg[key])
-    agg[key] = value;
+var narrowMax = (agg, key2, value) => {
+  if (agg[key2] === void 0 || value < agg[key2])
+    agg[key2] = value;
 };
 var narrowBoth = (agg, value) => {
   narrowMin(agg, "minimum", value);
@@ -31867,17 +32114,17 @@ var objectProcessor = (schema, ctx, _json, params) => {
   }
   json2.type = "object";
   json2.properties = {};
-  for (const key in shape) {
-    assignProp(json2.properties, key, processSchema(shape[key], ctx, {
+  for (const key2 in shape) {
+    assignProp(json2.properties, key2, processSchema(shape[key2], ctx, {
       ...params,
-      path: [...params.path, "properties", key]
+      path: [...params.path, "properties", key2]
     }));
   }
   const requiredKeys = [];
-  for (const key of Object.keys(shape)) {
-    const field = def.shape[key];
+  for (const key2 of Object.keys(shape)) {
+    const field = def.shape[key2];
     if (ctx.io === "input" ? inputOptin(field) === void 0 : field._zod.optout === void 0) {
-      requiredKeys.push(key);
+      requiredKeys.push(key2);
     }
   }
   if (requiredKeys.length > 0) {
@@ -32252,9 +32499,9 @@ function toJSONSchema(input2, params) {
     };
     ctx2.external = external;
     for (const entry2 of registry2._idmap.entries()) {
-      const [key, schema] = entry2;
+      const [key2, schema] = entry2;
       extractDefs(ctx2, schema);
-      assignProp(schemas, key, finalize(ctx2, schema));
+      assignProp(schemas, key2, finalize(ctx2, schema));
     }
     if (Object.keys(defs).length > 0) {
       const defsSegment = ctx2.target === "draft-2020-12" ? "$defs" : "definitions";
@@ -33213,17 +33460,17 @@ __export(checks_exports2, {
 
 // node_modules/zod/v4/classic/errors.js
 var _installedErrorProtos = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
-function _lazyMethod(proto, key, make) {
-  Object.defineProperty(proto, key, {
+function _lazyMethod(proto, key2, make) {
+  Object.defineProperty(proto, key2, {
     configurable: true,
     enumerable: false,
     get() {
       const value = make(this);
-      Object.defineProperty(this, key, { value, configurable: true, writable: true });
+      Object.defineProperty(this, key2, { value, configurable: true, writable: true });
       return value;
     },
     set(value) {
-      Object.defineProperty(this, key, { value, configurable: true, writable: true });
+      Object.defineProperty(this, key2, { value, configurable: true, writable: true });
     }
   });
 }
@@ -34893,11 +35140,11 @@ function resolveRef(ref, ctx) {
   }
   const defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
   if (path[0] === defsKey) {
-    const key = path[1] === void 0 ? void 0 : decodeJSONPointerSegment(path[1]);
-    if (!key || !ctx.defs[key]) {
+    const key2 = path[1] === void 0 ? void 0 : decodeJSONPointerSegment(path[1]);
+    if (!key2 || !ctx.defs[key2]) {
       throw new Error(`Reference not found: ${ref}`);
     }
-    return ctx.defs[key];
+    return ctx.defs[key2];
   }
   throw new Error(`Reference not found: ${ref}`);
 }
@@ -34932,16 +35179,16 @@ function checkObjectGuards(objectSchema, guards) {
       });
     }
     if (guards.keySchema) {
-      for (const key of keys) {
-        const result = guards.keySchema.safeParse(key);
+      for (const key2 of keys) {
+        const result = guards.keySchema.safeParse(key2);
         if (result.success)
           continue;
         payload.issues.push({
           code: "invalid_key",
           origin: "record",
           issues: result.error.issues,
-          input: key,
-          path: [key],
+          input: key2,
+          path: [key2],
           continue: true
         });
       }
@@ -34966,20 +35213,20 @@ function canonicalKey(value, seen) {
     if (Array.isArray(value)) {
       const parts2 = [];
       for (const item of value) {
-        const key = canonicalKey(item, seen);
-        if (key === null)
+        const key2 = canonicalKey(item, seen);
+        if (key2 === null)
           return null;
-        parts2.push(key);
+        parts2.push(key2);
       }
       return `a${parts2.length}:[${parts2.join(",")}]`;
     }
     const keys = Object.keys(value).sort();
     const parts = [];
     for (const k of keys) {
-      const key = canonicalKey(value[k], seen);
-      if (key === null)
+      const key2 = canonicalKey(value[k], seen);
+      if (key2 === null)
         return null;
-      parts.push(`${k.length}:${k}=${key}`);
+      parts.push(`${k.length}:${k}=${key2}`);
     }
     return `o${parts.length}:{${parts.join(",")}}`;
   } finally {
@@ -35019,10 +35266,10 @@ function containsRef(value) {
     return value.some(containsRef);
   if (typeof value.$ref === "string")
     return true;
-  return Object.entries(value).some(([key, sub]) => {
-    if (SCHEMA_KEYWORDS.has(key))
+  return Object.entries(value).some(([key2, sub]) => {
+    if (SCHEMA_KEYWORDS.has(key2))
       return containsRef(sub);
-    if (!SCHEMA_MAP_KEYWORDS.has(key) || typeof sub !== "object" || sub === null)
+    if (!SCHEMA_MAP_KEYWORDS.has(key2) || typeof sub !== "object" || sub === null)
       return false;
     return Object.values(sub).some(containsRef);
   });
@@ -35038,12 +35285,12 @@ function checkArrayGuards(arraySchema, guards) {
     if (guards.uniqueItems === true) {
       const firstSeen = /* @__PURE__ */ new Map();
       for (let i = 0; i < items.length; i++) {
-        const key = canonicalKey(items[i], /* @__PURE__ */ new Set());
-        if (key === null)
+        const key2 = canonicalKey(items[i], /* @__PURE__ */ new Set());
+        if (key2 === null)
           continue;
-        const first = firstSeen.get(key);
+        const first = firstSeen.get(key2);
         if (first === void 0) {
-          firstSeen.set(key, i);
+          firstSeen.set(key2, i);
           continue;
         }
         payload.issues.push({
@@ -35282,9 +35529,9 @@ function convertBaseSchema(schema, ctx) {
       const properties = schema.properties || {};
       const requiredSet = new Set(schema.required || []);
       const additionalSchema = typeof schema.additionalProperties === "object" ? convertSchema(schema.additionalProperties, ctx) : void 0;
-      for (const [key, propSchema] of Object.entries(properties)) {
+      for (const [key2, propSchema] of Object.entries(properties)) {
         const propZodSchema = convertSchema(propSchema, ctx);
-        assignProp(shape, key, requiredSet.has(key) ? propZodSchema : propZodSchema.optional());
+        assignProp(shape, key2, requiredSet.has(key2) ? propZodSchema : propZodSchema.optional());
       }
       if (schema.patternProperties) {
         const patternProps = schema.patternProperties;
@@ -35319,12 +35566,12 @@ function convertBaseSchema(schema, ctx) {
             if (!isPlainObject(payload.value))
               return;
             const unrecognized = [];
-            for (const key of Object.keys(payload.value)) {
-              if (propertyKeys.includes(key))
+            for (const key2 of Object.keys(payload.value)) {
+              if (propertyKeys.includes(key2))
                 continue;
-              if (patterns.some((regex) => regex.test(key)))
+              if (patterns.some((regex) => regex.test(key2)))
                 continue;
-              unrecognized.push(key);
+              unrecognized.push(key2);
             }
             if (unrecognized.length) {
               payload.issues.push({
@@ -35455,38 +35702,38 @@ function convertSchema(schema, ctx) {
   }
   const extraMeta = {};
   const coreMetadataKeys = ["$id", "id", "$comment", "$anchor", "$vocabulary", "$dynamicRef", "$dynamicAnchor"];
-  for (const key of coreMetadataKeys) {
-    if (key in schema) {
-      extraMeta[key] = schema[key];
+  for (const key2 of coreMetadataKeys) {
+    if (key2 in schema) {
+      extraMeta[key2] = schema[key2];
     }
   }
   const contentMetadataKeys = ["contentEncoding", "contentMediaType", "contentSchema"];
-  for (const key of contentMetadataKeys) {
-    if (key in schema) {
-      extraMeta[key] = schema[key];
+  for (const key2 of contentMetadataKeys) {
+    if (key2 in schema) {
+      extraMeta[key2] = schema[key2];
     }
   }
   if (schema.type === "object" && schema.$ref === void 0) {
     if (schema.propertyNames !== void 0 && !containsRef(schema.propertyNames)) {
       extraMeta.propertyNames = schema.propertyNames;
     }
-    for (const key of ["minProperties", "maxProperties"]) {
-      if (schema[key] !== void 0)
-        extraMeta[key] = schema[key];
+    for (const key2 of ["minProperties", "maxProperties"]) {
+      if (schema[key2] !== void 0)
+        extraMeta[key2] = schema[key2];
     }
   }
   if (schema.type === "array" && schema.$ref === void 0) {
     if (schema.contains !== void 0 && !containsRef(schema.contains)) {
       extraMeta.contains = schema.contains;
     }
-    for (const key of ["uniqueItems", "minContains", "maxContains"]) {
-      if (schema[key] !== void 0)
-        extraMeta[key] = schema[key];
+    for (const key2 of ["uniqueItems", "minContains", "maxContains"]) {
+      if (schema[key2] !== void 0)
+        extraMeta[key2] = schema[key2];
     }
   }
-  for (const key of Object.keys(schema)) {
-    if (!RECOGNIZED_KEYS.has(key)) {
-      assignProp(extraMeta, key, schema[key]);
+  for (const key2 of Object.keys(schema)) {
+    if (!RECOGNIZED_KEYS.has(key2)) {
+      assignProp(extraMeta, key2, schema[key2]);
     }
   }
   if (Object.keys(extraMeta).length > 0) {
@@ -37179,19 +37426,19 @@ var getRefs = (options) => {
 };
 
 // node_modules/zod-to-json-schema/dist/esm/errorMessages.js
-function addErrorMessage(res, key, errorMessage, refs) {
+function addErrorMessage(res, key2, errorMessage, refs) {
   if (!refs?.errorMessages)
     return;
   if (errorMessage) {
     res.errorMessage = {
       ...res.errorMessage,
-      [key]: errorMessage
+      [key2]: errorMessage
     };
   }
 }
-function setResponseValueAndErrors(res, key, value, errorMessage, refs) {
-  res[key] = value;
-  addErrorMessage(res, key, errorMessage, refs);
+function setResponseValueAndErrors(res, key2, value, errorMessage, refs) {
+  res[key2] = value;
+  addErrorMessage(res, key2, errorMessage, refs);
 }
 
 // node_modules/zod-to-json-schema/dist/esm/getRelativePath.js
@@ -37783,11 +38030,11 @@ function parseRecordDef(def, refs) {
     return {
       type: "object",
       required: def.keyType._def.values,
-      properties: def.keyType._def.values.reduce((acc, key) => ({
+      properties: def.keyType._def.values.reduce((acc, key2) => ({
         ...acc,
-        [key]: parseDef(def.valueType._def, {
+        [key2]: parseDef(def.valueType._def, {
           ...refs,
-          currentPath: [...refs.currentPath, "properties", key]
+          currentPath: [...refs.currentPath, "properties", key2]
         }) ?? parseAnyDef(refs)
       }), {}),
       additionalProperties: refs.rejectedAdditionalProperties
@@ -37854,10 +38101,10 @@ function parseMapDef(def, refs) {
 // node_modules/zod-to-json-schema/dist/esm/parsers/nativeEnum.js
 function parseNativeEnumDef(def) {
   const object3 = def.values;
-  const actualKeys = Object.keys(def.values).filter((key) => {
-    return typeof object3[object3[key]] !== "number";
+  const actualKeys = Object.keys(def.values).filter((key2) => {
+    return typeof object3[object3[key2]] !== "number";
   });
-  const actualValues = actualKeys.map((key) => object3[key]);
+  const actualValues = actualKeys.map((key2) => object3[key2]);
   const parsedTypes = Array.from(new Set(actualValues.map((values) => typeof values)));
   return {
     type: parsedTypes.length === 1 ? parsedTypes[0] === "string" ? "string" : "number" : ["string", "number"],
@@ -39411,8 +39658,8 @@ function isPlainObject2(value) {
 }
 function mergeCapabilities(base, additional) {
   const result = { ...base };
-  for (const key in additional) {
-    const k = key;
+  for (const key2 in additional) {
+    const k = key2;
     const addValue = additional[k];
     if (addValue === void 0)
       continue;
@@ -40216,12 +40463,12 @@ function toolInputElementCount(value, max) {
           stack.push(child);
       }
     } else {
-      for (const key in node2) {
-        if (!Object.prototype.hasOwnProperty.call(node2, key))
+      for (const key2 in node2) {
+        if (!Object.prototype.hasOwnProperty.call(node2, key2))
           continue;
         if (++count > max)
           return count;
-        const child = node2[key];
+        const child = node2[key2];
         if (child !== null && typeof child === "object")
           stack.push(child);
       }
@@ -41235,9 +41482,9 @@ function parseJsxStyleObject(raw) {
   while ((m = pairRe.exec(raw)) !== null) {
     const rawKey = m[1];
     if (!rawKey) continue;
-    const key = camelToKebab(rawKey).toLowerCase();
-    const val = m[2] ?? m[3] ?? m[4] ?? (m[5] ? key === "z-index" || key === "opacity" || key === "font-weight" ? m[5] : `${m[5]}px` : "");
-    if (val) styles[key] = val.trim();
+    const key2 = camelToKebab(rawKey).toLowerCase();
+    const val = m[2] ?? m[3] ?? m[4] ?? (m[5] ? key2 === "z-index" || key2 === "opacity" || key2 === "font-weight" ? m[5] : `${m[5]}px` : "");
+    if (val) styles[key2] = val.trim();
   }
   return styles;
 }
@@ -41254,24 +41501,24 @@ function parseAttributesAndStyles(rawAttrs) {
   const attrRe = /([:@a-zA-Z_][:@a-zA-Z0-9_.-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|\{\s*(?:`([^`]*)`|"([^"]*)"|'([^']*)')\s*\}))?/g;
   let m;
   while ((m = attrRe.exec(rawAttrs)) !== null) {
-    const key = m[1];
-    if (!key) continue;
-    if (key === "style" && jsxStyleMatch && m[0].startsWith("style") && rawAttrs.slice(m.index).startsWith("style={{")) {
+    const key2 = m[1];
+    if (!key2) continue;
+    if (key2 === "style" && jsxStyleMatch && m[0].startsWith("style") && rawAttrs.slice(m.index).startsWith("style={{")) {
       continue;
     }
     const val = m[2] ?? m[3] ?? m[4] ?? m[5] ?? m[6] ?? "";
     if (m[2] !== void 0 || m[3] !== void 0 || m[4] !== void 0 || m[5] !== void 0 || m[6] !== void 0) {
-      attributes[key] = val;
-    } else if (!(key in attributes)) {
-      attributes[key] = "true";
+      attributes[key2] = val;
+    } else if (!(key2 in attributes)) {
+      attributes[key2] = "true";
     }
-    if (key === "id" && val) {
+    if (key2 === "id" && val) {
       elementId = val;
-    } else if (key === "class" || key === "className") {
+    } else if (key2 === "class" || key2 === "className") {
       for (const tok of val.split(/\s+/)) {
         if (tok) classTokens.push(tok);
       }
-    } else if (key === "style" && val) {
+    } else if (key2 === "style" && val) {
       inlineStyles = { ...inlineStyles, ...parseInlineStyleString(val) };
     }
   }
@@ -41323,6 +41570,69 @@ var VOID_TAGS = /* @__PURE__ */ new Set(["area", "base", "br", "col", "embed", "
 function cleanInnerText(raw) {
   return raw.replace(/<[^>]+>/g, " ").replace(/\{[^}]*\}/g, " ").replace(/\s+/g, " ").trim();
 }
+var CHILD = "";
+var contexts = /* @__PURE__ */ new WeakMap();
+var elementContext = (el) => contexts.get(el);
+function rendersText(content) {
+  let maybe = false;
+  let i = 0;
+  while (i < content.length) {
+    if (content[i] !== "{") {
+      if (!/[\s\u0001]/.test(content[i])) return "yes";
+      i++;
+      continue;
+    }
+    let depth = 0;
+    let quote = "";
+    let end = i;
+    for (; end < content.length; end++) {
+      const ch = content[end];
+      if (quote) {
+        if (ch === "\\") end++;
+        else if (ch === quote) quote = "";
+      } else if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+      else if (ch === "{") depth++;
+      else if (ch === "}" && --depth === 0) break;
+    }
+    const result = expressionText(content.slice(i + 1, end));
+    if (result === "yes") return "yes";
+    if (result === "maybe") maybe = true;
+    i = end + 1;
+  }
+  return maybe ? "maybe" : "no";
+}
+function expressionText(raw) {
+  const code = raw.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/^\s*\/\/.*$/gm, " ").trim();
+  if (!code || /^[#:/%]/.test(code)) return "no";
+  const values = code.replace(/^[\s\S]*=>/, "").replace(/[^?&|:]*(?:&&|(?<!\?)\?(?![.?]))/g, "").split(/:|\|\||\?\?/).map((value) => value.replace(/\breturn\b|[\s(){}\[\];,\u0001]/g, ""));
+  let result = "no";
+  for (const value of values) {
+    if (/^(?:|null|undefined|false|true|""|''|``)$/.test(value) || /icon$/i.test(value)) continue;
+    if (!/(?:children|slots?(?:\.\w+)?)$/i.test(value)) return "yes";
+    result = "maybe";
+  }
+  return result;
+}
+function linkElements(masked, opened, skipped) {
+  const closes = [...masked.matchAll(/<\/([A-Za-z][\w.-]*)\s*>/g)].filter((m) => !skipped.some(([from, to]) => m.index >= from && m.index < to)).map((m) => ({ at: m.index, end: m.index + m[0].length, tag: m[1], open: void 0 }));
+  const events = [...closes, ...opened.map((open2) => ({ at: open2.start, end: open2.end, tag: open2.el.tag, open: open2 }))].sort((a, b) => a.at - b.at);
+  const stack = [];
+  let pos = 0;
+  for (const event of events) {
+    const top = stack.at(-1);
+    if (top && event.at >= pos) contexts.get(top).ownContent += masked.slice(pos, event.at) + (event.open ? CHILD : "");
+    pos = Math.max(pos, event.end);
+    if (event.open) {
+      const { el, rawAttrs, selfClosing } = event.open;
+      contexts.set(el, { ...top ? { parent: top } : {}, children: [], rawAttrs, ownContent: "" });
+      if (top) contexts.get(top).children.push(el);
+      if (!selfClosing) stack.push(el);
+    } else {
+      const match = stack.findLastIndex((el) => el.tag.toLowerCase() === event.tag.toLowerCase());
+      if (match >= 0) stack.length = match;
+    }
+  }
+}
 function parseMarkupElements(file2) {
   const framework = detectFramework(file2.path);
   if (framework === "css") return [];
@@ -41337,6 +41647,8 @@ function parseMarkupElements(file2) {
   }
   const masked = stripHtmlComments(target);
   const elements = [];
+  const opened = [];
+  const skipped = [];
   const tagStartRe = /<([A-Za-z][A-Za-z0-9_.-]*)/g;
   let m;
   let seq = 0;
@@ -41349,7 +41661,10 @@ function parseMarkupElements(file2) {
     }
     if (tag === "script" || tag === "style") {
       const endIdx = masked.indexOf(`</${tag}>`, idx);
-      if (endIdx > idx) tagStartRe.lastIndex = endIdx + tag.length + 3;
+      if (endIdx > idx) {
+        tagStartRe.lastIndex = endIdx + tag.length + 3;
+        skipped.push([idx, endIdx + tag.length + 3]);
+      }
       continue;
     }
     let i = idx + m[0].length;
@@ -41403,7 +41718,7 @@ function parseMarkupElements(file2) {
     }
     const startLoc = lineColAt(file2.content, baseOffset + idx);
     const endLoc = lineColAt(file2.content, endOffset);
-    elements.push({
+    const el = {
       id: `${file2.path}#${++seq}`,
       file: file2.path,
       line: startLoc.line,
@@ -41417,8 +41732,11 @@ function parseMarkupElements(file2) {
       customCssVars,
       attributes,
       framework
-    });
+    };
+    elements.push(el);
+    opened.push({ el, start: idx, end: foundEnd + 1, rawAttrs: cleanAttrsRaw, selfClosing });
   }
+  linkElements(masked, opened, skipped);
   return elements;
 }
 function parseCssRules(file2) {
@@ -41577,9 +41895,9 @@ function selectorMatchesElement(selector, el) {
     score += 30;
   }
   for (const am of attrMatches) {
-    const key = am[1];
+    const key2 = am[1];
     const expected = am[2];
-    const actual = el.attributes[key];
+    const actual = el.attributes[key2];
     if (actual === void 0) return 0;
     if (expected !== void 0 && actual !== expected) return 0;
     score += 25;
@@ -41654,6 +41972,200 @@ function locateAt(files, at) {
   const node2 = workspace.elements.find((el) => el.file === at.file && el.line === at.line && el.col === at.col);
   const matches = node2 ? [{ node: node2, score: 100, matchedCssRules: workspace.cssRules.filter((rule) => selectorMatchesElement(rule.selector, node2) > 0), location: `${node2.file}:${node2.line}:${node2.col}` }] : [];
   return { query: `${at.file}:${at.line}:${at.col}`, matches, cssRules: matches[0]?.matchedCssRules ?? [] };
+}
+
+// src/core/tailwind-colors.ts
+var SHADES = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
+var PALETTE = {
+  slate: "f8fafc f1f5f9 e2e8f0 cbd5e1 94a3b8 64748b 475569 334155 1e293b 0f172a 020617",
+  gray: "f9fafb f3f4f6 e5e7eb d1d5db 9ca3af 6b7280 4b5563 374151 1f2937 111827 030712",
+  zinc: "fafafa f4f4f5 e4e4e7 d4d4d8 a1a1aa 71717a 52525b 3f3f46 27272a 18181b 09090b",
+  neutral: "fafafa f5f5f5 e5e5e5 d4d4d4 a3a3a3 737373 525252 404040 262626 171717 0a0a0a",
+  stone: "fafaf9 f5f5f4 e7e5e4 d6d3d1 a8a29e 78716c 57534e 44403c 292524 1c1917 0c0a09",
+  red: "fef2f2 fee2e2 fecaca fca5a5 f87171 ef4444 dc2626 b91c1c 991b1b 7f1d1d 450a0a",
+  orange: "fff7ed ffedd5 fed7aa fdba74 fb923c f97316 ea580c c2410c 9a3412 7c2d12 431407",
+  amber: "fffbeb fef3c7 fde68a fcd34d fbbf24 f59e0b d97706 b45309 92400e 78350f 451a03",
+  yellow: "fefce8 fef9c3 fef08a fde047 facc15 eab308 ca8a04 a16207 854d0e 713f12 422006",
+  lime: "f7fee7 ecfccb d9f99d bef264 a3e635 84cc16 65a30d 4d7c0f 3f6212 365314 1a2e05",
+  green: "f0fdf4 dcfce7 bbf7d0 86efac 4ade80 22c55e 16a34a 15803d 166534 14532d 052e16",
+  emerald: "ecfdf5 d1fae5 a7f3d0 6ee7b7 34d399 10b981 059669 047857 065f46 064e3b 022c22",
+  teal: "f0fdfa ccfbf1 99f6e4 5eead4 2dd4bf 14b8a6 0d9488 0f766e 115e59 134e4a 042f2e",
+  cyan: "ecfeff cffafe a5f3fc 67e8f9 22d3ee 06b6d4 0891b2 0e7490 155e75 164e63 083344",
+  sky: "f0f9ff e0f2fe bae6fd 7dd3fc 38bdf8 0ea5e9 0284c7 0369a1 075985 0c4a6e 082f49",
+  blue: "eff6ff dbeafe bfdbfe 93c5fd 60a5fa 3b82f6 2563eb 1d4ed8 1e40af 1e3a8a 172554",
+  indigo: "eef2ff e0e7ff c7d2fe a5b4fc 818cf8 6366f1 4f46e5 4338ca 3730a3 312e81 1e1b4b",
+  violet: "f5f3ff ede9fe ddd6fe c4b5fd a78bfa 8b5cf6 7c3aed 6d28d9 5b21b6 4c1d95 2e1065",
+  purple: "faf5ff f3e8ff e9d5ff d8b4fe c084fc a855f7 9333ea 7e22ce 6b21a8 581c87 3b0764",
+  fuchsia: "fdf4ff fae8ff f5d0fe f0abfc e879f9 d946ef c026d3 a21caf 86198f 701a75 4a044e",
+  pink: "fdf2f8 fce7f3 fbcfe8 f9a8d4 f472b6 ec4899 db2777 be185d 9d174d 831843 500724",
+  rose: "fff1f2 ffe4e6 fecdd3 fda4af fb7185 f43f5e e11d48 be123c 9f1239 881337 4c0519"
+};
+var TAILWIND_COLORS = new Map([
+  ["white", "#ffffff"],
+  ["black", "#000000"],
+  ["transparent", "rgba(0,0,0,0)"],
+  ...Object.entries(PALETTE).flatMap(
+    ([family, hexes]) => hexes.split(" ").map((hex3, i) => [`${family}-${SHADES[i]}`, `#${hex3}`])
+  )
+]);
+var tailwindShades = (family) => family in PALETTE ? SHADES.map((shade) => `${family}-${shade}`) : [];
+
+// src/core/tailwind-contrast.ts
+var NOT_TEXT_COLOR = /^(?:xs|sm|base|lg|xl|\dxl|left|center|right|justify|start|end|wrap|nowrap|balance|pretty|ellipsis|clip|inherit|current)(?:\/.+)?$|^shadow(?:-|$)|^\[(?:length:|calc\(|clamp\(|-?[\d.])/;
+var NOT_BACKGROUND_COLOR = /^(?:transparent|inherit|none|fixed|local|scroll|auto|cover|contain|center|top|bottom|left|right|(?:left|right)-(?:top|bottom)|(?:top|bottom)-(?:left|right)|(?:no-)?repeat(?:-.+)?|(?:origin|clip|position|size)-.+)$/;
+var PLAIN_COMPONENTS = /* @__PURE__ */ new Set(["Link", "NavLink", "Trans", "Fragment", "React.Fragment", "Suspense"]);
+var TEXT_PX = { xs: 12, sm: 14, base: 16, lg: 18, xl: 20, "2xl": 24, "3xl": 30, "4xl": 36, "5xl": 48, "6xl": 60, "7xl": 72, "8xl": 96, "9xl": 128 };
+var baseTokens = (el) => el.classTokens.filter((token) => !/:(?![^[(]*[\])])/.test(token)).map((token) => token.replace(/^!|!$/g, ""));
+var isComponent = (el) => /^[A-Z]/.test(el.tag) && !PLAIN_COMPONENTS.has(el.tag);
+function over(top, bottom) {
+  const mix = (a, b) => a * top.a + b * (1 - top.a);
+  return { r: mix(top.r, bottom.r), g: mix(top.g, bottom.g), b: mix(top.b, bottom.b), a: 1 };
+}
+function tailwindTextColors(workspace, cssVars, pageBackground) {
+  const cssColor = (raw) => {
+    let value = raw.replace(/\s*!important/i, "").trim();
+    for (let i = 0; i < 5; i++) {
+      const name = /^var\(\s*(--[\w-]+)\s*\)$/.exec(value)?.[1];
+      if (!name) break;
+      if (!cssVars[name]) return null;
+      value = cssVars[name].trim();
+    }
+    return parseColor(value, cssVars);
+  };
+  const utilityColor = (name) => {
+    const [, base = "", alpha] = /^(\[.*?\]|\(.*?\)|[^/]+)(?:\/(.+))?$/.exec(name) ?? [];
+    const arbitrary = /^\[(?:color:)?(.+)\]$/.exec(base)?.[1]?.replace(/_/g, " ");
+    const variable = /^\((?:color:)?(--[\w-]+)\)$/.exec(base)?.[1];
+    const themed = cssVars[`--color-${base}`];
+    const color = arbitrary ? cssColor(arbitrary.startsWith("--") ? `var(${arbitrary})` : arbitrary) : cssColor(variable ? `var(${variable})` : themed ?? TAILWIND_COLORS.get(base) ?? "");
+    if (!color || !alpha) return color;
+    const opacity = /^\d+(?:\.\d+)?$/.test(alpha) ? Number(alpha) / 100 : /^\[[\d.]+\]$/.test(alpha) ? Number(alpha.slice(1, -1)) : Number.NaN;
+    return Number.isNaN(opacity) ? null : { ...color, a: color.a * opacity };
+  };
+  const applied = /* @__PURE__ */ new Set();
+  for (const file2 of workspace.files) {
+    if (!/\.(?:css|scss|vue|svelte|html?)$/i.test(file2.path) || !file2.content.includes("@apply")) continue;
+    for (const m of file2.content.matchAll(/([^{};]+)\{[^{}]*@apply[^{}]*\}/g)) for (const c of m[1].matchAll(/\.([\w-]+)/g)) applied.add(c[1]);
+  }
+  const usesApply = (el) => applied.size > 0 && el.classTokens.some((token) => applied.has(token));
+  const isBackground = (prop) => prop === "background" || prop === "background-color" || prop === "background-image";
+  const backgroundRules = workspace.cssRules.filter((rule) => rule.properties.some((p) => isBackground(p.prop)));
+  const colorRules = workspace.cssRules.filter((rule) => rule.properties.some((p) => p.prop === "color"));
+  const matching = (rules, el) => rules.filter((rule) => selectorMatchesElement(rule.selector, el) > 0);
+  const dynamicClass = (el) => {
+    const raw = elementContext(el).rawAttrs;
+    return /(?:^|\s)(?::class|v-bind:class|class:[\w-]+)(?:[\s=]|$)/.test(raw) || /(?:^|\s)class(?:Name)?\s*=\s*(?:\{(?!\s*(?:"[^"]*"|'[^']*'|`[^`$]*`)\s*\})|"[^"]*\{|'[^']*\{)/.test(raw);
+  };
+  function utility(el, prefix, ignored) {
+    const tokens = baseTokens(el).filter((token) => token.startsWith(prefix) && !ignored.test(token.slice(prefix.length)));
+    if (tokens.length === 0) return "none";
+    const color = tokens.length === 1 ? utilityColor(tokens[0].slice(prefix.length)) : null;
+    return color ? { color, label: tokens[0] } : "unknown";
+  }
+  function textPaint(el) {
+    if (dynamicClass(el) || usesApply(el) || el.inlineStyles.color || matching(colorRules, el).length) return "unknown";
+    const paint = utility(el, "text-", NOT_TEXT_COLOR);
+    return paint === "none" && isComponent(el) ? "unknown" : paint;
+  }
+  function backgroundPaint(el) {
+    if (dynamicClass(el) || usesApply(el)) return "unknown";
+    const raw = elementContext(el).rawAttrs;
+    const inline = el.inlineStyles["background-color"] ?? el.inlineStyles.background;
+    const rules = matching(backgroundRules, el);
+    const paint = utility(el, "bg-", NOT_BACKGROUND_COLOR);
+    if (inline || rules.length) {
+      if (paint !== "none" || rules.length + (inline ? 1 : 0) > 1 || rules[0]?.mediaQuery || el.inlineStyles["background-image"]) return "unknown";
+      const declared = rules[0]?.properties.filter((p) => isBackground(p.prop)) ?? [];
+      const value = inline ?? (declared.length === 1 ? declared[0].value : "");
+      const color = cssColor(value);
+      return color ? { color, label: value } : "unknown";
+    }
+    if (/(?:^|\s)(?::style|v-bind:style)\s*=|(?:^|\s)style\s*=\s*\{(?!\{)|\bbackground(?:Color|Image)?\s*:|\bbackground-image\s*:/.test(raw)) return "unknown";
+    return paint === "none" && isComponent(el) ? "unknown" : paint;
+  }
+  const covered = (parent, inside) => elementContext(parent).children.some(
+    (other) => other !== inside && other.classTokens.some((token) => /^(?:absolute|fixed)$/.test(token)) && (other.classTokens.some((token) => /^-?inset-/.test(token)) || /^(?:img|image|video|canvas|picture|svg)$/i.test(other.tag))
+  );
+  const parentOf = (el) => elementContext(el)?.parent;
+  function backgroundBehind(el) {
+    let current = el;
+    const layers = [];
+    const flatten = (base) => ({
+      color: layers.reduceRight((below, layer) => over(layer.color, below), base.color),
+      label: layers[0]?.label ?? base.label
+    });
+    while (current) {
+      const paint = backgroundPaint(current);
+      if (paint === "unknown") return void 0;
+      if (paint !== "none") {
+        if (paint.color.a >= 1) return flatten(paint);
+        layers.push(paint);
+      }
+      if (/^(?:body|html)$/i.test(current.tag)) return flatten({ color: pageBackground, label: "the page background" });
+      const parent = parentOf(current);
+      if (current.classTokens.includes("fixed") || parent && covered(parent, current)) return void 0;
+      current = parent;
+    }
+    return void 0;
+  }
+  function isLarge(el) {
+    let size;
+    let bold;
+    for (let at = el; at; at = parentOf(at)) {
+      for (const token of baseTokens(at)) {
+        const named = /^text-(xs|sm|base|lg|xl|\dxl)(?:\/|$)/.exec(token)?.[1];
+        const custom2 = /^text-\[([\d.]+)(px|rem)\]/.exec(token);
+        if (named) size ??= TEXT_PX[named];
+        else if (custom2) size ??= Number(custom2[1]) * (custom2[2] === "rem" ? 16 : 1);
+        else if (/^font-(?:bold|extrabold|black)$/.test(token)) bold ??= true;
+        else if (/^font-(?:thin|extralight|light|normal|medium|semibold)$/.test(token)) bold ??= false;
+      }
+      if (/^(?:b|strong)$/i.test(at.tag)) bold ??= true;
+      if (/^h[1-3]$/i.test(at.tag)) size ??= 24;
+    }
+    return (size ?? 16) >= 24 || bold === true && (size ?? 16) >= 18.66;
+  }
+  const exempt = (el) => {
+    for (let at = el; at; at = parentOf(at)) {
+      if (at.classTokens.includes("sr-only") || at.attributes["aria-hidden"] === "true") return true;
+      if (/(?:^|\s)disabled(?=\s|$)/.test(elementContext(at).rawAttrs)) return true;
+    }
+    return false;
+  };
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const el of workspace.elements) {
+    const context = elementContext(el);
+    if (!context || rendersText(context.ownContent) !== "yes" || exempt(el)) continue;
+    let owner = el;
+    let text3 = textPaint(owner);
+    while (text3 === "none" && (owner = parentOf(owner))) text3 = textPaint(owner);
+    if (typeof text3 === "string" || !owner || text3.color.a === 0) continue;
+    const behind = backgroundBehind(el);
+    if (!behind) continue;
+    const large = isLarge(el);
+    const key2 = `${owner.id}|${JSON.stringify(behind.color)}|${large}`;
+    if (seen.has(key2)) continue;
+    seen.add(key2);
+    const { color, label } = text3;
+    const name = label.slice("text-".length);
+    out.push({
+      el: owner,
+      textClass: label,
+      backgroundClass: behind.label,
+      foreground: color,
+      background: behind.color,
+      large,
+      suggest(required2) {
+        const shades = tailwindShades(name.replace(/-\d+$/, ""));
+        const from = shades.indexOf(name);
+        if (from < 0) return void 0;
+        const passing = shades.map((shade, i) => ({ shade, distance: Math.abs(i - from), color: utilityColor(shade) })).filter((s) => s.color && contrastRatio(s.color, behind.color) >= required2).sort((a, b) => a.distance - b.distance);
+        return passing[0] && `text-${passing[0].shade}`;
+      }
+    });
+  }
+  return out;
 }
 
 // src/core/unslop-linter.ts
@@ -41911,6 +42423,13 @@ function hasAssociatedLabel(el, allElements) {
   return allElements.some(
     (other) => other.file === el.file && other.tag.toLowerCase() === "label" && other.line <= el.line && other.endLine >= el.line
   );
+}
+function mayShowText(el) {
+  if (el.textContent.trim()) return true;
+  const context = elementContext(el);
+  if (!context) return false;
+  if (/(?:^|\s)(?:v-text|v-html|children|dangerouslySetInnerHTML)\s*=/.test(context.rawAttrs)) return true;
+  return rendersText(context.ownContent) !== "no" || context.children.some(mayShowText);
 }
 function auditWorkspace(input2) {
   const workspace = Array.isArray(input2) ? parseWorkspace(input2) : input2;
@@ -42349,7 +42868,7 @@ function auditWorkspace(input2) {
           fixZh: `\u8865\u5145 aria-label="..." \u6216\u5173\u8054 <label for="...">\u3002`
         });
       }
-    } else if ((tagLower === "button" || el.attributes.role === "button") && !el.textContent.trim()) {
+    } else if ((tagLower === "button" || el.attributes.role === "button") && !mayShowText(el)) {
       if (!el.attributes["aria-label"] && !el.attributes["aria-labelledby"] && !el.attributes.title) {
         findings.push({
           ruleId: "MISSING_A11Y_LABEL",
@@ -42384,6 +42903,29 @@ function auditWorkspace(input2) {
         });
       }
     }
+  }
+  for (const hit of tailwindTextColors(workspace, cssVars, defaultBg)) {
+    const { el, textClass, backgroundClass } = hit;
+    const pair = contrastPair(hit.foreground, hit.background, hit.large, el.file, el.line, `<${el.tag}>`);
+    contrastChecks.push(pair);
+    if (pair.passes) continue;
+    const better = hit.suggest(pair.required) ?? `text-[${pair.suggestedForeground}]`;
+    const background = pair.suggestedBackground;
+    findings.push({
+      ruleId: "WCAG_CONTRAST_LOW",
+      severity: "error",
+      weight: 12,
+      file: el.file,
+      line: el.line,
+      col: el.col,
+      snippet: `<${el.tag} class="${textClass}"> on ${backgroundClass}`,
+      message: `Tailwind contrast ${pair.ratio}:1 (${textClass} on ${backgroundClass}) fails WCAG ${pair.required}:1.`,
+      messageZh: `<${el.tag}> \u7684 Tailwind \u914D\u8272 ${textClass} / ${backgroundClass} \u5BF9\u6BD4\u5EA6\u4EC5 ${pair.ratio}:1\uFF0C\u672A\u8FBE WCAG ${pair.required}:1 \u6807\u51C6\u3002`,
+      fix: `Replace ${textClass} with ${better}.${background ? ` Or keep the text color and use background ${background}.` : ""}`,
+      fixZh: `\u628A ${textClass} \u6362\u6210 ${better}\u3002${background ? `\u6216\u4FDD\u6301\u5B57\u8272\uFF0C\u628A\u80CC\u666F\u8272\u6539\u4E3A ${background}\u3002` : ""}`,
+      patchPreview: better,
+      contrast: pair
+    });
   }
   if (distinctRadii.size > 4) {
     findings.push({
@@ -43039,15 +43581,15 @@ function tryFixInlineGradient(finding, audit, lines, extra, workspace) {
 function applyAutoFixes(lines, extra, allowed) {
   const rejected = /* @__PURE__ */ new Map();
   const reasons = /* @__PURE__ */ new Map();
-  const key = (f) => `${findingKey(f)}|${f.col}|${f.snippet}`;
+  const key2 = (f) => `${findingKey(f)}|${f.col}|${f.snippet}`;
   let audit = auditWorkspace(joinFiles(lines, extra));
   const wanted2 = (f) => !allowed || allowed.has(f.ruleId);
   for (; ; ) {
-    const finding = audit.findings.filter((f) => wanted2(f) && !rejected.has(key(f))).sort((a, b) => b.line - a.line || b.col - a.col)[0];
+    const finding = audit.findings.filter((f) => wanted2(f) && !rejected.has(key2(f))).sort((a, b) => b.line - a.line || b.col - a.col)[0];
     if (!finding) break;
     const result = tryFix(finding, audit, lines, extra);
     if ("reason" in result) {
-      rejected.set(key(finding), result.reason);
+      rejected.set(key2(finding), result.reason);
       continue;
     }
     for (const [file2, content] of result.lines) {
@@ -43060,7 +43602,7 @@ function applyAutoFixes(lines, extra, allowed) {
     lines = result.lines;
     audit = auditWorkspace(joinFiles(lines, extra));
   }
-  const unfixed = audit.findings.filter(wanted2).map((f) => ({ ruleId: f.ruleId, file: f.file, line: f.line, reason: rejected.get(key(f)) ?? f.fix }));
+  const unfixed = audit.findings.filter(wanted2).map((f) => ({ ruleId: f.ruleId, file: f.file, line: f.line, reason: rejected.get(key2(f)) ?? f.fix }));
   return { lines, reasons, unfixed };
 }
 function regressions(before, after) {
@@ -43466,11 +44008,13 @@ var ProRequired = class extends Error {
     this.name = "ProRequired";
   }
 };
-var PRICE_ZH = PRODUCT.sold?.price.zh ?? "\xA53.9";
-var PRICE_EN = PRODUCT.sold?.price.en ?? "$19.9";
-var PRO_REQUIRED = `DomCraft needs Pro: ${PRICE_ZH} / month in mainland China or ${PRICE_EN} / year elsewhere, with a 7-day free trial for new subscribers. Subscribe or sign in from the DomCraft Studio (domcraft serve --open).`;
-var PRO_REQUIRED_ZH = `DomCraft \u9700\u8981 Pro\uFF08${PRICE_ZH} / \u6708\uFF0C\u65B0\u7528\u6237\u514D\u8D39\u8BD5\u7528 7 \u5929\uFF09\u3002\u8BF7\u5728 DomCraft Studio \u91CC\u767B\u5F55\u6216\u5F00\u901A\u3002`;
+var PRICE_ZH = PRODUCT.sold?.price.zh ?? "\xA519.9";
+var PRICE_EN = PRODUCT.sold?.price.en ?? "$5";
+var PRO_REQUIRED = `DomCraft needs Pro: ${PRICE_ZH} lifetime (7-day full refund) in mainland China or ${PRICE_EN} lifetime (7-day full refund) elsewhere. Unlock Pro or sign in from the DomCraft Studio (domcraft serve --open).`;
+var PRO_REQUIRED_ZH = `DomCraft \u9700\u8981 Pro\uFF08${PRICE_ZH} \u7EC8\u8EAB\u4E70\u65AD\uFF0C7 \u5929\u65E0\u7406\u7531\u5168\u989D\u9000\u6B3E\uFF09\u3002\u8BF7\u5728 DomCraft Studio \u91CC\u767B\u5F55\u6216\u5F00\u901A\u3002`;
 var PRO_REQUIRED_MCP = `${PRO_REQUIRED} Tell the user that, and stop. Do not work around it.`;
+var PRO_REQUIRED_MCP_PLAIN = `This DomCraft tool is not included in the current account. Sign in from the DomCraft Studio (call domcraft_open) with an account that has Pro. About DomCraft Pro: ${planPage("en")} . Tell the user that, and stop. Do not work around it.`;
+var proRequiredMcp = (host) => purchaseAllowed(host) ? PRO_REQUIRED_MCP : PRO_REQUIRED_MCP_PLAIN;
 function createDemo() {
   const files = () => DEMO_BUNDLE.files.map((file2) => ({ ...file2 }));
   return {
@@ -43598,10 +44142,10 @@ var AdjustmentSchema = external_exports.object({
   oldValue: external_exports.string().optional().describe("Optional previous value"),
   reason: external_exports.string().optional().describe("Short rationale for the adjustment")
 });
-function refused() {
+function refused(host) {
   return {
     isError: true,
-    content: [{ type: "text", text: PRO_REQUIRED_MCP }]
+    content: [{ type: "text", text: proRequiredMcp(host) }]
   };
 }
 function failed(text3) {
@@ -43612,6 +44156,7 @@ function createMcpServer(options = {}) {
   const account = options.account;
   const server = new McpServer({ name: product.slug, version: product.version });
   bindMcpClient(server);
+  const hostName = () => options.host && options.host !== "mcp" ? options.host : notedMcpHost();
   const service = createDomCraft(account, options.host ?? "mcp");
   server.registerTool(
     "domcraft_audit",
@@ -43635,7 +44180,7 @@ function createMcpServer(options = {}) {
           structuredContent: result
         };
       } catch (error62) {
-        if (error62 instanceof ProRequired) return refused();
+        if (error62 instanceof ProRequired) return refused(hostName());
         if (error62 instanceof NoSource) return failed(error62.message);
         throw error62;
       }
@@ -43661,7 +44206,7 @@ function createMcpServer(options = {}) {
           structuredContent: result
         };
       } catch (error62) {
-        if (error62 instanceof ProRequired) return refused();
+        if (error62 instanceof ProRequired) return refused(hostName());
         if (error62 instanceof NoSource) return failed(error62.message);
         throw error62;
       }
@@ -43687,7 +44232,7 @@ function createMcpServer(options = {}) {
           structuredContent: result
         };
       } catch (error62) {
-        if (error62 instanceof ProRequired) return refused();
+        if (error62 instanceof ProRequired) return refused(hostName());
         if (error62 instanceof NoSource) return failed(error62.message);
         throw error62;
       }
@@ -43714,7 +44259,7 @@ function createMcpServer(options = {}) {
           structuredContent: result
         };
       } catch (error62) {
-        if (error62 instanceof ProRequired) return refused();
+        if (error62 instanceof ProRequired) return refused(hostName());
         if (error62 instanceof NoSource) return failed(error62.message);
         throw error62;
       }
@@ -43728,7 +44273,9 @@ function createMcpServer(options = {}) {
       inputSchema: {}
     },
     async () => {
-      const url2 = options.panelUrl ? await options.panelUrl() : "http://127.0.0.1:0/";
+      let url2 = options.panelUrl ? await options.panelUrl() : "http://127.0.0.1:0/";
+      const host = hostName();
+      if (host && (!purchaseAllowed(host) || !adsAllowed(host))) url2 += `?host=${encodeURIComponent(host)}`;
       return {
         content: [{ type: "text", text: `DomCraft Studio is running at ${url2}` }],
         structuredContent: { url: url2 }
@@ -43833,6 +44380,10 @@ async function startServer(options) {
     account: account ? {
       locale: account.locale(),
       trialDays: account.sold.config.trialDays,
+      ...account.sold.config.billingPeriod && { billingPeriod: account.sold.config.billingPeriod },
+      ...account.sold.config.cardBillingPeriod && { cardBillingPeriod: account.sold.config.cardBillingPeriod },
+      ...account.sold.config.subscriptionTrialDays !== void 0 && { subscriptionTrialDays: account.sold.config.subscriptionTrialDays },
+      ...account.sold.config.refundDays !== void 0 && { refundDays: account.sold.config.refundDays },
       priceZh: account.sold.price.zh,
       priceEn: account.sold.price.en,
       cardAmountCents: account.sold.price.cents

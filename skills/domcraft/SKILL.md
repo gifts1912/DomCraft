@@ -17,4 +17,4 @@ Use DomCraft whenever the user wants to polish AI-generated UI, eliminate AI slo
 
 ## Pro Gate Rule
 
-If any gated DomCraft tool answers that DomCraft needs Pro (`DomCraft needs Pro: ¥3.9 / month in mainland China or $19.9 / year elsewhere, with a 7-day free trial for new subscribers. …`), stop immediately, relay that message verbatim, and do not bypass it with manual scripts.
+If any gated DomCraft tool answers that it needs Pro or that the current account does not include it, stop, relay that message verbatim, and do not bypass it with manual scripts.

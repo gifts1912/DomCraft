@@ -96,11 +96,11 @@ npx -y domcraft-mcp@latest serve --open
 
 ## Pricing
 
-DomCraft Pro is a subscription: **¥3.9 / month** in mainland China (WeChat Pay) or **$19.9 / year** elsewhere (card), renewing automatically. New subscribers get a 7-day free trial: sign in, then sign the WeChat auto-renewal contract or enter a card; nothing is charged that day, and the first charge comes 7 days later. Cancel any time: cancelling during the trial costs nothing, and after cancelling access lasts to the end of the paid period. Earlier one-time purchases remain valid forever.
+DomCraft Pro is a one-time purchase with lifetime access: **¥19.9** in mainland China (WeChat Pay) or **$5** elsewhere (card), with a **7-day full refund** and no recurring subscription.
 
-- **Which price you see**: the edition follows your computer's language and time zone. A Chinese system shows the Chinese Studio, ¥3.9 / month and WeChat Pay; any other system shows the English Studio, $19.9 / year and card payment. Set `DOMCRAFT_LOCALE=zh` or `DOMCRAFT_LOCALE=en` to choose.
-- **Try before you subscribe**: the built-in example in the Studio ("Try example") runs without Pro and without signing in, so you see the full audit, the located element and the generated DESIGN.md first. Running it on your own code, compiling a patch, and copying or downloading the DESIGN.md need Pro.
-- **Without Pro**: there is no trial without an account. `audit`, `locate`, `design-md` (CLI: exit code 2 and a line on stderr) and the four MCP tools answer that DomCraft needs Pro; the Studio opens so you can sign in or subscribe, and `version`, `--help`, `install` and `uninstall` always work. Your sign-in is kept in `~/.domcraft` (set `DOMCRAFT_HOME` to use another folder).
+- **Which price you see**: the edition follows your computer's language and time zone. A Chinese system shows the Chinese Studio, ¥19.9 one-time lifetime and WeChat Pay; any other system shows the English Studio, $5 one-time lifetime and card payment. Set `DOMCRAFT_LOCALE=zh` or `DOMCRAFT_LOCALE=en` to choose.
+- **Try before you buy**: the built-in example in the Studio ("Try example") runs without Pro and without signing in, so you see the full audit, the located element and the generated DESIGN.md first. Running it on your own code, compiling a patch, and copying or downloading the DESIGN.md need Pro.
+- **Without Pro**: there is no trial period. `audit`, `locate`, `design-md` (CLI: exit code 2 and a line on stderr) and the four MCP tools answer that DomCraft needs Pro; the Studio opens so you can sign in or buy, and `version`, `--help`, `install` and `uninstall` always work. Your sign-in is kept in `~/.domcraft` (set `DOMCRAFT_HOME` to use another folder).
 - **File size**: each source file is audited up to 512 KB. Larger files are skipped and named in the result ("Not audited: …"), never treated as clean.
 
 ## Links
@@ -108,13 +108,3 @@ DomCraft Pro is a subscription: **¥3.9 / month** in mainland China (WeChat Pay)
 - Homepage: https://zhiyuanv.com/domcraft.html
 - Issues & Support: https://github.com/gifts1912/DomCraft/issues
 - Privacy Policy: https://zhiyuanv.com/software.html#domcraft-privacy
-
----
-
-## More Local-First Tools by Zhiyuan Vision
-
-- **[AI Notes, Memo & Second Brain · NoteRecall](https://www.zhiyuanv.com/en/noterecall.html?utm_source=github_crosspromo)** ([GitHub](https://github.com/gifts1912/NoteRecall)) — Native macOS, Windows & Linux desktop app + local `stdio` MCP server. Keep plain-text Markdown notes in `~/NoteRecall` and your own LLM API keys strictly in `~/.noterecall` (zero cloud upload, GDPR / UK-GDPR / PIPEDA / PDPA friendly), with confirm-before-filing capture, per-item TODO progress, and character-verified date-cited Q&A (`brew install --cask gifts1912/tap/noterecall`).
-- **[Inkmap](https://www.zhiyuanv.com/en/inkmap.html?utm_source=github_crosspromo)** ([GitHub](https://github.com/gifts1912/InkMap)) — Two-way editable Markdown mind map, logic chart & Mermaid visual canvas.
-- **[ClaimDiff](https://www.zhiyuanv.com/en/claimdiff.html?utm_source=github_crosspromo)** ([GitHub](https://github.com/gifts1912/ClaimDiff)) — Feature-grouped AI git diff verification & split-commit studio.
-- **[WarmPass](https://www.zhiyuanv.com/en/warmpass.html?utm_source=github_crosspromo)** ([GitHub](https://github.com/gifts1912/WarmPass)) — Cross-agent (<1,500-token) live coding session handoff across Cursor, Claude Code, Codex & Antigravity.
-
