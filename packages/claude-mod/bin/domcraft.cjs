@@ -11727,7 +11727,7 @@ var import_node_path14 = require("node:path");
 // package.json
 var package_default = {
   name: "domcraft",
-  version: "0.2.0",
+  version: "0.2.1",
   private: true,
   type: "module",
   description: "AI slop UI linter & WCAG contrast: audit HTML, JSX, Vue and CSS with 72 local rules (purple gradients, neon glow, off-grid spacing), get contrast fixes, locate elements to file:line, apply 10 design system presets. No LLM calls.",
@@ -46393,8 +46393,23 @@ async function runCli(argv = process.argv.slice(2), machine = thisMachine()) {
       const url2 = typeof values.url === "string" ? values.url : void 0;
       const result = await service.audit(url2 && typeof values.repo !== "string" ? { url: url2 } : { repoPath, url: url2 });
       if (values.json) process.stdout.write(JSON.stringify(result, null, 2) + "\n");
-      else process.stdout.write(`${result.summary}
+      else {
+        const shown = [...result.findings].sort((a, b) => b.weight - a.weight).slice(0, 50);
+        process.stdout.write(`${result.summary}
 `);
+        for (const f of shown) {
+          const where = !/^https?:/.test(f.file) ? `${f.file}:${f.line}:${f.col}` : f.file;
+          process.stdout.write(`
+${f.severity} ${f.ruleId} ${where}
+  ${f.message}
+  Fix: ${f.fix}
+`);
+        }
+        const rest = result.findings.length - shown.length;
+        if (rest > 0) process.stdout.write(`
+${rest} more: add --json for the full list.
+`);
+      }
       return 0;
     }
     if (command === "locate") {

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (2026-12-16)
+
+- `domcraft audit` in a terminal now lists each finding with its file, line and fix. Before, it printed only the score unless you added `--json`.
+
 ## 0.2.0 (2026-12-16)
 
 - 72 rules instead of 12. New source rules cover stock AI looks (gradient text, side-stripe cards, nested cards, icon tiles, glows, grid and stripe backgrounds), stock copy in English and Chinese, typography and readability, heading order, broken images and hover jumps.
