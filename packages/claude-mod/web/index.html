@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DomCraft</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Cpath d='M9 8h7a8 8 0 0 1 0 16H9z' fill='none' stroke='%2310b981' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header id="bar">
+    <div class="brand-group">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <strong id="app-name">DomCraft</strong>
+      <span id="app-version" class="badge badge-muted"></span>
+      <span id="craft-score-badge" class="badge badge-score" hidden></span>
+    </div>
+    <div id="account-slot"></div>
+  </header>
+
+  <main id="content">
+    <section id="source-card" class="studio-toolbar card">
+      <div class="toolbar-top">
+        <div class="toolbar-title">
+          <h1 data-dc-text="heroTitle"></h1>
+          <p class="muted" data-dc-text="heroSub"></p>
+        </div>
+        <div class="toolbar-actions">
+          <button id="try-example" type="button" class="btn btn-secondary" data-dc-text="tryExample"></button>
+          <button id="btn-audit" type="button" class="btn btn-primary" data-dc-text="runAudit"></button>
+        </div>
+      </div>
+
+      <div class="upload-row">
+        <label class="btn btn-secondary btn-sm file-btn"><span data-dc-text="uploadBtn"></span><input id="source-files" type="file" multiple accept=".html,.htm,.jsx,.tsx,.vue,.svelte,.css,.scss"></label>
+        <span class="muted" data-dc-text="dropHint"></span>
+        <span id="upload-note" class="muted" role="status"></span>
+      </div>
+
+      <div class="source-grid">
+        <div class="field-group">
+          <label for="source-markup" data-dc-text="markupLabel"></label>
+          <textarea id="source-markup" rows="7" spellcheck="false"></textarea>
+        </div>
+        <div class="field-group">
+          <label for="source-css" data-dc-text="cssLabel"></label>
+          <textarea id="source-css" rows="7" spellcheck="false"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="card canvas-card">
+      <div class="card-head">
+        <h2 data-dc-text="canvasHeading"></h2>
+        <label class="check"><input id="compare-skin" type="checkbox"> <span data-dc-text="compareLabel"></span></label>
+      </div>
+      <p class="muted" data-dc-text="canvasHint"></p>
+      <p id="canvas-empty" class="canvas-empty muted" data-dc-text="canvasEmpty"></p>
+      <div id="canvas-grid" class="canvas-grid" hidden>
+        <figure><figcaption class="muted" data-dc-text="beforeLabel"></figcaption><iframe id="preview-frame" sandbox="allow-same-origin" title="preview" data-dc-title="canvasHeading"></iframe></figure>
+        <figure id="preview-after-box" hidden><figcaption class="muted" data-dc-text="afterLabel"></figcaption><iframe id="preview-after" sandbox="allow-same-origin" title="preview after" data-dc-title="afterLabel"></iframe></figure>
+      </div>
+      <p id="skin-note" class="muted" role="status"></p>
+      <ul id="canvas-hit" class="locate-list" aria-live="polite"></ul>
+    </section>
+
+    <div id="demo-note"></div>
+
+    <section class="dashboard-grid">
+      <!-- Craft Score Gauge & Inspector -->
+      <article class="card">
+        <div class="card-head">
+          <h2 data-dc-text="craftHeading"></h2>
+          <span id="craft-status-pill" class="badge badge-muted" data-dc-text="readyBadge"></span>
+        </div>
+
+        <div class="gauge-row">
+          <div id="craft-gauge-ring" class="gauge-ring" data-score="0" data-level="none">
+            <span id="craft-score-value" class="gauge-value">--</span>
+            <span class="gauge-cap">/ 100</span>
+          </div>
+          <div class="gauge-meta">
+            <p id="craft-summary" class="summary-line" data-dc-text="auditPrompt"></p>
+            <div id="passed-rules-bar"></div>
+          </div>
+        </div>
+
+        <h3 data-dc-text="contrastHeading"></h3>
+        <p id="contrast-rate" class="muted"></p>
+        <div id="contrast-swatches" class="swatch-grid"></div>
+
+        <h3 data-dc-text="findingsHeading"></h3>
+        <ul id="findings-list" class="findings-list"></ul>
+      </article>
+
+      <!-- Component Locator + Design System Presets + Token Editor -->
+      <article class="card">
+        <div class="card-head">
+          <h2 data-dc-text="designHeading"></h2>
+          <button id="btn-generate-design" type="button" class="btn btn-secondary btn-sm" data-dc-text="genDesignBtn"></button>
+        </div>
+
+        <div class="inline-form">
+          <label for="preset-select" data-dc-text="presetLabel"></label>
+          <select id="preset-select"></select>
+        </div>
+
+        <div class="token-editor-grid">
+          <div class="token-field">
+            <label for="token-bg" data-dc-text="tokBg"></label>
+            <input id="token-bg" type="text" value="#121417">
+          </div>
+          <div class="token-field">
+            <label for="token-surface" data-dc-text="tokSurface"></label>
+            <input id="token-surface" type="text" value="#181B20">
+          </div>
+          <div class="token-field">
+            <label for="token-text" data-dc-text="tokText"></label>
+            <input id="token-text" type="text" value="#EDEDEF">
+          </div>
+          <div class="token-field">
+            <label for="token-accent" data-dc-text="tokAccent"></label>
+            <input id="token-accent" type="text" value="#10B981">
+          </div>
+          <div class="token-field">
+            <label for="token-radius" data-dc-text="tokRadius"></label>
+            <input id="token-radius" type="text" value="8px">
+          </div>
+        </div>
+
+        <h3 data-dc-text="locatorHeading"></h3>
+        <div class="inline-form">
+          <input id="locate-query" type="text" data-dc-label="locatorHeading" data-dc-placeholder="locatePlaceholder" placeholder=".hero-cta">
+          <button id="btn-locate" type="button" class="btn btn-secondary btn-sm" data-dc-text="locateBtn"></button>
+        </div>
+        <ul id="locate-results" class="locate-list"></ul>
+
+        <details class="design-md-details">
+          <summary data-dc-text="designMdSummary"></summary>
+          <div id="design-actions" class="toolbar-actions" hidden>
+            <button id="btn-copy-design" type="button" class="btn btn-secondary btn-sm" data-dc-text="copyDesignBtn"></button>
+            <button id="btn-download-design" type="button" class="btn btn-secondary btn-sm" data-dc-text="downloadDesignBtn"></button>
+          </div>
+          <pre id="design-md-preview" class="code-pre"></pre>
+        </details>
+      </article>
+    </section>
+
+    <section class="card patch-card">
+      <div class="card-head">
+        <h2 data-dc-text="patchHeading"></h2>
+        <div class="toolbar-actions">
+          <label class="check"><input id="patch-reskin" type="checkbox"> <span data-dc-text="reskinLabel"></span></label>
+          <span id="patch-meta" class="muted" role="status"></span>
+          <button id="copy-agent-brief" type="button" class="btn btn-primary" data-dc-text="compileCopyBtn"></button>
+        </div>
+      </div>
+      <pre id="patch-output" class="code-pre" data-dc-text="patchPlaceholder"></pre>
+    </section>
+
+    <div id="promo-slot"></div>
+  </main>
+
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

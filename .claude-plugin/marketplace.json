@@ -9,7 +9,7 @@
       "name": "domcraft",
       "source": "./packages/claude-plugin",
       "description": "AI slop UI linter & WCAG contrast: audit HTML, JSX, Vue and CSS with 72 local rules (purple gradients, neon glow, off-grid spacing), get contrast fixes, locate elements to file:line, apply 10 design system presets. No LLM calls.",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "author": {
         "name": "Zhiyuan Vision",
         "email": "contact@zhiyuanv.com",
@@ -71,7 +71,7 @@
     }
   ],
   "metadata": {
-    "version": "0.2.1",
+    "version": "0.3.0",
     "description": "AI slop UI linter & WCAG contrast: audit HTML, JSX, Vue and CSS with 72 local rules (purple gradients, neon glow, off-grid spacing), get contrast fixes, locate elements to file:line, apply 10 design system presets. No LLM calls."
   }
 }

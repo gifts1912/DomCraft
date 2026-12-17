@@ -48,6 +48,7 @@ codex plugin marketplace add gifts1912/DomCraft
   - **57 read the source**: stock AI looks (purple gradients, neon glow, gradient text, side-stripe cards, nested cards, icon tiles), stock copy in English and Chinese, exact sRGB `WCAG_CONTRAST_LOW` (`>= 4.5:1` normal / `>= 3.0:1` large) including Tailwind classes and inherited colors, 4px grid spacing, line height, letter spacing, text size, heading order, accessibility labels, broken images and hover jumps.
   - **4 compare the code with `DESIGN.md`** when the project has one: fonts, colors, radii and font sizes.
   - **11 check the rendered page** when you give a URL: script errors, content that never appears, covered or overflowing text, text against the screen edge, long lines and lone last words. They use the Chrome or Edge already on your machine, headless, with a temporary profile. Findings point back to the source line when it can be identified.
+  - 63 of them are decided by the open source [Impeccable](https://github.com/pbakaus/impeccable) detection engine (Apache-2.0), bundled as WebAssembly. Tailwind classes are resolved with the official [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) compiler (MIT). License texts are in `THIRD_PARTY_NOTICES.txt`.
   - Rules that did not run are listed as not checked, never as passed. Keep something on purpose with a `domcraft-ignore RULE_ID` comment.
 - **DOM-to-Source Locator**: Maps CSS selectors (`.hero-cta`, `#submit`, `[role=button]`) or visible text queries across HTML, JSX/TSX, Vue SFCs, and CSS directly to `file:line:col` and matching stylesheet declarations.
 - **10 Commercial Design Systems & `DESIGN.md`**: Extract existing repository tokens or apply `linear-dark`, `stripe-clean`, `vercel-geist`, `apple-hig`, `notion-warm`, `github-primer`, `supabase-emerald`, `raycast-obsidian`, `figma-canvas`, or `editorial-serif`.
@@ -59,7 +60,7 @@ codex plugin marketplace add gifts1912/DomCraft
 Run a local audit, locate a CTA button, and generate a commercial `DESIGN.md`:
 
 ```bash
-npx -y domcraft-mcp@latest audit --repo ./my-app --json
+npx -y domcraft-mcp@latest audit ./my-app --json
 npx -y domcraft-mcp@latest locate ".hero-cta" --repo ./my-app
 npx -y domcraft-mcp@latest design-md --preset supabase-emerald --repo ./my-app
 ```

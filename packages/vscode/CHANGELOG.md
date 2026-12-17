@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0 (2026-12-17)
+
+- 63 of the 72 rules are now decided by the open source [Impeccable](https://github.com/pbakaus/impeccable) detection engine (Apache-2.0), compiled to WebAssembly and bundled. It runs on your machine; nothing is uploaded and nothing extra needs installing.
+- JSX, Vue, Svelte and Tailwind classes are translated for the engine with the official Tailwind compiler, and findings still point to the source line.
+- Far fewer false reports of nested cards; low contrast, cramped padding and buried images in plain HTML that were missed before are now found.
+- Scores can differ from 0.2.1 for the same code. The package is about 1.8 MB larger.
+- Fixed: purple gradients and gradient text were missed when a stylesheet was not linked from the HTML, or when the gradient used Tailwind arbitrary values.
+- Fixed: light text inside dark cards was reported with a contrast measured against white, and one spot could be reported twice.
+- Fixed: `domcraft audit <folder>` checked the current folder instead, and `domcraft install <host>` installed into every host. Unknown paths and host names are now errors.
+- Fixed: opening the Studio from the Antigravity or Claude Code package returned "not found".
+- Fixed: Antigravity listed every DomCraft tool twice.
+- The DomCraft button now shows in the VS Code and Cursor status bar right after installation.
+- Low contrast on a known solid background is now fixed by the patch tool instead of being left to you.
+- The example stays at the score instead of jumping to the end. In the Chinese interface, finding details are in Chinese, and payment connection errors use the language of the interface.
+
 ## 0.2.1 (2026-12-16)
 
 - `domcraft audit` in a terminal now lists each finding with its file, line and fix. Before, it printed only the score unless you added `--json`.

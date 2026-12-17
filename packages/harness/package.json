@@ -1,6 +1,6 @@
 {
   "name": "dsh-domcraft",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "AI slop UI linter & WCAG contrast: audit HTML, JSX, Vue and CSS with 72 local rules (purple gradients, neon glow, off-grid spacing), get contrast fixes, locate elements to file:line, apply 10 design system presets. No LLM calls.",
   "homepage": "https://zhiyuanv.com/domcraft.html",
   "repository": {
@@ -83,7 +83,8 @@
     "cordis.patch.yml",
     "README.md",
     "README.zh.md",
-    "LICENSE.md"
+    "LICENSE.md",
+    "THIRD_PARTY_NOTICES.txt"
   ],
   "dsh": {
     "bundle": {
