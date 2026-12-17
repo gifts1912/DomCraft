@@ -1,7 +1,14 @@
 # AI Slop UI Linter & WCAG Contrast · DomCraft
 
-AI slop UI linter, exact sRGB WCAG 2.1 contrast checker, HTML/JSX/Vue/CSS source locator, and 10 commercial design system presets (`linear-dark`, `stripe-clean`, `vercel-geist`, `apple-hig`, `notion-warm`, `github-primer`, `supabase-emerald`, `raycast-obsidian`, `figma-canvas`, `editorial-serif`) that compile `<domcraft_patch>` diffs locally at zero cloud LLM cost.
+UI design guidelines for Claude. When you ask Claude to review or polish a web page, this skill gives it:
 
-## Documentation & Studio Integrations
+- 17 craft rules against the AI-generated look: purple gradients, neon glow, off-grid spacing, stock decoration and copy
+- WCAG AA contrast targets and readable text sizes
+- 10 design system styles to choose from: `linear-dark`, `stripe-clean`, `vercel-geist`, `apple-hig`, `notion-warm`, `github-primer`, `supabase-emerald`, `raycast-obsidian`, `figma-canvas`, `editorial-serif`
+- A `<domcraft_patch>` format for precise edits
 
-This directory package provides the declarative DomCraft agent skill. For full documentation, visual Studio UI, and IDE integrations, visit https://zhiyuanv.com/domcraft.html and https://github.com/gifts1912/DomCraft.
+## What this package does not include
+
+This is a guidelines-only package with no scripts or background services. Claude applies the rules by reading your code. The automated checker (72 rules, source locator, visual Studio) is the separate DomCraft app: https://zhiyuanv.com/domcraft.html
+
+Source and support: https://github.com/gifts1912/DomCraft

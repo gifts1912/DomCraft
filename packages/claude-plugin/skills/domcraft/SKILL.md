@@ -1,11 +1,11 @@
 ---
 name: domcraft
-description: "Use when the user asks to check, review, polish or fix how a web page or component looks or reads: AI-generated look (去 AI 味), text contrast (对比度), design consistency (设计规范), readability. Audit frontend HTML/JSX/Vue/CSS with anti-AI-slop, readability & WCAG contrast rules, locate DOM nodes to exact file:line:col, generate DESIGN.md from 10 commercial presets, and compile <domcraft_patch> diffs locally."
+description: "Use when the user asks to check, review, polish or fix how a web page or component looks or reads: AI-generated look (去 AI 味), text contrast (对比度), design consistency (设计规范), readability. Gives Claude 17 UI craft guidelines for HTML/JSX/Vue/CSS (anti-AI-slop, readability, WCAG contrast targets), the names of 10 design system styles to choose from, and a <domcraft_patch> format for edits."
 ---
 
 # AI Slop UI Linter & WCAG Contrast · DomCraft
 
-Apply DomCraft's deterministic UI craft principles whenever reviewing, polishing, or refactoring frontend interfaces (HTML, JSX/TSX, Vue SFCs, and CSS) to eliminate AI-generated visual clichés and enforce production-grade design systems.
+Apply DomCraft's UI craft guidelines whenever reviewing, polishing, or refactoring frontend interfaces (HTML, JSX/TSX, Vue SFCs, and CSS) to eliminate AI-generated visual clichés and enforce production-grade design systems.
 
 ## 1. UI Craft Rules
 
@@ -30,6 +30,10 @@ Apply DomCraft's deterministic UI craft principles whenever reviewing, polishing
 ## 2. 10 Commercial Design System Presets & `<domcraft_patch>`
 
 Choose an intentional design system (`linear-dark`, `stripe-clean`, `vercel-geist`, `apple-hig`, `notion-warm`, `github-primer`, `supabase-emerald`, `raycast-obsidian`, `figma-canvas`, or `editorial-serif`), emit `DESIGN.md` + `:root` CSS variables, and format targeted edits with exact `file:line` unified diffs inside `<domcraft_patch>...</domcraft_patch>`.
+
+## Scope of This Skill
+
+This package contains written guidelines only: no checker, no scripts. Judge the code by reading it, and say that findings and contrast ratios are your own reading or calculation, not the output of DomCraft's automated checker.
 
 ## Documentation & Visual Studio
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 (2026-12-17)
+
+- Fixed: the DomCraft panel did not open in newer DeepSeek Harness versions (0.3.0 and its previews).
+- Inside Claude, DomCraft no longer sends any usage counts.
+
 ## 0.3.0 (2026-12-17)
 
 - 63 of the 72 rules are now decided by the open source [Impeccable](https://github.com/pbakaus/impeccable) detection engine (Apache-2.0), compiled to WebAssembly and bundled. It runs on your machine; nothing is uploaded and nothing extra needs installing.

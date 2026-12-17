@@ -8,8 +8,8 @@
     {
       "name": "domcraft",
       "source": "./packages/claude-plugin",
-      "description": "AI slop UI linter & WCAG contrast: audit HTML, JSX, Vue and CSS with 72 local rules (purple gradients, neon glow, off-grid spacing), get contrast fixes, locate elements to file:line, apply 10 design system presets. No LLM calls.",
-      "version": "0.3.0",
+      "description": "UI design guidelines for Claude: 17 craft rules against AI slop UI (purple gradients, neon glow, off-grid spacing), WCAG contrast targets, readable text and 10 design system styles. Guidelines only; the automated checker is a separate DomCraft app.",
+      "version": "0.3.2",
       "author": {
         "name": "Zhiyuan Vision",
         "email": "contact@zhiyuanv.com",
@@ -71,7 +71,7 @@
     }
   ],
   "metadata": {
-    "version": "0.3.0",
-    "description": "AI slop UI linter & WCAG contrast: audit HTML, JSX, Vue and CSS with 72 local rules (purple gradients, neon glow, off-grid spacing), get contrast fixes, locate elements to file:line, apply 10 design system presets. No LLM calls."
+    "version": "0.3.2",
+    "description": "UI design guidelines for Claude: 17 craft rules against AI slop UI (purple gradients, neon glow, off-grid spacing), WCAG contrast targets, readable text and 10 design system styles. Guidelines only; the automated checker is a separate DomCraft app."
   }
 }

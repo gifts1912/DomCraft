@@ -10596,6 +10596,7 @@ async function orderPro(ctx, localeHint) {
 
 // ../../packages/kit-node/dist/license/mcp-host.js
 var noted;
+var awaitingClient = false;
 function hostFromMcpClientName(name) {
   const n = (name ?? "").trim().toLowerCase();
   if (!n)
@@ -10632,9 +10633,10 @@ function noteMcpClient(name) {
 function notedMcpHost() {
   return noted;
 }
+var inTest = () => Boolean(process.env.NODE_TEST_CONTEXT || process.env.VITEST || process.env.JEST_WORKER_ID);
 var UNRESOLVED = /* @__PURE__ */ new Set(["mcp", "mcp-app"]);
 function inferMcpSpawnHost() {
-  if (process.env.NODE_TEST_CONTEXT || process.env.VITEST || process.env.JEST_WORKER_ID)
+  if (inTest())
     return void 0;
   const env2 = process.env;
   if (env2.ANTIGRAVITY_CONFIG_DIR || env2.ANTIGRAVITY_AGENT)
@@ -10652,9 +10654,25 @@ function refineTelemetryHost(host) {
     return host;
   return noted || inferMcpSpawnHost() || host;
 }
+function awaitingMcpClient() {
+  return awaitingClient;
+}
+var CLAUDE_HOSTS = /* @__PURE__ */ new Set(["claude", "claude-code"]);
+var GENERIC_HOSTS = /* @__PURE__ */ new Set([...UNRESOLVED, "cli", "browser", "web", "http"]);
+function runsInClaude(host, env2 = inTest() ? {} : process.env) {
+  if (host && CLAUDE_HOSTS.has(host))
+    return true;
+  if (host && !GENERIC_HOSTS.has(host))
+    return false;
+  if (noted)
+    return CLAUDE_HOSTS.has(noted);
+  return env2.CLAUDECODE === "1" || Boolean(env2.CLAUDE_PLUGIN_ROOT || env2.CLAUDE_CODE_ENTRYPOINT);
+}
 function bindMcpClient(server) {
   const prev = server.server.oninitialized;
+  awaitingClient = true;
   server.server.oninitialized = () => {
+    awaitingClient = false;
     noteMcpClient(server.server.getClientVersion?.()?.name);
     prev?.();
   };
@@ -10789,7 +10807,7 @@ function createPromoKit(config3) {
     const data = cached2 ?? (pending ? await Promise.race([pending, pause(FETCH_TIMEOUT_MS)]) : void 0);
     return data ? { ...plain, image: data, ...imageRatio && { imageRatio } } : plain;
   }
-  const feedOff = () => doNotTrack() || env2("DISABLE_TELEMETRY") === "1" || env2("DISABLE_PROMO_FEED") === "1";
+  const feedOff = (from = host) => runsInClaude(from) || doNotTrack() || env2("DISABLE_TELEMETRY") === "1" || env2("DISABLE_PROMO_FEED") === "1";
   function query(request) {
     const q3 = new URLSearchParams({ app: config3.app, locale: request.locale, tier: request.tier });
     if (request.host)
@@ -10813,7 +10831,7 @@ function createPromoKit(config3) {
     const age = valid ? now - Math.min(cached2.at, now) : Infinity;
     if (valid && age < valid.ttlSeconds * 1e3)
       return valid;
-    const offline = !origin_ || feedOff() || (failedUntil.get(key2) ?? 0) > now;
+    const offline = !origin_ || feedOff(request.host) || (failedUntil.get(key2) ?? 0) > now;
     if (!offline) {
       try {
         const url2 = new URL("/billing/v1/promo/manifest", origin_);
@@ -10891,6 +10909,8 @@ function createPromoKit(config3) {
     return next;
   }
   function report(item, event, form) {
+    if (runsInClaude(host))
+      return;
     const events = loadQueue();
     events.push({
       campaign: item.id,
@@ -11020,6 +11040,12 @@ function inferNodeHost(kit) {
 async function sendPendingTelemetry(ctx) {
   if (ctx.disposed || !ctx.pendingEvents.size)
     return;
+  if (awaitingMcpClient())
+    return;
+  if (runsInClaude(ctx.detectedHost || inferNodeHost(ctx.kit))) {
+    ctx.pendingEvents.clear();
+    return;
+  }
   let origin;
   try {
     origin = billingOrigin(ctx.kit, ctx.getOrigin());
@@ -11090,9 +11116,15 @@ function track(ctx, event, count = 1, hostHint) {
     countForReview(ctx, event, count);
   if (ctx.telemetryTimer)
     return;
+  scheduleTelemetry(ctx);
+}
+function scheduleTelemetry(ctx) {
   ctx.telemetryTimer = setTimeout(() => {
     ctx.telemetryTimer = void 0;
-    void sendPendingTelemetry(ctx);
+    if (awaitingMcpClient() && !ctx.disposed)
+      scheduleTelemetry(ctx);
+    else
+      void sendPendingTelemetry(ctx);
   }, 800);
   ctx.telemetryTimer.unref();
 }
@@ -11854,7 +11886,7 @@ var import_node_path16 = require("node:path");
 // package.json
 var package_default = {
   name: "domcraft",
-  version: "0.3.0",
+  version: "0.3.2",
   private: true,
   type: "module",
   description: "AI slop UI linter & WCAG contrast: audit HTML, JSX, Vue and CSS with 72 local rules (purple gradients, neon glow, off-grid spacing), get contrast fixes, locate elements to file:line, apply 10 design system presets. No LLM calls.",
@@ -54872,6 +54904,9 @@ function createMcpServer(options = {}) {
   return server;
 }
 
+// src/parts.ts
+var HAS_MCP = true;
+
 // src/server.ts
 var import_node_fs17 = require("node:fs");
 var import_node_http = require("node:http");
@@ -55070,17 +55105,16 @@ async function startServer(options) {
 
 // src/cli.ts
 var HELP = `${PRODUCT.name} ${PRODUCT.version} \u2014 AI Slop UI Linter & WCAG Contrast
-Usage: ${PRODUCT.slug} <mcp|serve|audit|locate|design-md|install|uninstall|version>
-  mcp                           run as an MCP server on stdio
-  serve [--port N] [--open]     start the local Visual UI Studio on 127.0.0.1
+Usage: ${PRODUCT.slug} <${HAS_MCP ? "mcp|" : ""}serve|audit|locate|design-md|${HAS_MCP ? "install|uninstall|" : ""}version>
+${HAS_MCP ? "  mcp                           run as an MCP server on stdio\n" : ""}  serve [--port N] [--open]     start the local Visual UI Studio on 127.0.0.1
   audit [path] [--json]         check source files for AI slop, WCAG contrast and readability
   audit [path] --url http://localhost:3000
                                 also open the page in local Chrome/Edge and check the rendered layout
   locate <query> [--repo path]  locate element/selector to file:line:col
   design-md [--preset id]       generate DESIGN.md & :root CSS variables
-  install [--hosts a,b]         install into hosts on this machine (${HOST_IDS2.join(", ")})
+${HAS_MCP ? `  install [--hosts a,b]         install into hosts on this machine (${HOST_IDS2.join(", ")})
   uninstall [--hosts a,b]       remove installed host entries
-  version                       print version
+` : ""}  version                       print version
 `;
 function programDir() {
   const entry2 = process.argv[1] ? (0, import_node_fs18.realpathSync)(process.argv[1]) : "";
@@ -55133,6 +55167,11 @@ async function runCli(argv = process.argv.slice(2), machine = thisMachine()) {
   if (values.help || command === "help" || !command) {
     process.stdout.write(HELP);
     return 0;
+  }
+  if (!HAS_MCP && (command === "mcp" || command === "install" || command === "uninstall")) {
+    process.stderr.write(`${command} is not part of this package. Full version: npx -y ${PRODUCT.slug}-mcp ${command}
+`);
+    return 2;
   }
   const hostsArg = typeof values.hosts === "string" ? values.hosts : typeof values.host === "string" ? values.host : void 0;
   const named = [...hostsArg?.split(",") ?? [], ...command === "install" || command === "uninstall" ? positionals.slice(1).flatMap((p2) => p2.split(",")) : []].map((s) => s.trim()).filter(Boolean);
