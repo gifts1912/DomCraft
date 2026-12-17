@@ -4,6 +4,6 @@ AI slop UI linter, exact sRGB WCAG contrast checker, HTML/JSX/Vue/CSS source loc
 
 - 12 deterministic anti-AI-slop rules with 0–100 UI Craft Score
 - Exact `file:line:col` DOM-to-source mapping and `<domcraft_patch>` diff compiler
-- Pro is a one-time purchase with lifetime access: ¥19.9 in mainland China (WeChat Pay) or $5 elsewhere (card). Full refund within 7 days. There is no trial and no renewal; the built-in example runs without Pro.
+- Auditing your own code is free, with no sign-in: all 12 rules, the 0–100 score, contrast results and suggested fixes. Pro adds the source locator, DESIGN.md with 10 design systems, reskin preview and the patch compiler. Pro is a one-time purchase with lifetime access: ¥19.9 in mainland China (WeChat Pay) or $5 elsewhere (card). Full refund within 7 days. It does not renew.
 
 Homepage: https://zhiyuanv.com/domcraft.html

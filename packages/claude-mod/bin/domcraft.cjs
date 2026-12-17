@@ -11727,7 +11727,7 @@ var import_node_path14 = require("node:path");
 // package.json
 var package_default = {
   name: "domcraft",
-  version: "0.1.6",
+  version: "0.1.7",
   private: true,
   type: "module",
   description: "AI slop UI linter & WCAG contrast: audit HTML, JSX, Vue and CSS with 12 local rules (purple gradients, neon glow, off-grid spacing), get contrast fixes, locate elements to file:line, apply 10 design system presets. No LLM calls.",
@@ -44010,10 +44010,10 @@ var ProRequired = class extends Error {
 };
 var PRICE_ZH = PRODUCT.sold?.price.zh ?? "\xA519.9";
 var PRICE_EN = PRODUCT.sold?.price.en ?? "$5";
-var PRO_REQUIRED = `DomCraft needs Pro: ${PRICE_ZH} lifetime (7-day full refund) in mainland China or ${PRICE_EN} lifetime (7-day full refund) elsewhere. Unlock Pro or sign in from the DomCraft Studio (domcraft serve --open).`;
-var PRO_REQUIRED_ZH = `DomCraft \u9700\u8981 Pro\uFF08${PRICE_ZH} \u7EC8\u8EAB\u4E70\u65AD\uFF0C7 \u5929\u65E0\u7406\u7531\u5168\u989D\u9000\u6B3E\uFF09\u3002\u8BF7\u5728 DomCraft Studio \u91CC\u767B\u5F55\u6216\u5F00\u901A\u3002`;
+var PRO_REQUIRED = `This DomCraft feature needs Pro: ${PRICE_ZH} lifetime (7-day full refund) in mainland China or ${PRICE_EN} lifetime (7-day full refund) elsewhere. Unlock Pro or sign in from the DomCraft Studio (domcraft serve --open). Auditing your own code is free.`;
+var PRO_REQUIRED_ZH = `\u8FD9\u4E2A\u529F\u80FD\u9700\u8981 DomCraft Pro\uFF08${PRICE_ZH} \u7EC8\u8EAB\u4E70\u65AD\uFF0C7 \u5929\u65E0\u7406\u7531\u5168\u989D\u9000\u6B3E\uFF09\u3002\u8BF7\u5728 DomCraft Studio \u91CC\u767B\u5F55\u6216\u5F00\u901A\u3002\u68C0\u67E5\u81EA\u5DF1\u7684\u4EE3\u7801\u662F\u514D\u8D39\u7684\u3002`;
 var PRO_REQUIRED_MCP = `${PRO_REQUIRED} Tell the user that, and stop. Do not work around it.`;
-var PRO_REQUIRED_MCP_PLAIN = `This DomCraft tool is not included in the current account. Sign in from the DomCraft Studio (call domcraft_open) with an account that has Pro. About DomCraft Pro: ${planPage("en")} . Tell the user that, and stop. Do not work around it.`;
+var PRO_REQUIRED_MCP_PLAIN = `This DomCraft tool is not included in the current account. Sign in from the DomCraft Studio (call domcraft_open) with an account that has Pro. About DomCraft Pro: ${planPage("en")} . domcraft_audit works without an account. Tell the user that, and stop. Do not work around it.`;
 var proRequiredMcp = (host) => purchaseAllowed(host) ? PRO_REQUIRED_MCP : PRO_REQUIRED_MCP_PLAIN;
 function createDemo() {
   const files = () => DEMO_BUNDLE.files.map((file2) => ({ ...file2 }));
@@ -44078,8 +44078,8 @@ function createDomCraft(account, host) {
   return {
     ensure,
     demo: createDemo(),
+    // 免费：不看账号，也不等收费服务
     async audit(input2 = {}) {
-      await ensure();
       const skipped = [];
       const files = resolveFiles(input2, skipped);
       const result = auditWorkspace(files);

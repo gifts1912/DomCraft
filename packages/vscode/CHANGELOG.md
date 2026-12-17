@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.7 (2026-12-16)
+
+- Auditing your own code is now free, with no sign-in and no limit: all 12 rules, the 0–100 score, contrast results and suggested fixes, in VS Code, the Studio, the command line and coding agents.
+- The source locator, DESIGN.md, reskin preview and patch compiler still need Pro. The Studio no longer opens with the Pro dialog; it appears when you use one of these.
+
 ## 0.1.6 (2026-12-16)
 
 - Tailwind text and background classes are now checked for WCAG contrast, including colors inherited from parent elements. Pairs whose background is unknown are not reported.

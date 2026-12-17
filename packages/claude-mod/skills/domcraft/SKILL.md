@@ -17,4 +17,4 @@ Use DomCraft whenever the user wants to polish AI-generated UI, eliminate AI slo
 
 ## Pro Gate Rule
 
-If any gated DomCraft tool answers that it needs Pro or that the current account does not include it, stop, relay that message verbatim, and do not bypass it with manual scripts.
+`domcraft_audit` and `domcraft_open` work without an account. If any gated DomCraft tool answers that it needs Pro or that the current account does not include it, stop, relay that message verbatim, and do not bypass it with manual scripts.

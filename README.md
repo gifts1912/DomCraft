@@ -99,8 +99,8 @@ npx -y domcraft-mcp@latest serve --open
 DomCraft Pro is a one-time purchase with lifetime access: **¥19.9** in mainland China (WeChat Pay) or **$5** elsewhere (card), with a **7-day full refund** and no recurring subscription.
 
 - **Which price you see**: the edition follows your computer's language and time zone. A Chinese system shows the Chinese Studio, ¥19.9 one-time lifetime and WeChat Pay; any other system shows the English Studio, $5 one-time lifetime and card payment. Set `DOMCRAFT_LOCALE=zh` or `DOMCRAFT_LOCALE=en` to choose.
-- **Try before you buy**: the built-in example in the Studio ("Try example") runs without Pro and without signing in, so you see the full audit, the located element and the generated DESIGN.md first. Running it on your own code, compiling a patch, and copying or downloading the DESIGN.md need Pro.
-- **Without Pro**: there is no trial period. `audit`, `locate`, `design-md` (CLI: exit code 2 and a line on stderr) and the four MCP tools answer that DomCraft needs Pro; the Studio opens so you can sign in or buy, and `version`, `--help`, `install` and `uninstall` always work. Your sign-in is kept in `~/.domcraft` (set `DOMCRAFT_HOME` to use another folder).
+- **Free, with no sign-in**: auditing your own code (Studio, `audit` command, `domcraft_audit` tool, VS Code command) with all 12 rules, the 0–100 score, contrast results and suggested fixes. The built-in example ("Try example") also shows the source locator and a generated DESIGN.md.
+- **Needs Pro**: the source locator, DESIGN.md with the 10 design systems, reskin preview and the patch compiler, on your own code. Without Pro, `locate` and `design-md` (CLI: exit code 2 and a line on stderr) and the three matching MCP tools say so; the Studio opens so you can sign in or buy, and `version`, `--help`, `install` and `uninstall` always work. Your sign-in is kept in `~/.domcraft` (set `DOMCRAFT_HOME` to use another folder).
 - **File size**: each source file is audited up to 512 KB. Larger files are skipped and named in the result ("Not audited: …"), never treated as clean.
 
 ## Links
