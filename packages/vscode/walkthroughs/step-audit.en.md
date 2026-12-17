@@ -1,4 +1,4 @@
-### Step 1: Run the 12-Rule Anti-AI-Slop & WCAG Audit
+### Step 1: Run the Anti-AI-Slop & WCAG Audit
 
 Ask your coding agent or run DomCraft directly:
 

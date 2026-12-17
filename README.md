@@ -4,7 +4,7 @@
 
 ![DomCraft Demo](assets/demo-domcraft-en.gif)
 
-> **Eliminate AI-slop UIs locally with zero LLM cost: 12 deterministic anti-slop & WCAG contrast rules, exact HTML/JSX/Vue/CSS source coordinates (`file:line:col`), 10 commercial design systems, and `<domcraft_patch>` diffs for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.**
+> **Eliminate AI-slop UIs locally with zero LLM cost: 72 deterministic anti-slop & WCAG contrast rules, exact HTML/JSX/Vue/CSS source coordinates (`file:line:col`), 10 commercial design systems, and `<domcraft_patch>` diffs for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.**
 
 ## Why DomCraft?
 
@@ -44,7 +44,11 @@ codex plugin marketplace add gifts1912/DomCraft
 
 ## Features
 
-- **12 Anti-AI-Slop Rules & `0–100` UI Craft Score**: Audits `AI_PURPLE_GRADIENT`, `EXCESSIVE_NEON_GLOW`, exact sRGB `WCAG_CONTRAST_LOW` (`>= 4.5:1` normal / `>= 3.0:1` large), `OFF_GRID_SPACING` (4px/8px grid), `RADIUS_CHAOS`, `FONT_SPRAWL`, `MOBILE_OVERFLOW_RISK`, `MISSING_INTERACTIVE_STATE`, `MISSING_A11Y_LABEL`, `Z_INDEX_INFLATION`, `DECORATIVE_EMOJI_HEADER`, and `HARDCODED_DARK_HEX`.
+- **72 rules & `0–100` UI Craft Score**, no LLM calls:
+  - **57 read the source**: stock AI looks (purple gradients, neon glow, gradient text, side-stripe cards, nested cards, icon tiles), stock copy in English and Chinese, exact sRGB `WCAG_CONTRAST_LOW` (`>= 4.5:1` normal / `>= 3.0:1` large) including Tailwind classes and inherited colors, 4px grid spacing, line height, letter spacing, text size, heading order, accessibility labels, broken images and hover jumps.
+  - **4 compare the code with `DESIGN.md`** when the project has one: fonts, colors, radii and font sizes.
+  - **11 check the rendered page** when you give a URL: script errors, content that never appears, covered or overflowing text, text against the screen edge, long lines and lone last words. They use the Chrome or Edge already on your machine, headless, with a temporary profile. Findings point back to the source line when it can be identified.
+  - Rules that did not run are listed as not checked, never as passed. Keep something on purpose with a `domcraft-ignore RULE_ID` comment.
 - **DOM-to-Source Locator**: Maps CSS selectors (`.hero-cta`, `#submit`, `[role=button]`) or visible text queries across HTML, JSX/TSX, Vue SFCs, and CSS directly to `file:line:col` and matching stylesheet declarations.
 - **10 Commercial Design Systems & `DESIGN.md`**: Extract existing repository tokens or apply `linear-dark`, `stripe-clean`, `vercel-geist`, `apple-hig`, `notion-warm`, `github-primer`, `supabase-emerald`, `raycast-obsidian`, `figma-canvas`, or `editorial-serif`.
 - **`<domcraft_patch>` Diff Compiler**: Compiles visual style, contrast, and spacing adjustments into exact `file:line` unified diffs ready for your coding agent.
@@ -99,7 +103,7 @@ npx -y domcraft-mcp@latest serve --open
 DomCraft Pro is a one-time purchase with lifetime access: **¥19.9** in mainland China (WeChat Pay) or **$5** elsewhere (card), with a **7-day full refund** and no recurring subscription.
 
 - **Which price you see**: the edition follows your computer's language and time zone. A Chinese system shows the Chinese Studio, ¥19.9 one-time lifetime and WeChat Pay; any other system shows the English Studio, $5 one-time lifetime and card payment. Set `DOMCRAFT_LOCALE=zh` or `DOMCRAFT_LOCALE=en` to choose.
-- **Free, with no sign-in**: auditing your own code (Studio, `audit` command, `domcraft_audit` tool, VS Code command) with all 12 rules, the 0–100 score, contrast results and suggested fixes. The built-in example ("Try example") also shows the source locator and a generated DESIGN.md.
+- **Free, with no sign-in**: auditing your own code (Studio, `audit` command, `domcraft_audit` tool, VS Code command) with all 72 rules, the 0–100 score, contrast results and suggested fixes. The built-in example ("Try example") also shows the source locator and a generated DESIGN.md.
 - **Needs Pro**: the source locator, DESIGN.md with the 10 design systems, reskin preview and the patch compiler, on your own code. Without Pro, `locate` and `design-md` (CLI: exit code 2 and a line on stderr) and the three matching MCP tools say so; the Studio opens so you can sign in or buy, and `version`, `--help`, `install` and `uninstall` always work. Your sign-in is kept in `~/.domcraft` (set `DOMCRAFT_HOME` to use another folder).
 - **File size**: each source file is audited up to 512 KB. Larger files are skipped and named in the result ("Not audited: …"), never treated as clean.
 

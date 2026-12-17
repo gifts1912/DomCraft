@@ -1,13 +1,13 @@
 ---
 name: domcraft
-description: Audit frontend HTML/JSX/Vue/CSS with 12 deterministic anti-AI-slop & WCAG contrast rules, locate DOM nodes to exact file:line:col, generate DESIGN.md from 10 commercial presets, and compile <domcraft_patch> diffs locally.
+description: Audit frontend HTML/JSX/Vue/CSS with anti-AI-slop, readability & WCAG contrast rules, locate DOM nodes to exact file:line:col, generate DESIGN.md from 10 commercial presets, and compile <domcraft_patch> diffs locally.
 ---
 
 # AI Slop UI Linter & WCAG Contrast · DomCraft
 
 Apply DomCraft's deterministic UI craft principles whenever reviewing, polishing, or refactoring frontend interfaces (HTML, JSX/TSX, Vue SFCs, and CSS) to eliminate AI-generated visual clichés and enforce production-grade design systems.
 
-## 1. 12 Anti-AI-Slop & WCAG Rules
+## 1. UI Craft Rules
 
 1. **No Unprompted Purple/Indigo Gradients (`AI_PURPLE_GRADIENT`)**: Replace generic `#6366f1` / `#a855f7` / `linear-gradient(...purple...)` accents with intentional design tokens.
 2. **No Excessive Neon Glows (`EXCESSIVE_NEON_GLOW`)**: Replace multi-layer colored `box-shadow` glows with crisp 1px borders and subtle elevation shadows.
@@ -21,6 +21,11 @@ Apply DomCraft's deterministic UI craft principles whenever reviewing, polishing
 10. **Sane Stacking Layers (`Z_INDEX_INFLATION`)**: Avoid `z-index >= 9999`; use semantic layering tokens.
 11. **Clean Headings (`DECORATIVE_EMOJI_HEADER`)**: Avoid decorative emojis inside `h1`–`h6` headings.
 12. **Tokenized Dark Surfaces (`HARDCODED_DARK_HEX`)**: Replace hardcoded dark hex surfaces with `var(--dc-surface)` / `var(--dc-bg)` tokens.
+13. **No Stock AI Decoration**: Avoid gradient text, colored side bars on rounded cards, cards inside cards, icon tiles stacked above headings, tiny uppercase labels above headings, radial glows, and decorative grid or stripe backgrounds.
+14. **Plain Copy**: Replace stock marketing phrases and repeated "Not X. Y." lines with what the product does.
+15. **Readable Text**: Body text at 14px or more, line height 1.5–1.7, 65–75 characters per line, normal letter spacing, left aligned; interface text at 12px or more.
+16. **Sound Structure**: Do not skip heading levels, ship images without a source, or change borders, padding or font weight on hover.
+17. **DESIGN.md First**: When the project has a `DESIGN.md`, use only its fonts, colors, radii and font sizes.
 
 ## 2. 10 Commercial Design System Presets & `<domcraft_patch>`
 

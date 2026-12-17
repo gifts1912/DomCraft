@@ -1,6 +1,6 @@
 ---
 name: domcraft
-description: Audit frontend HTML/JSX/Vue/CSS with 12 anti-AI-slop & WCAG contrast rules, locate DOM nodes to exact file:line:col, generate DESIGN.md from 10 commercial presets, and compile <domcraft_patch> diffs locally.
+description: Audit frontend HTML/JSX/Vue/CSS with 72 anti-AI-slop & WCAG contrast rules, locate DOM nodes to exact file:line:col, generate DESIGN.md from 10 commercial presets, and compile <domcraft_patch> diffs locally.
 ---
 
 # AI Slop UI Linter & WCAG Contrast · DomCraft
@@ -9,7 +9,7 @@ Use DomCraft whenever the user wants to polish AI-generated UI, eliminate AI slo
 
 ## Available MCP Tools (`domcraft`)
 
-1. **`domcraft_audit`**: Run all 12 deterministic anti-AI-slop & WCAG AA sRGB contrast rules (`AI_PURPLE_GRADIENT`, `EXCESSIVE_NEON_GLOW`, `WCAG_CONTRAST_LOW`, `OFF_GRID_SPACING`, `RADIUS_CHAOS`, `FONT_SPRAWL`, `MOBILE_OVERFLOW_RISK`, `MISSING_INTERACTIVE_STATE`, `MISSING_A11Y_LABEL`, `Z_INDEX_INFLATION`, `DECORATIVE_EMOJI_HEADER`, `HARDCODED_DARK_HEX`) and get a 0–100 UI Craft Score.
+1. **`domcraft_audit`**: Check UI source and get a 0–100 UI Craft Score with `file:line:col` findings. 72 rules: 57 read the source (AI-slop looks and copy, WCAG contrast, typography, accessibility, broken images and layout), 4 compare the code with `DESIGN.md` when the project has one, and 11 check the rendered page. When a dev server is running, pass its address as `url` (for example `http://localhost:3000`) so the page rules run too; they use the Chrome or Edge already on the machine, headless. Rules that did not run are listed in `notChecked`; do not report them as passed. `info` findings are prompts to look, not errors: leave them when the design intends them, and add a `domcraft-ignore RULE_ID` comment if the user agrees.
 2. **`domcraft_locate_element`**: Map a CSS selector (`.hero-cta`, `#submit`, `[role=button]`) or visible text query to exact `file:line:col` coordinates and matched CSS rules.
 3. **`domcraft_generate_design_md`**: Extract repository CSS/Tailwind tokens and apply one of 10 commercial design systems (`linear-dark`, `stripe-clean`, `vercel-geist`, `apple-hig`, `notion-warm`, `github-primer`, `supabase-emerald`, `raycast-obsidian`, `figma-canvas`, `editorial-serif`) to emit `DESIGN.md` and `:root` variables.
 4. **`domcraft_compile_patch`**: Compile visual style, contrast, or design-token adjustments into an exact `<domcraft_patch>` diff mapped to `file:line`.

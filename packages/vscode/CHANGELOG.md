@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 (2026-12-16)
+
+- 72 rules instead of 12. New source rules cover stock AI looks (gradient text, side-stripe cards, nested cards, icon tiles, glows, grid and stripe backgrounds), stock copy in English and Chinese, typography and readability, heading order, broken images and hover jumps.
+- If the project has a DESIGN.md, the audit also reports fonts, colors, radii and font sizes that are not in it.
+- `domcraft audit --url http://localhost:3000` opens the running page in the Chrome or Edge already on your machine and checks what only shows once rendered: script errors, hidden or covered text, overflow, long lines, lone last words. Findings point back to the source line when it can be identified. Coding agents can pass `url` too.
+- Rules that did not run are listed as not checked and never count as passed.
+- Add a `domcraft-ignore RULE_ID` comment on the same line or the line above to keep something on purpose.
+- The patch compiler can now fix line height, letter spacing, justified text and text that is too small, with the same before/after check.
+- The score now falls gradually instead of hitting 0 quickly, so scores differ from 0.1.x.
+- Tags that only appear in JSX comments are no longer checked, and Svelte `<style>` blocks now are.
+
 ## 0.1.7 (2026-12-16)
 
 - Auditing your own code is now free, with no sign-in and no limit: all 12 rules, the 0–100 score, contrast results and suggested fixes, in VS Code, the Studio, the command line and coding agents.

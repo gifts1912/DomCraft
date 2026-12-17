@@ -4,18 +4,18 @@
   "displayNameShort": "AI Slop UI Linter · DomCraft",
   "displayNameZh": "前端去AI味与UI规范检查 · DomCraft",
   "displayNameMiniZh": "前端去AI味·DomCraft",
-  "description": "AI slop UI linter & WCAG contrast: audit HTML, JSX, Vue and CSS with 12 local rules (purple gradients, neon glow, off-grid spacing), get contrast fixes, locate elements to file:line, apply 10 design system presets. No LLM calls.",
-  "descriptionZh": "前端去AI味与UI规范检查：用 12 条规则查出紫色渐变、霓虹阴影等AI味，做WCAG对比度检查，定位到 HTML、JSX、Vue 源码行，套用 10 套设计系统。本机运行，支持 Cursor、Claude Code。",
+  "description": "AI slop UI linter & WCAG contrast: audit HTML, JSX, Vue and CSS with 72 local rules (purple gradients, neon glow, off-grid spacing), get contrast fixes, locate elements to file:line, apply 10 design system presets. No LLM calls.",
+  "descriptionZh": "前端去AI味与UI规范检查：用 72 条规则查出紫色渐变、霓虹阴影等AI味，做WCAG对比度检查，定位到 HTML、JSX、Vue 源码行，套用 10 套设计系统。本机运行，支持 Cursor、Claude Code。",
   "capabilities": [
     "Click any rendered DOM element to jump directly to its HTML, JSX/TSX, Vue, or CSS source file and line range",
-    "Audit pages with 12 zero-LLM deterministic UI craft rules that catch purple-gradient slop, cramped spacing, and broken hierarchy",
+    "Audit pages with 72 zero-LLM deterministic UI craft rules that catch purple-gradient slop, cramped spacing, and broken hierarchy",
     "Compute exact sRGB relative luminance for WCAG AA/AAA contrast compliance with auto-suggested accessible color fixes",
     "Preview and switch across 10 commercial DESIGN.md and CSS variable design system presets in real time",
     "Compile line-accurate <domcraft_patch> diffs locally at zero LLM cost without uploading frontend code"
   ],
   "capabilitiesZh": [
     "在预览画布中点选任意 DOM 元素，精准反向定位到 HTML、JSX/TSX、Vue 或 CSS 源码文件与起止行号",
-    "纯本地零算力运行 12 条去“AI 塑料味”界面精修审计，自动揪出滥用紫渐变、间距失衡与层级混乱",
+    "纯本地零算力运行 72 条去“AI 塑料味”界面精修审计，自动揪出滥用紫渐变、间距失衡与层级混乱",
     "精确计算 sRGB 相对亮度与 WCAG AA/AAA 对比度达标率，自动给出合规字色与背景色修复建议",
     "内置 10 套可商用品牌级 DESIGN.md 与 CSS 变量设计规范预设，支持一键实时换肤对比",
     "直接生成精确到行的 <domcraft_patch> 确定性源码补丁交给智能体落盘，零额外 Token 消耗且源码不出本机"

@@ -2796,11 +2796,11 @@ var require_validate = __commonJS({
         jsonPointer = $data;
         data = names_1.default.rootData;
       } else {
-        const matches = RELATIVE_JSON_POINTER.exec($data);
-        if (!matches)
+        const matches2 = RELATIVE_JSON_POINTER.exec($data);
+        if (!matches2)
           throw new Error(`Invalid JSON-pointer: ${$data}`);
-        const up = +matches[1];
-        jsonPointer = matches[2];
+        const up = +matches2[1];
+        jsonPointer = matches2[2];
         if (jsonPointer === "#") {
           if (up >= dataLevel)
             throw new Error(errorMsg("property/index", up));
@@ -3385,9 +3385,9 @@ var require_utils = __commonJS({
       let output2 = "";
       for (let i = 0; i < input2.length; i++) {
         if (input2[i] === "%" && i + 2 < input2.length) {
-          const hex3 = input2.slice(i + 1, i + 3);
-          if (isHexPair(hex3)) {
-            const normalizedHex = hex3.toUpperCase();
+          const hex4 = input2.slice(i + 1, i + 3);
+          if (isHexPair(hex4)) {
+            const normalizedHex = hex4.toUpperCase();
             const decoded = String.fromCharCode(parseInt(normalizedHex, 16));
             if (decodeUnreserved && isUnreserved(decoded)) {
               output2 += decoded;
@@ -3407,9 +3407,9 @@ var require_utils = __commonJS({
       for (let i = 0; i < input2.length; i++) {
         const ch = input2[i];
         if (ch === "%" && i + 2 < input2.length) {
-          const hex3 = input2.slice(i + 1, i + 3);
-          if (isHexPair(hex3)) {
-            const normalizedHex = hex3.toUpperCase();
+          const hex4 = input2.slice(i + 1, i + 3);
+          if (isHexPair(hex4)) {
+            const normalizedHex = hex4.toUpperCase();
             const decoded = String.fromCharCode(parseInt(normalizedHex, 16));
             if (decoded !== "." && isUnreserved(decoded)) {
               output2 += decoded;
@@ -3449,9 +3449,9 @@ var require_utils = __commonJS({
       for (let i = 0; i < input2.length; i++) {
         const ch = input2[i];
         if (ch === "%" && i + 2 < input2.length) {
-          const hex3 = input2.slice(i + 1, i + 3);
-          if (isHexPair(hex3)) {
-            output2 += "%" + hex3.toUpperCase();
+          const hex4 = input2.slice(i + 1, i + 3);
+          if (isHexPair(hex4)) {
+            output2 += "%" + hex4.toUpperCase();
             i += 2;
             continue;
           }
@@ -3487,9 +3487,9 @@ var require_utils = __commonJS({
       for (let i = 0; i < input2.length; i++) {
         const ch = input2[i];
         if (ch === "%" && i + 2 < input2.length) {
-          const hex3 = input2.slice(i + 1, i + 3);
-          if (isHexPair(hex3)) {
-            output2 += "%" + hex3.toUpperCase();
+          const hex4 = input2.slice(i + 1, i + 3);
+          if (isHexPair(hex4)) {
+            output2 += "%" + hex4.toUpperCase();
             i += 2;
             continue;
           }
@@ -3534,9 +3534,9 @@ var require_utils = __commonJS({
       for (let i = 0; i < input2.length; i++) {
         const ch = input2[i];
         if (ch === "%" && i + 2 < input2.length) {
-          const hex3 = input2.slice(i + 1, i + 3);
-          if (isHexPair(hex3)) {
-            const normalizedHex = hex3.toUpperCase();
+          const hex4 = input2.slice(i + 1, i + 3);
+          if (isHexPair(hex4)) {
+            const normalizedHex = hex4.toUpperCase();
             const decoded = String.fromCharCode(parseInt(normalizedHex, 16));
             if (isUnreserved(decoded)) {
               output2 += decoded;
@@ -3574,9 +3574,9 @@ var require_utils = __commonJS({
       let output2 = "";
       for (let i = 0; i < input2.length; i++) {
         if (input2[i] === "%" && i + 2 < input2.length) {
-          const hex3 = input2.slice(i + 1, i + 3);
-          if (isHexPair(hex3)) {
-            output2 += "%" + hex3.toUpperCase();
+          const hex4 = input2.slice(i + 1, i + 3);
+          if (isHexPair(hex4)) {
+            output2 += "%" + hex4.toUpperCase();
             i += 2;
             continue;
           }
@@ -3719,11 +3719,11 @@ var require_schemes = __commonJS({
         urnComponent.error = "URN can not be parsed";
         return urnComponent;
       }
-      const matches = urnComponent.path.match(URN_REG);
-      if (matches && matches[0] === urnComponent.path) {
+      const matches2 = urnComponent.path.match(URN_REG);
+      if (matches2 && matches2[0] === urnComponent.path) {
         const scheme = options.scheme || urnComponent.scheme || "urn";
-        urnComponent.nid = matches[1].toLowerCase();
-        urnComponent.nss = matches[2];
+        urnComponent.nid = matches2[1].toLowerCase();
+        urnComponent.nss = matches2[2];
         const urnScheme = `${scheme}:${options.nid || urnComponent.nid}`;
         const schemeHandler = getSchemeHandler(urnScheme);
         urnComponent.path = void 0;
@@ -4044,8 +4044,8 @@ var require_fast_uri = __commonJS({
     var URI_PARSE = /^(?:([^#/:?]+):)?(?:\/\/((?:([^#/?@]*)@)?(\[[^#/?\]]+\]|[^#/:?]*)(?::(\d*))?))?([^#?]*)(?:\?([^#]*))?(?:#((?:.|[\n\r])*))?/u;
     var AUTHORITY_PREFIX = /^(?:[^#/:?]+:)?\/\/([^/?#]*)/;
     var AUTHORITY_INTRODUCER_REGION = /^(?:[^#/:?]+:)?([/\\\t\n\r]*)/;
-    function getParseError(parsed, matches) {
-      if (matches[2] !== void 0 && parsed.path && parsed.path[0] !== "/") {
+    function getParseError(parsed, matches2) {
+      if (matches2[2] !== void 0 && parsed.path && parsed.path[0] !== "/") {
         return 'URI path must start with "/" when authority is present.';
       }
       if (typeof parsed.port === "number" && (parsed.port < 0 || parsed.port > 65535)) {
@@ -4067,9 +4067,9 @@ var require_fast_uri = __commonJS({
     function isIPLiteral(host) {
       return host[0] === "[" && host[host.length - 1] === "]";
     }
-    function hasMalformedComponentPercentEncoding(matches) {
-      const host = matches[4];
-      return hasMalformedPercentEncoding(matches[3]) || host !== void 0 && !isIPLiteral(host) && hasMalformedPercentEncoding(host) || hasMalformedPercentEncoding(matches[6]) || hasMalformedPercentEncoding(matches[7]) || hasMalformedPercentEncoding(matches[8]);
+    function hasMalformedComponentPercentEncoding(matches2) {
+      const host = matches2[4];
+      return hasMalformedPercentEncoding(matches2[3]) || host !== void 0 && !isIPLiteral(host) && hasMalformedPercentEncoding(host) || hasMalformedPercentEncoding(matches2[6]) || hasMalformedPercentEncoding(matches2[7]) || hasMalformedPercentEncoding(matches2[8]);
     }
     function canonicalizeHost(parsed, options, schemeHandler, isIP) {
       if (hasForbiddenDomainHost(parsed, options, schemeHandler, isIP)) {
@@ -4144,15 +4144,15 @@ var require_fast_uri = __commonJS({
           }
         }
       }
-      const matches = uri.match(URI_PARSE);
-      if (matches) {
-        parsed.scheme = matches[1];
-        parsed.userinfo = matches[3];
-        parsed.host = matches[4];
-        parsed.port = parseInt(matches[5], 10);
-        parsed.path = matches[6] || "";
-        parsed.query = matches[7];
-        parsed.fragment = matches[8];
+      const matches2 = uri.match(URI_PARSE);
+      if (matches2) {
+        parsed.scheme = matches2[1];
+        parsed.userinfo = matches2[3];
+        parsed.host = matches2[4];
+        parsed.port = parseInt(matches2[5], 10);
+        parsed.path = matches2[6] || "";
+        parsed.query = matches2[7];
+        parsed.fragment = matches2[8];
         if (parsed.scheme !== void 0) {
           if (VALID_SCHEME.test(parsed.scheme)) {
             parsed.scheme = parsed.scheme.toLowerCase();
@@ -4161,14 +4161,14 @@ var require_fast_uri = __commonJS({
             malformedScheme = true;
           }
         }
-        malformedPercentEncoding = hasMalformedComponentPercentEncoding(matches);
+        malformedPercentEncoding = hasMalformedComponentPercentEncoding(matches2);
         if (malformedPercentEncoding) {
           parsed.error = parsed.error || "URI contains malformed percent-encoding.";
         }
         if (isNaN(parsed.port)) {
-          parsed.port = matches[5];
+          parsed.port = matches2[5];
         }
-        const parseError = getParseError(parsed, matches);
+        const parseError = getParseError(parsed, matches2);
         if (parseError !== void 0) {
           parsed.error = parsed.error || parseError;
           malformedAuthorityOrPort = true;
@@ -7018,12 +7018,12 @@ var require_formats = __commonJS({
     var DATE = /^(\d\d\d\d)-(\d\d)-(\d\d)$/;
     var DAYS = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
     function date6(str) {
-      const matches = DATE.exec(str);
-      if (!matches)
+      const matches2 = DATE.exec(str);
+      if (!matches2)
         return false;
-      const year = +matches[1];
-      const month = +matches[2];
-      const day = +matches[3];
+      const year = +matches2[1];
+      const month = +matches2[2];
+      const day = +matches2[3];
       return month >= 1 && month <= 12 && day >= 1 && day <= (month === 2 && isLeapYear(year) ? 29 : DAYS[month]);
     }
     function compareDate(d1, d2) {
@@ -7038,16 +7038,16 @@ var require_formats = __commonJS({
     var TIME = /^(\d\d):(\d\d):(\d\d(?:\.\d+)?)(z|([+-])(\d\d)(?::?(\d\d))?)?$/i;
     function getTime(strictTimeZone) {
       return function time3(str) {
-        const matches = TIME.exec(str);
-        if (!matches)
+        const matches2 = TIME.exec(str);
+        if (!matches2)
           return false;
-        const hr = +matches[1];
-        const min = +matches[2];
-        const sec = +matches[3];
-        const tz = matches[4];
-        const tzSign = matches[5] === "-" ? -1 : 1;
-        const tzH = +(matches[6] || 0);
-        const tzM = +(matches[7] || 0);
+        const hr = +matches2[1];
+        const min = +matches2[2];
+        const sec = +matches2[3];
+        const tz = matches2[4];
+        const tzSign = matches2[5] === "-" ? -1 : 1;
+        const tzH = +(matches2[6] || 0);
+        const tzM = +(matches2[7] || 0);
         if (tzH > 23 || tzM > 59 || strictTimeZone && !tz)
           return false;
         if (hr <= 23 && min <= 59 && sec < 60)
@@ -7263,9 +7263,9 @@ __export(cli_exports, {
   runCli: () => runCli
 });
 module.exports = __toCommonJS(cli_exports);
-var import_node_child_process3 = require("node:child_process");
-var import_node_fs16 = require("node:fs");
-var import_node_path18 = require("node:path");
+var import_node_child_process4 = require("node:child_process");
+var import_node_fs17 = require("node:fs");
+var import_node_path19 = require("node:path");
 var import_node_util2 = require("node:util");
 
 // ../../packages/kit-hosts/dist/types.js
@@ -7334,12 +7334,12 @@ function writeFileAtomic(file2, text3, mode) {
   (0, import_node_fs2.renameSync)(temporary, target);
 }
 function editJsonFile(file2, change, options = {}) {
-  const document = readJsonFile(file2);
-  const before = structuredClone(document.data);
-  change(document.data);
-  if ((0, import_node_util.isDeepStrictEqual)(before, document.data))
+  const document2 = readJsonFile(file2);
+  const before = structuredClone(document2.data);
+  change(document2.data);
+  if ((0, import_node_util.isDeepStrictEqual)(before, document2.data))
     return false;
-  writeFileAtomic(file2, formatJson(document.data, document), options.mode);
+  writeFileAtomic(file2, formatJson(document2.data, document2), options.mode);
   return true;
 }
 function steps(path) {
@@ -11727,10 +11727,10 @@ var import_node_path14 = require("node:path");
 // package.json
 var package_default = {
   name: "domcraft",
-  version: "0.1.7",
+  version: "0.2.0",
   private: true,
   type: "module",
-  description: "AI slop UI linter & WCAG contrast: audit HTML, JSX, Vue and CSS with 12 local rules (purple gradients, neon glow, off-grid spacing), get contrast fixes, locate elements to file:line, apply 10 design system presets. No LLM calls.",
+  description: "AI slop UI linter & WCAG contrast: audit HTML, JSX, Vue and CSS with 72 local rules (purple gradients, neon glow, off-grid spacing), get contrast fixes, locate elements to file:line, apply 10 design system presets. No LLM calls.",
   bin: {
     domcraft: "./dist/bin/domcraft.cjs"
   },
@@ -16932,8 +16932,8 @@ function base64urlToUint8Array(base64url3) {
 function uint8ArrayToBase64url(bytes) {
   return uint8ArrayToBase64(bytes).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
 }
-function hexToUint8Array(hex3) {
-  const cleanHex = hex3.replace(/^0x/, "");
+function hexToUint8Array(hex4) {
+  const cleanHex = hex4.replace(/^0x/, "");
   if (cleanHex.length % 2 !== 0) {
     throw new Error("Invalid hex string length");
   }
@@ -17638,8 +17638,8 @@ function emoji() {
 }
 var ipv4 = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/;
 var ipv6 = /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))$/;
-var mac = (delimiter2) => {
-  const escapedDelim = escapeRegex(delimiter2 ?? ":");
+var mac = (delimiter3) => {
+  const escapedDelim = escapeRegex(delimiter3 ?? ":");
   return new RegExp(`^(?:[0-9A-F]{2}${escapedDelim}){5}[0-9A-F]{2}$|^(?:[0-9a-f]{2}${escapedDelim}){5}[0-9a-f]{2}$`);
 };
 var cidrv4 = /^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\/([0-9]|[1-2][0-9]|3[0-2])$/;
@@ -19429,16 +19429,16 @@ var $ZodUnion = /* @__PURE__ */ $constructor("$ZodUnion", (inst, def) => {
   };
 });
 function handleExclusiveUnionResults(results, final, inst, ctx) {
-  const matches = [];
+  const matches2 = [];
   for (let i = 0; i < results.length; i++) {
     if (results[i].issues.length === 0)
-      matches.push(i);
+      matches2.push(i);
   }
-  if (matches.length === 1) {
-    final.value = results[matches[0]].value;
+  if (matches2.length === 1) {
+    final.value = results[matches2[0]].value;
     return final;
   }
-  if (matches.length === 0) {
+  if (matches2.length === 0) {
     final.issues.push({
       code: "invalid_union",
       input: final.value,
@@ -19452,7 +19452,7 @@ function handleExclusiveUnionResults(results, final, inst, ctx) {
       inst,
       errors: [],
       inclusive: false,
-      matches
+      matches: matches2
     });
   }
   return final;
@@ -20710,11 +20710,11 @@ function isRecursive(inst, stack, resolve4) {
         result = answer;
     }
   };
-  const shape = (sh, spread) => {
+  const shape = (sh, spread2) => {
     let answer = NONE;
     for (const key2 of Reflect.ownKeys(sh)) {
       const desc = Object.getOwnPropertyDescriptor(sh, key2);
-      if (spread && !desc.enumerable)
+      if (spread2 && !desc.enumerable)
         continue;
       const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve4) : NONE;
       if (child > answer)
@@ -35305,20 +35305,20 @@ function checkArrayGuards(arraySchema, guards) {
     if (guards.containsSchema) {
       const minContains = guards.minContains ?? 1;
       const ceiling = guards.maxContains !== void 0 ? guards.maxContains + 1 : Number.POSITIVE_INFINITY;
-      let matches = 0;
+      let matches2 = 0;
       for (const item of items) {
-        if (guards.containsSchema.safeParse(item).success && ++matches >= ceiling)
+        if (guards.containsSchema.safeParse(item).success && ++matches2 >= ceiling)
           break;
       }
-      if (matches < minContains) {
+      if (matches2 < minContains) {
         payload.issues.push({
           code: "custom",
-          message: `Array must contain at least ${minContains} matching ${plural(minContains)}; found ${matches}`,
+          message: `Array must contain at least ${minContains} matching ${plural(minContains)}; found ${matches2}`,
           input: items,
           continue: true
         });
       }
-      if (guards.maxContains !== void 0 && matches > guards.maxContains) {
+      if (guards.maxContains !== void 0 && matches2 > guards.maxContains) {
         payload.issues.push({
           code: "custom",
           message: `Array must contain at most ${guards.maxContains} matching ${plural(guards.maxContains)}`,
@@ -41396,7 +41396,7 @@ var StdioServerTransport = class {
 };
 
 // src/core/types.ts
-var ALL_UNSLOP_RULES = [
+var SOURCE_RULES = [
   "AI_PURPLE_GRADIENT",
   "EXCESSIVE_NEON_GLOW",
   "WCAG_CONTRAST_LOW",
@@ -41408,8 +41408,72 @@ var ALL_UNSLOP_RULES = [
   "MISSING_A11Y_LABEL",
   "Z_INDEX_INFLATION",
   "DECORATIVE_EMOJI_HEADER",
-  "HARDCODED_DARK_HEX"
+  "HARDCODED_DARK_HEX",
+  // 套路化外观
+  "SIDE_STRIPE_CARD",
+  "ACCENT_BORDER_ROUNDED",
+  "OVERUSED_FONT",
+  "FLAT_TYPE_HIERARCHY",
+  "GRADIENT_TEXT",
+  "CREAM_PALETTE",
+  "NESTED_CARDS",
+  "MONOTONOUS_SPACING",
+  "BOUNCE_EASING",
+  "PULSING_DOT",
+  "BLINKING_CURSOR",
+  "SHAPE_ILLUSTRATION",
+  "RADIAL_HALO",
+  "RADIAL_SPOTLIGHT",
+  "AUTO_MARQUEE",
+  "ICON_TILE_STACK",
+  "ITALIC_SERIF_HERO",
+  "HERO_EYEBROW",
+  "KICKER_ABOVE_HEADING",
+  "NUMBERED_SECTIONS",
+  "THIN_BORDER_WIDE_SHADOW",
+  "STRIPE_BACKGROUND",
+  "GRID_BACKGROUND",
+  // 套路化文案
+  "EM_DASH_OVERUSE",
+  "MARKETING_BUZZWORD",
+  "APHORISTIC_COPY",
+  "THEATER_PHRASE",
+  // 排版与可读性
+  "OVERSIZED_H1",
+  "CRUSHED_TRACKING",
+  "WIDE_BODY_TRACKING",
+  "TIGHT_LEADING",
+  "JUSTIFIED_TEXT",
+  "TINY_BODY_TEXT",
+  "UNDERSIZED_UI_TEXT",
+  "ALL_CAPS_BODY",
+  "SKIPPED_HEADING",
+  "GRAY_ON_COLOR",
+  "CRAMPED_PADDING",
+  // 做坏了的东西
+  "BROKEN_IMAGE",
+  "ORGANIC_CLIP_PATH",
+  "BURIED_IMAGE",
+  "HARD_OFFSET_SHADOW",
+  "HOVER_LAYOUT_SHIFT",
+  "REPEATED_CARD_TEXT",
+  "CLIPPED_POPOVER"
 ];
+var DESIGN_MD_RULES = ["DESIGN_MD_FONT", "DESIGN_MD_COLOR", "DESIGN_MD_RADIUS", "DESIGN_MD_FONT_SIZE"];
+var PAGE_RULES = [
+  "SCRIPT_ERROR",
+  "CONTENT_HIDDEN",
+  "TEXT_OCCLUDED",
+  "TEXT_OVERFLOW",
+  "EDGE_FLUSH_CARDS",
+  "COLUMN_OVERFLOW",
+  "BODY_TEXT_AT_EDGE",
+  "LONG_LINES",
+  "HEADING_RHYTHM",
+  "LAST_LINE_ORPHAN",
+  "UNBALANCED_HEADING"
+];
+var ALL_UNSLOP_RULES = [...SOURCE_RULES, ...DESIGN_MD_RULES, ...PAGE_RULES];
 var ALL_PRESET_IDS = [
   "linear-dark",
   "stripe-clean",
@@ -41423,8 +41487,11 @@ var ALL_PRESET_IDS = [
   "editorial-serif"
 ];
 
-// src/work.ts
-var import_node_fs14 = require("node:fs");
+// src/browser.ts
+var import_node_child_process3 = require("node:child_process");
+var import_node_fs13 = require("node:fs");
+var import_node_os7 = require("node:os");
+var import_node_path16 = require("node:path");
 
 // src/core/component-locator.ts
 function fileExtension(filePath) {
@@ -41645,7 +41712,7 @@ function parseMarkupElements(file2) {
       baseOffset = tplMatch.index + tplMatch[0].indexOf(tplMatch[1]);
     }
   }
-  const masked = stripHtmlComments(target);
+  const masked = framework === "jsx" ? stripHtmlComments(target).replace(/(?:^|\{)[ \t]*\/\*[\s\S]*?\*\/|^[ \t]*\/\/.*$/gm, (m2) => m2.replace(/[^\n{]/g, " ")) : stripHtmlComments(target);
   const elements = [];
   const opened = [];
   const skipped = [];
@@ -41744,7 +41811,7 @@ function parseCssRules(file2) {
   const blocks = [];
   if (ext === ".css" || ext === ".scss") {
     blocks.push({ text: file2.content, baseOffset: 0 });
-  } else if (ext === ".html" || ext === ".htm" || ext === ".vue") {
+  } else if (ext === ".html" || ext === ".htm" || ext === ".vue" || ext === ".svelte") {
     const styleRe = /<style\b[^>]*>([\s\S]*?)<\/style>/gi;
     let m;
     while ((m = styleRe.exec(file2.content)) !== null) {
@@ -41859,6 +41926,7 @@ function parseWorkspace(files) {
   const elements = [];
   const cssRules = [];
   for (const file2 of files) {
+    if (/\.mdx?$/i.test(file2.path)) continue;
     elements.push(...parseMarkupElements(file2));
     cssRules.push(...parseCssRules(file2));
   }
@@ -41921,7 +41989,7 @@ function locateElements(input2, query) {
   }
   const looksLikeSelector = /^[.#\[]|^[a-zA-Z][a-zA-Z0-9-]*(\.|#|\[|:|\s*>)/.test(trimmed);
   const lower = trimmed.toLowerCase();
-  const matches = [];
+  const matches2 = [];
   const textOnly = /* @__PURE__ */ new Set();
   for (const node2 of workspace.elements) {
     let score = selectorMatchesElement(trimmed, node2);
@@ -41947,15 +42015,15 @@ function locateElements(input2, query) {
         matchedCssRules,
         location: `${node2.file}:${node2.line}:${node2.col}`
       };
-      matches.push(match);
+      matches2.push(match);
       if (byText) textOnly.add(match);
     }
   }
   const inside = (inner, outer) => inner !== outer && inner.node.file === outer.node.file && (inner.node.line > outer.node.line || inner.node.line === outer.node.line && inner.node.col > outer.node.col) && inner.node.endLine <= outer.node.endLine;
-  const kept = matches.filter((m) => !textOnly.has(m) || !matches.some((other) => inside(other, m)));
-  matches.length = 0;
-  matches.push(...kept);
-  matches.sort(
+  const kept = matches2.filter((m) => !textOnly.has(m) || !matches2.some((other) => inside(other, m)));
+  matches2.length = 0;
+  matches2.push(...kept);
+  matches2.sort(
     (a, b) => b.score - a.score || a.node.endLine - a.node.line - (b.node.endLine - b.node.line) || a.node.file.localeCompare(b.node.file) || a.node.line - b.node.line
   );
   const matchingCssRules = workspace.cssRules.filter(
@@ -41963,15 +42031,15 @@ function locateElements(input2, query) {
   );
   return {
     query,
-    matches: matches.slice(0, 30),
+    matches: matches2.slice(0, 30),
     cssRules: matchingCssRules
   };
 }
 function locateAt(files, at) {
   const workspace = parseWorkspace(files);
   const node2 = workspace.elements.find((el) => el.file === at.file && el.line === at.line && el.col === at.col);
-  const matches = node2 ? [{ node: node2, score: 100, matchedCssRules: workspace.cssRules.filter((rule) => selectorMatchesElement(rule.selector, node2) > 0), location: `${node2.file}:${node2.line}:${node2.col}` }] : [];
-  return { query: `${at.file}:${at.line}:${at.col}`, matches, cssRules: matches[0]?.matchedCssRules ?? [] };
+  const matches2 = node2 ? [{ node: node2, score: 100, matchedCssRules: workspace.cssRules.filter((rule) => selectorMatchesElement(rule.selector, node2) > 0), location: `${node2.file}:${node2.line}:${node2.col}` }] : [];
+  return { query: `${at.file}:${at.line}:${at.col}`, matches: matches2, cssRules: matches2[0]?.matchedCssRules ?? [] };
 }
 
 // src/core/tailwind-colors.ts
@@ -42005,7 +42073,7 @@ var TAILWIND_COLORS = new Map([
   ["black", "#000000"],
   ["transparent", "rgba(0,0,0,0)"],
   ...Object.entries(PALETTE).flatMap(
-    ([family, hexes]) => hexes.split(" ").map((hex3, i) => [`${family}-${SHADES[i]}`, `#${hex3}`])
+    ([family, hexes]) => hexes.split(" ").map((hex4, i) => [`${family}-${SHADES[i]}`, `#${hex4}`])
   )
 ]);
 var tailwindShades = (family) => family in PALETTE ? SHADES.map((shade) => `${family}-${shade}`) : [];
@@ -42086,7 +42154,7 @@ function tailwindTextColors(workspace, cssVars, pageBackground) {
   const covered = (parent, inside) => elementContext(parent).children.some(
     (other) => other !== inside && other.classTokens.some((token) => /^(?:absolute|fixed)$/.test(token)) && (other.classTokens.some((token) => /^-?inset-/.test(token)) || /^(?:img|image|video|canvas|picture|svg)$/i.test(other.tag))
   );
-  const parentOf = (el) => elementContext(el)?.parent;
+  const parentOf2 = (el) => elementContext(el)?.parent;
   function backgroundBehind(el) {
     let current = el;
     const layers = [];
@@ -42102,7 +42170,7 @@ function tailwindTextColors(workspace, cssVars, pageBackground) {
         layers.push(paint);
       }
       if (/^(?:body|html)$/i.test(current.tag)) return flatten({ color: pageBackground, label: "the page background" });
-      const parent = parentOf(current);
+      const parent = parentOf2(current);
       if (current.classTokens.includes("fixed") || parent && covered(parent, current)) return void 0;
       current = parent;
     }
@@ -42111,7 +42179,7 @@ function tailwindTextColors(workspace, cssVars, pageBackground) {
   function isLarge(el) {
     let size;
     let bold;
-    for (let at = el; at; at = parentOf(at)) {
+    for (let at = el; at; at = parentOf2(at)) {
       for (const token of baseTokens(at)) {
         const named = /^text-(xs|sm|base|lg|xl|\dxl)(?:\/|$)/.exec(token)?.[1];
         const custom2 = /^text-\[([\d.]+)(px|rem)\]/.exec(token);
@@ -42126,7 +42194,7 @@ function tailwindTextColors(workspace, cssVars, pageBackground) {
     return (size ?? 16) >= 24 || bold === true && (size ?? 16) >= 18.66;
   }
   const exempt = (el) => {
-    for (let at = el; at; at = parentOf(at)) {
+    for (let at = el; at; at = parentOf2(at)) {
       if (at.classTokens.includes("sr-only") || at.attributes["aria-hidden"] === "true") return true;
       if (/(?:^|\s)disabled(?=\s|$)/.test(elementContext(at).rawAttrs)) return true;
     }
@@ -42139,7 +42207,7 @@ function tailwindTextColors(workspace, cssVars, pageBackground) {
     if (!context || rendersText(context.ownContent) !== "yes" || exempt(el)) continue;
     let owner = el;
     let text3 = textPaint(owner);
-    while (text3 === "none" && (owner = parentOf(owner))) text3 = textPaint(owner);
+    while (text3 === "none" && (owner = parentOf2(owner))) text3 = textPaint(owner);
     if (typeof text3 === "string" || !owner || text3.color.a === 0) continue;
     const behind = backgroundBehind(el);
     if (!behind) continue;
@@ -42194,19 +42262,19 @@ function parseColor(raw, cssVars = {}) {
   }
   if (value in NAMED_COLORS) value = NAMED_COLORS[value];
   if (value.startsWith("#")) {
-    const hex3 = value.slice(1);
-    if (hex3.length === 3 || hex3.length === 4) {
-      const r = Number.parseInt(hex3[0] + hex3[0], 16);
-      const g = Number.parseInt(hex3[1] + hex3[1], 16);
-      const b = Number.parseInt(hex3[2] + hex3[2], 16);
-      const a = hex3.length === 4 ? Number.parseInt(hex3[3] + hex3[3], 16) / 255 : 1;
+    const hex4 = value.slice(1);
+    if (hex4.length === 3 || hex4.length === 4) {
+      const r = Number.parseInt(hex4[0] + hex4[0], 16);
+      const g = Number.parseInt(hex4[1] + hex4[1], 16);
+      const b = Number.parseInt(hex4[2] + hex4[2], 16);
+      const a = hex4.length === 4 ? Number.parseInt(hex4[3] + hex4[3], 16) / 255 : 1;
       return Number.isNaN(r) ? null : { r, g, b, a };
     }
-    if (hex3.length === 6 || hex3.length === 8) {
-      const r = Number.parseInt(hex3.slice(0, 2), 16);
-      const g = Number.parseInt(hex3.slice(2, 4), 16);
-      const b = Number.parseInt(hex3.slice(4, 6), 16);
-      const a = hex3.length === 8 ? Number.parseInt(hex3.slice(6, 8), 16) / 255 : 1;
+    if (hex4.length === 6 || hex4.length === 8) {
+      const r = Number.parseInt(hex4.slice(0, 2), 16);
+      const g = Number.parseInt(hex4.slice(2, 4), 16);
+      const b = Number.parseInt(hex4.slice(4, 6), 16);
+      const a = hex4.length === 8 ? Number.parseInt(hex4.slice(6, 8), 16) / 255 : 1;
       return Number.isNaN(r) ? null : { r, g, b, a };
     }
     return null;
@@ -42228,8 +42296,8 @@ function isDarkNeutral(rgb) {
   const chroma = (Math.max(rgb.r, rgb.g, rgb.b) - Math.min(rgb.r, rgb.g, rgb.b)) / 255;
   return relativeLuminance(rgb) < 0.08 && chroma <= 0.15;
 }
-var DARK_HEX_FIX = (hex3) => `Move ${hex3} into a custom property that keeps the same value (e.g. --color-surface-dark: ${hex3} in :root) and reference it. Do not swap in a preset surface token such as var(--dc-surface): on light presets it is white.`;
-var DARK_HEX_FIX_ZH = (hex3) => `\u628A ${hex3} \u62BD\u6210\u4FDD\u6301\u540C\u4E00\u989C\u8272\u503C\u7684 CSS \u53D8\u91CF\uFF08\u5982\u5728 :root \u5199 --color-surface-dark: ${hex3}\uFF09\u518D\u5F15\u7528\u3002\u4E0D\u8981\u76F4\u63A5\u6362\u6210\u9884\u8BBE\u7684 var(--dc-surface)\uFF1A\u6D45\u8272\u9884\u8BBE\u91CC\u5B83\u662F\u767D\u8272\u3002`;
+var DARK_HEX_FIX = (hex4) => `Move ${hex4} into a custom property that keeps the same value (e.g. --color-surface-dark: ${hex4} in :root) and reference it. Do not swap in a preset surface token such as var(--dc-surface): on light presets it is white.`;
+var DARK_HEX_FIX_ZH = (hex4) => `\u628A ${hex4} \u62BD\u6210\u4FDD\u6301\u540C\u4E00\u989C\u8272\u503C\u7684 CSS \u53D8\u91CF\uFF08\u5982\u5728 :root \u5199 --color-surface-dark: ${hex4}\uFF09\u518D\u5F15\u7528\u3002\u4E0D\u8981\u76F4\u63A5\u6362\u6210\u9884\u8BBE\u7684 var(--dc-surface)\uFF1A\u6D45\u8272\u9884\u8BBE\u91CC\u5B83\u662F\u767D\u8272\u3002`;
 function relativeLuminance(rgb) {
   const channel = (v) => {
     const s = v / 255;
@@ -42263,8 +42331,8 @@ function suggestAccessibleForeground(fg, bg, targetRatio) {
       b: fg.b + (target.b - fg.b) * t,
       a: 1
     };
-    const hex3 = rgbToHex(candidate);
-    if (contrastRatio(parseColor(hex3), bg) >= targetRatio) return hex3;
+    const hex4 = rgbToHex(candidate);
+    if (contrastRatio(parseColor(hex4), bg) >= targetRatio) return hex4;
   }
   const white = { r: 255, g: 255, b: 255, a: 1 };
   const black = { r: 0, g: 0, b: 0, a: 1 };
@@ -42275,8 +42343,8 @@ function suggestAccessibleBackground(fg, bg, targetRatio) {
   const end = lighter ? 255 : 0;
   for (let step = 1; step <= 20; step++) {
     const t = step / 20;
-    const hex3 = rgbToHex({ r: bg.r + (end - bg.r) * t, g: bg.g + (end - bg.g) * t, b: bg.b + (end - bg.b) * t, a: 1 });
-    if (contrastRatio(fg, parseColor(hex3)) >= targetRatio) return hex3;
+    const hex4 = rgbToHex({ r: bg.r + (end - bg.r) * t, g: bg.g + (end - bg.g) * t, b: bg.b + (end - bg.b) * t, a: 1 });
+    if (contrastRatio(fg, parseColor(hex4)) >= targetRatio) return hex4;
   }
   return void 0;
 }
@@ -42338,6 +42406,8 @@ function hasExcessiveNeonGlow(value) {
     if (!hasColor || !notPureBlackShadow) continue;
     const px = [...layer.matchAll(/(\d+(?:\.\d+)?)px/g)].map((m) => Number(m[1]));
     const blur = px.length >= 3 ? px[2] : Math.max(0, ...px);
+    const [halo] = shadowLayers(layer);
+    if (halo && !halo.inset && halo.x === 0 && halo.y === 0 && halo.blur >= 12 && halo.color && halo.color.a >= 0.2 && spread(halo.color) >= 60) return true;
     if (blur >= 16) {
       coloredGlowLayers++;
       maxColoredBlur = Math.max(maxColoredBlur, blur);
@@ -42566,8 +42636,8 @@ function auditWorkspace(input2) {
       }
       if (!isRootRule && (decl.prop === "background" || decl.prop === "background-color" || decl.prop === "border-color" || decl.prop === "border")) {
         const hexMatches = decl.value.match(/#[0-9a-fA-F]{3,8}\b/g) ?? [];
-        for (const hex3 of hexMatches) {
-          const parsed = parseColor(hex3);
+        for (const hex4 of hexMatches) {
+          const parsed = parseColor(hex4);
           if (parsed && isDarkNeutral(parsed) && !decl.value.includes("var(--")) {
             findings.push({
               ruleId: "HARDCODED_DARK_HEX",
@@ -42577,11 +42647,11 @@ function auditWorkspace(input2) {
               line: decl.line,
               col: decl.col,
               snippet: `${rule.selector} { ${decl.prop}: ${decl.value}; }`,
-              message: `Hardcoded dark hex ${hex3} in ${rule.selector} bypasses design-system surface tokens.`,
-              messageZh: `${rule.selector} \u4E2D\u786C\u7F16\u7801\u4E86\u6DF1\u8272\u5341\u516D\u8FDB\u5236 ${hex3}\uFF0C\u7ED5\u8FC7\u4E86\u8BBE\u8BA1\u7CFB\u7EDF\u8868\u9762 Token\u3002`,
-              fix: DARK_HEX_FIX(hex3),
-              fixZh: DARK_HEX_FIX_ZH(hex3),
-              patchPreview: `${decl.prop}: ${decl.value.replace(hex3, `var(--color-surface-dark, ${hex3})`)};`
+              message: `Hardcoded dark hex ${hex4} in ${rule.selector} bypasses design-system surface tokens.`,
+              messageZh: `${rule.selector} \u4E2D\u786C\u7F16\u7801\u4E86\u6DF1\u8272\u5341\u516D\u8FDB\u5236 ${hex4}\uFF0C\u7ED5\u8FC7\u4E86\u8BBE\u8BA1\u7CFB\u7EDF\u8868\u9762 Token\u3002`,
+              fix: DARK_HEX_FIX(hex4),
+              fixZh: DARK_HEX_FIX_ZH(hex4),
+              patchPreview: `${decl.prop}: ${decl.value.replace(hex4, `var(--color-surface-dark, ${hex4})`)};`
             });
             break;
           }
@@ -42593,7 +42663,7 @@ function auditWorkspace(input2) {
       const bgDecl = propMap.get("background-color") ?? propMap.get("background");
       const fgRgb = parseColor(colorDecl.value, cssVars);
       const bgRgb = bgDecl ? extractFirstColorFromBg(bgDecl.value, cssVars) ?? defaultBg : defaultBg;
-      if (fgRgb && bgRgb) {
+      if (fgRgb && bgRgb && fgRgb.a > 0.02) {
         const large = isLargeFontSize(propMap.get("font-size")?.value, propMap.get("font-weight")?.value) || /^h[1-3]\b/i.test(rule.selector);
         const pair = contrastPair(fgRgb, bgRgb, large, rule.file, colorDecl.line, rule.selector);
         const { ratio, required: required2, passes, suggestedForeground: suggested, suggestedBackground } = pair;
@@ -42746,7 +42816,7 @@ function auditWorkspace(input2) {
       const fgRgb = parseColor(el.inlineStyles.color, cssVars);
       const bgRaw = el.inlineStyles["background-color"] ?? el.inlineStyles.background;
       const bgRgb = bgRaw ? extractFirstColorFromBg(bgRaw, cssVars) ?? defaultBg : defaultBg;
-      if (fgRgb && bgRgb) {
+      if (fgRgb && bgRgb && fgRgb.a > 0.02) {
         const large = isLargeFontSize(el.inlineStyles["font-size"], el.inlineStyles["font-weight"]) || /^h[1-3]$/.test(tagLower);
         const pair = contrastPair(fgRgb, bgRgb, large, el.file, el.line, `<${el.tag}>`);
         const { ratio, required: required2, passes, suggestedForeground: suggested, suggestedBackground } = pair;
@@ -42967,6 +43037,23 @@ function auditWorkspace(input2) {
       fixZh: `\u6536\u655B\u4E3A 2 \u79CD\u5B57\u4F53\u65CF\uFF08\u65E0\u886C\u7EBF + \u7B49\u5BBD\uFF09\u4E0E 5 \u7EA7\u5B57\u53F7\u9636\u68AF\u3002`
     });
   }
+  const designMd = workspace.files.find((f) => /(?:^|[\\/])design\.md$/i.test(f.path));
+  findings.push(...craftFindings({ workspace, model: new StyleModel(workspace, cssVars), pageBackground: defaultBg, contrastPairs: contrastChecks, ...designMd && { designMd } }));
+  const ignored = ignoredRules(workspace.files);
+  return summarize(
+    {
+      totalFiles: workspace.files.filter((f) => !/\.md$/i.test(f.path)).length,
+      totalNodes: workspace.elements.length,
+      totalCssRules: workspace.cssRules.length,
+      contrastChecks,
+      checkedRules: [...SOURCE_RULES, ...designMd ? DESIGN_MD_RULES : []]
+    },
+    findings.filter((f) => !ignored(f))
+  );
+}
+var SCORE_SCALE = 80;
+function summarize(base, findings) {
+  const { contrastChecks, checkedRules } = base;
   const seenKey = /* @__PURE__ */ new Set();
   const deduped = [];
   for (const f of findings) {
@@ -42980,12 +43067,14 @@ function auditWorkspace(input2) {
   for (const f of deduped) {
     ruleCounts[f.ruleId]++;
     const prev = rulePenalty.get(f.ruleId) ?? 0;
-    const add = prev === 0 ? f.weight : 2;
-    rulePenalty.set(f.ruleId, Math.min(f.weight + 6, prev + add));
+    const add = prev === 0 ? f.weight : Math.min(2, f.weight / 2);
+    rulePenalty.set(f.ruleId, Math.min(f.weight + Math.min(6, f.weight), prev + add));
   }
   const totalPenalty = [...rulePenalty.values()].reduce((a, b) => a + b, 0);
-  const craftScore = Math.max(0, Math.min(100, Math.round(100 - totalPenalty)));
-  const passedRules = ALL_UNSLOP_RULES.filter((r) => ruleCounts[r] === 0);
+  const craftScore = Math.round(100 * Math.exp(-totalPenalty / SCORE_SCALE));
+  const passedRules = checkedRules.filter((r) => ruleCounts[r] === 0);
+  const notChecked = ALL_UNSLOP_RULES.filter((r) => !checkedRules.includes(r));
+  const failedCount = checkedRules.length - passedRules.length;
   const contrast = {
     total: contrastChecks.length,
     passAA: contrastChecks.filter((c) => c.passes).length,
@@ -42995,22 +43084,1714 @@ function auditWorkspace(input2) {
   const percent = (n) => Math.round(n / contrast.total * 100);
   const wcag = contrast.total ? ` WCAG contrast: AA ${rate(contrast.passAA)} (${percent(contrast.passAA)}%), AAA ${rate(contrast.passAAA)} (${percent(contrast.passAAA)}%).` : "";
   const wcagZh = contrast.total ? `\u914D\u8272\u5BF9\u6BD4\u5EA6\uFF1AAA \u8FBE\u6807 ${rate(contrast.passAA)}\uFF08${percent(contrast.passAA)}%\uFF09\uFF0CAAA \u8FBE\u6807 ${rate(contrast.passAAA)}\uFF08${percent(contrast.passAAA)}%\uFF09\u3002` : "";
-  const summary = (deduped.length === 0 ? `UI Craft Score ${craftScore}/100 \u2014 all 12 anti-slop & WCAG rules passed.` : `UI Craft Score ${craftScore}/100 \u2014 ${deduped.length} findings across ${ALL_UNSLOP_RULES.length - passedRules.length} rules (${contrastChecks.filter((c) => !c.passes).length} WCAG contrast failures).`) + wcag;
-  const summaryZh = (deduped.length === 0 ? `UI \u5DE5\u827A\u8BC4\u5206 ${craftScore}/100 \u2014 \u5168\u90E8 12 \u6761\u53CD AI \u5473\u4E0E WCAG \u89C4\u8303\u5747\u5DF2\u901A\u8FC7\u3002` : `UI \u5DE5\u827A\u8BC4\u5206 ${craftScore}/100 \u2014 \u5728 ${ALL_UNSLOP_RULES.length - passedRules.length} \u6761\u89C4\u5219\u4E0A\u53D1\u73B0 ${deduped.length} \u9879\u95EE\u9898\uFF08\u542B ${contrastChecks.filter((c) => !c.passes).length} \u5904 WCAG \u5BF9\u6BD4\u5EA6\u4E0D\u8FBE\u6807\uFF09\u3002`) + wcagZh;
+  const summary = (deduped.length === 0 ? `UI Craft Score ${craftScore}/100 \u2014 all ${checkedRules.length} rules checked passed.` : `UI Craft Score ${craftScore}/100 \u2014 ${deduped.length} findings across ${failedCount} of ${checkedRules.length} rules checked (${contrastChecks.filter((c) => !c.passes).length} WCAG contrast failures).`) + wcag;
+  const summaryZh = (deduped.length === 0 ? `UI \u5DE5\u827A\u8BC4\u5206 ${craftScore}/100 \u2014 \u68C0\u67E5\u7684 ${checkedRules.length} \u6761\u89C4\u5219\u5168\u90E8\u901A\u8FC7\u3002` : `UI \u5DE5\u827A\u8BC4\u5206 ${craftScore}/100 \u2014 \u68C0\u67E5 ${checkedRules.length} \u6761\u89C4\u5219\uFF0C\u5176\u4E2D ${failedCount} \u6761\u53D1\u73B0 ${deduped.length} \u9879\u95EE\u9898\uFF08\u542B ${contrastChecks.filter((c) => !c.passes).length} \u5904 WCAG \u5BF9\u6BD4\u5EA6\u4E0D\u8FBE\u6807\uFF09\u3002`) + wcagZh;
   return {
     craftScore,
-    totalFiles: workspace.files.length,
-    totalNodes: workspace.elements.length,
-    totalCssRules: workspace.cssRules.length,
+    totalFiles: base.totalFiles,
+    totalNodes: base.totalNodes,
+    totalCssRules: base.totalCssRules,
     findings: deduped,
     ruleBreakdown: ruleCounts,
     contrastChecks,
     contrast,
     passedRules,
+    checkedRules,
+    notChecked,
     summary,
     summaryZh
   };
 }
+
+// src/core/style-model.ts
+var SIDES = ["top", "right", "bottom", "left"];
+function splitTop(value, separator) {
+  const out = [];
+  let depth = 0;
+  let current = "";
+  for (const ch of value) {
+    if (ch === "(") depth++;
+    else if (ch === ")") depth = Math.max(0, depth - 1);
+    if (depth === 0 && (separator === "," ? ch === "," : /\s/.test(ch))) {
+      if (current.trim()) out.push(current.trim());
+      current = "";
+    } else current += ch;
+  }
+  if (current.trim()) out.push(current.trim());
+  return out;
+}
+function resolveVars(value, vars) {
+  let out = value;
+  for (let i = 0; i < 6 && out.includes("var("); i++) {
+    out = out.replace(/var\(\s*(--[\w-]+)\s*(?:,\s*([^()]*(?:\([^()]*\)[^()]*)*))?\)/g, (all, name, fallback) => vars[name] ?? fallback ?? all.replace("var(", "unresolved("));
+  }
+  return out;
+}
+function toRgb(raw) {
+  const value = raw.trim().toLowerCase();
+  const hsl = /^hsla?\(\s*(-?[\d.]+)(?:deg)?[\s,]+([\d.]+)%[\s,]+([\d.]+)%(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/.exec(value);
+  const alphaOf = (a) => a === void 0 ? 1 : a.endsWith("%") ? Number.parseFloat(a) / 100 : Number(a);
+  if (hsl) {
+    const h = (Number(hsl[1]) % 360 + 360) % 360;
+    const s = Number(hsl[2]) / 100;
+    const l = Number(hsl[3]) / 100;
+    const channel = (n) => {
+      const k = (n + h / 30) % 12;
+      return 255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)));
+    };
+    return { r: channel(0), g: channel(8), b: channel(4), a: alphaOf(hsl[4]) };
+  }
+  const oklch = /^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)(%?)\s+([\d.]+)(?:deg)?(?:\s*\/\s*([\d.]+%?))?\s*\)$/.exec(value);
+  if (oklch) {
+    const L = Number(oklch[1]) / (oklch[2] ? 100 : 1);
+    const c = oklch[4] ? Number(oklch[3]) / 100 * 0.4 : Number(oklch[3]);
+    const h = Number(oklch[5]) * Math.PI / 180;
+    const a = c * Math.cos(h);
+    const b = c * Math.sin(h);
+    const l3 = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+    const m3 = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+    const s3 = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+    const gamma = (v) => 255 * Math.min(1, Math.max(0, v <= 31308e-7 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055));
+    return {
+      r: gamma(4.0767416621 * l3 - 3.3077115913 * m3 + 0.2309699292 * s3),
+      g: gamma(-1.2684380046 * l3 + 2.6097574011 * m3 - 0.3413193965 * s3),
+      b: gamma(-0.0041960863 * l3 - 0.7034186147 * m3 + 1.707614701 * s3),
+      a: alphaOf(oklch[6])
+    };
+  }
+  if (value === "cyan" || value === "aqua") return { r: 0, g: 255, b: 255, a: 1 };
+  return parseColor(value);
+}
+var spread = (c) => Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b);
+function colorsIn(value) {
+  const out = [];
+  for (const m of value.matchAll(/#[0-9a-f]{3,8}\b|(?:rgba?|hsla?|oklch)\([^()]*\)|\b(?:transparent|white|black|cyan|aqua|red|green|blue|indigo|purple|violet|emerald|amber|slate|gray)\b(?!-)/gi)) {
+    const color = toRgb(m[0]);
+    if (color) out.push(color);
+  }
+  return out;
+}
+function shadowLayers(value) {
+  return splitTop(value, ",").flatMap((layer) => {
+    const lengths = [...layer.replace(/(?:rgba?|hsla?|oklch|unresolved)\([^()]*\)|#[0-9a-f]+/gi, " ").matchAll(/(?:^|\s)(-?[\d.]+)(px|rem|em)?(?=\s|$)/g)].map((m) => Number(m[1]) * (m[2] && m[2] !== "px" ? 16 : 1));
+    if (lengths.length < 2) return [];
+    return [{ x: lengths[0], y: lengths[1], blur: lengths[2] ?? 0, spread: lengths[3] ?? 0, color: colorsIn(layer)[0] ?? null, inset: /\binset\b/.test(layer) }];
+  });
+}
+var TEXT_SIZE = {
+  xs: ["12px", "16px"],
+  sm: ["14px", "20px"],
+  base: ["16px", "24px"],
+  lg: ["18px", "28px"],
+  xl: ["20px", "28px"],
+  "2xl": ["24px", "32px"],
+  "3xl": ["30px", "36px"],
+  "4xl": ["36px", "40px"],
+  "5xl": ["48px", "48px"],
+  "6xl": ["60px", "60px"],
+  "7xl": ["72px", "72px"],
+  "8xl": ["96px", "96px"],
+  "9xl": ["128px", "128px"]
+};
+var RADIUS = { none: "0px", xs: "2px", sm: "4px", "": "4px", md: "6px", lg: "8px", xl: "12px", "2xl": "16px", "3xl": "24px", full: "9999px" };
+var SHADOW = {
+  sm: "0 1px 2px 0 rgba(0,0,0,0.05)",
+  "": "0 1px 3px 0 rgba(0,0,0,0.1)",
+  md: "0 4px 6px -1px rgba(0,0,0,0.1)",
+  lg: "0 10px 15px -3px rgba(0,0,0,0.1)",
+  xl: "0 20px 25px -5px rgba(0,0,0,0.1)",
+  "2xl": "0 25px 50px -12px rgba(0,0,0,0.25)",
+  none: "none"
+};
+var WEIGHT = { thin: "100", extralight: "200", light: "300", normal: "400", medium: "500", semibold: "600", bold: "700", extrabold: "800", black: "900" };
+var LEADING = { none: "1", tight: "1.25", snug: "1.375", normal: "1.5", relaxed: "1.625", loose: "2" };
+var TRACKING = { tighter: "-0.05em", tight: "-0.025em", normal: "0em", wide: "0.025em", wider: "0.05em", widest: "0.1em" };
+var EDGE = { "": SIDES, x: ["left", "right"], y: ["top", "bottom"], t: ["top"], r: ["right"], b: ["bottom"], l: ["left"], s: ["left"], e: ["right"] };
+function tailwindLength(raw) {
+  const arbitrary = /^\[(.+)\]$/.exec(raw)?.[1]?.replace(/_/g, " ");
+  if (arbitrary) return arbitrary;
+  if (raw === "px") return "1px";
+  return /^\d+(?:\.\d+)?$/.test(raw) ? `${Number(raw) * 4}px` : void 0;
+}
+function tailwindColor(name, vars) {
+  const [, base = "", alpha] = /^(\[.*?\]|\(.*?\)|[^/]+)(?:\/(.+))?$/.exec(name) ?? [];
+  const raw = /^\[(?:color:)?(.+)\]$/.exec(base)?.[1]?.replace(/_/g, " ") ?? (/^\((--[\w-]+)\)$/.exec(base) ? `var(${base.slice(1, -1)})` : vars[`--color-${base}`] ?? TAILWIND_COLORS.get(base));
+  if (!raw) return void 0;
+  const color = toRgb(resolveVars(raw, vars));
+  if (!color) return void 0;
+  const opacity = !alpha ? 1 : /^\d+(?:\.\d+)?$/.test(alpha) ? Number(alpha) / 100 : Number(alpha.replace(/[[\]]/g, ""));
+  if (Number.isNaN(opacity)) return void 0;
+  return `rgba(${Math.round(color.r)}, ${Math.round(color.g)}, ${Math.round(color.b)}, ${color.a * opacity})`;
+}
+function tailwindDeclarations(token, vars) {
+  const cls = token.replace(/^!|!$/g, "");
+  const negative = cls.startsWith("-");
+  const name = negative ? cls.slice(1) : cls;
+  let m;
+  if (m = /^text-(xs|sm|base|lg|xl|\dxl)(?:\/(.+))?$/.exec(name)) {
+    const [size, height] = TEXT_SIZE[m[1]] ?? [];
+    if (!size) return [];
+    const leading = m[2] ? LEADING[m[2]] ?? tailwindLength(m[2]) ?? height : height;
+    return [["font-size", size], ["line-height", leading]];
+  }
+  if (m = /^text-\[(?:length:)?([\d.]+(?:px|rem|em))\]/.exec(name)) return [["font-size", m[1]]];
+  if (/^text-(?:justify|center|left|right|start|end)$/.test(name)) return [["text-align", name.slice(5)]];
+  if (name === "text-transparent") return [["color", "transparent"]];
+  if (name === "bg-clip-text") return [["background-clip", "text"]];
+  if (m = /^text-(.+)$/.exec(name)) {
+    const color = tailwindColor(m[1], vars);
+    return color ? [["color", color]] : [];
+  }
+  if (/^bg-(?:gradient-to|linear|radial|conic)(?:-|$)/.test(name)) return [["background-image", `${name.includes("radial") ? "radial" : "linear"}-gradient(tailwind)`]];
+  if ((m = /^bg-\[(.+)\]$/.exec(name)) && /gradient\(|url\(/.test(m[1])) return [["background-image", m[1].replace(/_/g, " ")]];
+  if (m = /^bg-\[(?:length|size):(.+)\]$/.exec(name)) return [["background-size", m[1].replace(/_/g, " ")]];
+  if (m = /^bg-(.+)$/.exec(name)) {
+    const color = tailwindColor(m[1], vars);
+    return color ? [["background-color", color]] : [];
+  }
+  if ((m = /^font-(\w+)$/.exec(name)) && WEIGHT[m[1]]) return [["font-weight", WEIGHT[m[1]]]];
+  if (m = /^font-(sans|serif|mono)$/.exec(name)) return [["font-family", vars[`--font-${m[1]}`] ?? (m[1] === "serif" ? "ui-serif, serif" : m[1] === "mono" ? "ui-monospace, monospace" : "ui-sans-serif, sans-serif")]];
+  if (name === "italic") return [["font-style", "italic"]];
+  if (name === "uppercase") return [["text-transform", "uppercase"]];
+  if (name === "normal-case") return [["text-transform", "none"]];
+  if (m = /^leading-(.+)$/.exec(name)) {
+    const value = LEADING[m[1]] ?? tailwindLength(m[1]);
+    return value ? [["line-height", value]] : [];
+  }
+  if (m = /^tracking-(.+)$/.exec(name)) {
+    const value = TRACKING[m[1]] ?? /^\[(.+)\]$/.exec(m[1])?.[1];
+    return value ? [["letter-spacing", negative ? `-${value}` : value]] : [];
+  }
+  if (m = /^p([xytrblse]?)-(.+)$/.exec(name)) {
+    const value = tailwindLength(m[2]);
+    return value ? EDGE[m[1]].map((side) => [`padding-${side}`, value]) : [];
+  }
+  if (m = /^(w|h|size|max-w|min-w|max-h)-(.+)$/.exec(name)) {
+    const value = m[2] === "full" ? "100%" : tailwindLength(m[2]);
+    if (!value) return [];
+    const prop = { w: "width", h: "height", "max-w": "max-width", "min-w": "min-width", "max-h": "max-height" }[m[1]];
+    return prop ? [[prop, value]] : [["width", value], ["height", value]];
+  }
+  if (m = /^rounded(?:-(?:none|xs|sm|md|lg|xl|2xl|3xl|full|\[.+\]))?$/.exec(name)) {
+    const key2 = name.slice(8);
+    const value = RADIUS[key2] ?? /^\[(.+)\]$/.exec(key2)?.[1];
+    return value ? [["border-radius", value]] : [];
+  }
+  if (m = /^border(?:-([xytrblse]))?(?:-(\d+|\[[\d.]+(?:px|rem)\]))?$/.exec(name)) {
+    const width = m[2] ? m[2].startsWith("[") ? m[2].slice(1, -1) : `${m[2]}px` : "1px";
+    return EDGE[m[1] ?? ""].map((side) => [`border-${side}-width`, width]);
+  }
+  if (m = /^border(?:-([xytrblse]))?-(.+)$/.exec(name)) {
+    const color = tailwindColor(m[2], vars);
+    return color ? EDGE[m[1] ?? ""].map((side) => [`border-${side}-color`, color]) : [];
+  }
+  if (m = /^shadow(?:-(.+))?$/.exec(name)) {
+    const key2 = m[1] ?? "";
+    const value = key2 in SHADOW ? SHADOW[key2] : /^\[(.+)\]$/.exec(key2)?.[1]?.replace(/_/g, " ");
+    return value && /\d|none/.test(value) && !/^#/.test(value) ? [["box-shadow", value]] : [];
+  }
+  if (/^animate-/.test(name)) return [["animation", /^\[(.+)\]$/.exec(name.slice(8))?.[1]?.replace(/_/g, " ") ?? `${name.slice(8)} infinite`]];
+  if (m = /^ease-\[(.+)\]$/.exec(name)) return [["transition-timing-function", m[1].replace(/_/g, " ")]];
+  if (m = /^opacity-(\d+)$/.exec(name)) return [["opacity", String(Number(m[1]) / 100)]];
+  if (m = /^overflow(-[xy])?-(hidden|clip|auto|scroll|visible)$/.exec(name)) return [[`overflow${m[1] ?? ""}`, m[2]]];
+  if (/^(?:absolute|fixed|relative|sticky|static)$/.test(name)) return [["position", name]];
+  if (/^(?:flex|inline-flex|grid|inline-grid|block|inline-block|inline|hidden|contents)$/.test(name)) return [["display", name === "hidden" ? "none" : name]];
+  if (/^flex-(?:row|col)(?:-reverse)?$/.test(name)) return [["flex-direction", name.slice(5).replace("col", "column")]];
+  if (name === "hyphens-auto") return [["hyphens", "auto"]];
+  if (m = /^\[([a-z-]+):(.+)\]$/.exec(name)) return [[m[1], m[2].replace(/_/g, " ")]];
+  return [];
+}
+var baseClasses = (el) => el.classTokens.filter((token) => !/:(?![^[(]*[\])])/.test(token) || /^\[[a-z-]+:/.test(token));
+var BORDER_STYLE = /^(?:none|hidden|solid|dashed|dotted|double|groove|ridge|inset|outset)$/i;
+function expandDeclaration(prop, value) {
+  const clean = value.replace(/\s*!important/i, "").trim();
+  const box = (make) => {
+    const parts = splitTop(clean, " ");
+    const [top, right = top, bottom = top, left = right] = parts;
+    return top ? [[make("top"), top], [make("right"), right], [make("bottom"), bottom], [make("left"), left]] : [];
+  };
+  if (prop === "padding") return box((side) => `padding-${side}`);
+  if (prop === "padding-inline") return splitTop(clean, " ").length === 1 ? [["padding-left", clean], ["padding-right", clean]] : [];
+  if (prop === "padding-block") return splitTop(clean, " ").length === 1 ? [["padding-top", clean], ["padding-bottom", clean]] : [];
+  if (prop === "border-width") return box((side) => `border-${side}-width`);
+  if (prop === "border-color") return box((side) => `border-${side}-color`);
+  const border = /^border(?:-(top|right|bottom|left|inline-start|inline-end))?$/.exec(prop);
+  if (border) {
+    const side = border[1]?.replace("inline-start", "left").replace("inline-end", "right");
+    const sides = side ? [side] : SIDES;
+    const parts = splitTop(clean, " ");
+    const none = parts.some((p) => /^(?:none|hidden)$/i.test(p));
+    const width = none ? "0px" : parts.find((p) => /^(?:[\d.]+(?:px|rem|em)?|thin|medium|thick)$/i.test(p)) ?? (parts.some((p) => BORDER_STYLE.test(p)) ? "3px" : "0px");
+    const color = parts.find((p) => p !== width && !BORDER_STYLE.test(p) && !/^[\d.]/.test(p));
+    return sides.flatMap((s) => [[`border-${s}-width`, width], ...color ? [[`border-${s}-color`, color]] : []]);
+  }
+  if (prop === "background") {
+    const hasImage = /gradient\(|url\(/.test(clean);
+    const bare = splitTop(clean.replace(/(?:repeating-)?(?:linear|radial|conic)-gradient\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|url\([^)]*\)/g, " "), " ");
+    const color = bare.find((part) => /^(?:#|rgb|hsl|oklch|var\(|[a-z]+$)/i.test(part) && !/^(?:none|no-repeat|repeat|repeat-x|repeat-y|center|top|left|right|bottom|fixed|cover|contain|text|scroll|local)$/i.test(part));
+    const size = /\/\s*([\d.]+(?:px|rem)(?:\s+[\d.]+(?:px|rem))?)/.exec(clean)?.[1];
+    return [...hasImage ? [["background-image", clean]] : [], ...color ? [["background-color", color]] : [], ...size ? [["background-size", size]] : []];
+  }
+  if (prop === "-webkit-background-clip") return [["background-clip", clean]];
+  if (prop === "-webkit-text-fill-color") return [["color", clean]];
+  if (prop === "animation-name") return [["animation", clean]];
+  return [[prop, clean]];
+}
+function parseSelector(selector) {
+  const text3 = selector.trim().replace(/\s*>\s*/g, " > ").replace(/\s+/g, " ");
+  if (!text3 || /[:+~&@%]/.test(text3.replace(/\[[^\]]*\]/g, ""))) return void 0;
+  const parts = [];
+  let specificity = 0;
+  let relation = " ";
+  for (const token of text3.split(" ")) {
+    if (token === ">") {
+      relation = ">";
+      continue;
+    }
+    const match = /^([a-zA-Z][\w-]*|\*)?((?:[.#][\w-]+|\[[^\]]*\])*)$/.exec(token);
+    if (!match) return void 0;
+    const compound = { classes: [], attrs: [] };
+    if (match[1] && match[1] !== "*") compound.tag = match[1].toLowerCase();
+    for (const piece of match[2].match(/[.#][\w-]+|\[[^\]]*\]/g) ?? []) {
+      if (piece[0] === ".") compound.classes.push(piece.slice(1));
+      else if (piece[0] === "#") compound.id = piece.slice(1);
+      else {
+        const attr = /^\[([\w:-]+)(?:=["']?([^"'\]]*)["']?)?\]$/.exec(piece);
+        if (!attr) return void 0;
+        compound.attrs.push([attr[1], attr[2]]);
+      }
+    }
+    specificity += (compound.id ? 100 : 0) + (compound.classes.length + compound.attrs.length) * 10 + (compound.tag ? 1 : 0);
+    parts.unshift([compound, " "]);
+    if (parts[1]) parts[1][1] = relation;
+    relation = " ";
+  }
+  return { parts, specificity };
+}
+var matchesCompound = (c, el) => (!c.tag || c.tag === el.tag.toLowerCase()) && (!c.id || c.id === el.elementId) && c.classes.every((cls) => el.classTokens.includes(cls)) && c.attrs.every(([name, value]) => el.attributes[name] !== void 0 && (value === void 0 || el.attributes[name] === value));
+function matches(selector, el) {
+  if (!matchesCompound(selector.parts[0][0], el)) return false;
+  let at = el;
+  for (const [compound, relation] of selector.parts.slice(1)) {
+    at = elementContext(at)?.parent;
+    if (relation === " ") while (at && !matchesCompound(compound, at)) at = elementContext(at)?.parent;
+    if (!at || !matchesCompound(compound, at)) return false;
+  }
+  return true;
+}
+var INHERITED = /* @__PURE__ */ new Set(["font-size", "line-height", "letter-spacing", "text-transform", "font-style", "font-family", "font-weight", "text-align", "color", "hyphens"]);
+var StyleModel = class {
+  boxes = [];
+  boxOf = /* @__PURE__ */ new Map();
+  vars;
+  constructor(workspace, vars) {
+    this.vars = vars;
+    const index = /* @__PURE__ */ new Map();
+    const entries = [];
+    workspace.cssRules.forEach((rule, order) => {
+      if (rule.mediaQuery && !/^@layer/.test(rule.mediaQuery)) return;
+      for (const part of splitTop(rule.selector, ",")) {
+        const selector = parseSelector(part);
+        if (!selector) continue;
+        const leaf = selector.parts[0][0];
+        const key2 = leaf.id ? `#${leaf.id}` : leaf.classes[0] ? `.${leaf.classes[0]}` : leaf.tag ?? "*";
+        const entry2 = { selector, rule, order, matched: false };
+        entries.push(entry2);
+        index.set(key2, [...index.get(key2) ?? [], entry2]);
+      }
+    });
+    for (const el of workspace.elements) {
+      const style = /* @__PURE__ */ new Map();
+      const keys = ["*", el.tag.toLowerCase(), ...el.elementId ? [`#${el.elementId}`] : [], ...el.classTokens.map((c) => `.${c}`)];
+      const hits = keys.flatMap((key2) => index.get(key2) ?? []).filter((entry2) => matches(entry2.selector, el));
+      hits.sort((a, b) => a.selector.specificity - b.selector.specificity || a.order - b.order);
+      for (const entry2 of hits) {
+        entry2.matched = true;
+        this.#apply(style, entry2.rule);
+      }
+      const at = { file: el.file, line: el.line, col: el.col };
+      for (const token of baseClasses(el)) {
+        for (const [prop, value] of tailwindDeclarations(token, vars)) style.set(prop, { ...at, value: resolveVars(value, vars), source: token });
+      }
+      for (const [prop, raw] of Object.entries(el.inlineStyles)) {
+        for (const [p, value] of expandDeclaration(prop, raw)) style.set(p, { ...at, value: resolveVars(value, vars), source: prop });
+      }
+      const box = { style, at, el, label: `<${el.tag}${el.classTokens.length ? ` class="${el.classTokens.slice(0, 6).join(" ")}${el.classTokens.length > 6 ? " \u2026" : ""}"` : ""}>` };
+      this.boxes.push(box);
+      this.boxOf.set(el, box);
+    }
+    const used = new Set(entries.filter((e) => e.matched).map((e) => e.rule));
+    for (const rule of new Set(entries.filter((e) => !used.has(e.rule)).map((e) => e.rule))) {
+      const style = /* @__PURE__ */ new Map();
+      this.#apply(style, rule);
+      this.boxes.push({ style, at: { file: rule.file, line: rule.line, col: rule.col }, label: rule.selector, rule });
+    }
+  }
+  #apply(style, rule) {
+    for (const decl of rule.properties) {
+      for (const [prop, value] of expandDeclaration(decl.prop, decl.value)) {
+        style.set(prop, { file: rule.file, line: decl.line, col: decl.col, value: resolveVars(value, this.vars), source: decl.prop });
+      }
+    }
+  }
+  parent(box) {
+    const parent = box.el && elementContext(box.el)?.parent;
+    return parent && this.boxOf.get(parent);
+  }
+  /** 自己没设就找上级（只对会继承的属性）。 */
+  get(box, prop) {
+    const own2 = box.style.get(prop);
+    if (own2 || !INHERITED.has(prop)) return own2;
+    for (let at = this.parent(box); at; at = this.parent(at)) {
+      const value = at.style.get(prop);
+      if (value) return value;
+    }
+    return void 0;
+  }
+  /** 换算成 px；百分比、vw、calc() 等算不准的返回 undefined。 */
+  length(raw, fontSize = 16) {
+    if (raw === void 0) return void 0;
+    const m = /^(-?[\d.]+)(px|rem|em|pt)?$/.exec(raw.trim());
+    if (!m) return void 0;
+    const n = Number(m[1]);
+    if (Number.isNaN(n) || !m[2] && n !== 0) return void 0;
+    return m[2] === "rem" ? n * 16 : m[2] === "em" ? n * fontSize : m[2] === "pt" ? n * 4 / 3 : n;
+  }
+  px(box, prop) {
+    return this.length(box.style.get(prop)?.value, prop === "font-size" ? 16 : this.fontSize(box) ?? 16);
+  }
+  /** 字号；clamp() 取上限，那是大屏上看到的大小。 */
+  fontSize(box) {
+    const value = this.get(box, "font-size")?.value;
+    if (!value) return void 0;
+    const clamp = /^clamp\((.+)\)$/.exec(value);
+    return this.length(clamp ? splitTop(clamp[1], ",").at(-1) : value);
+  }
+  color(box, prop) {
+    const value = this.get(box, prop)?.value;
+    return value ? toRgb(value) : null;
+  }
+  /** 字距折成 em。 */
+  tracking(box) {
+    const value = this.get(box, "letter-spacing")?.value;
+    if (!value) return void 0;
+    const em = /^(-?[\d.]+)em$/.exec(value);
+    if (em) return Number(em[1]);
+    const px = this.length(value);
+    return px === void 0 ? void 0 : px / (this.fontSize(box) ?? 16);
+  }
+  /** 行高折成字号的倍数。 */
+  leading(box) {
+    const value = this.get(box, "line-height")?.value;
+    if (!value) return void 0;
+    if (/^[\d.]+$/.test(value)) return Number(value);
+    if (/^[\d.]+%$/.test(value)) return Number.parseFloat(value) / 100;
+    const size = this.fontSize(box);
+    const px = this.length(value, size);
+    return px === void 0 || !size ? void 0 : px / size;
+  }
+};
+
+// src/core/craft-rules.ts
+var WEIGHT2 = { error: 8, warning: 4, info: 1 };
+var craftFinding = (ruleId, severity, at, snippet, text3, patchPreview) => ({
+  ruleId,
+  severity,
+  weight: WEIGHT2[severity],
+  file: at.file,
+  line: at.line,
+  col: at.col,
+  snippet: snippet.length > 180 ? `${snippet.slice(0, 177)}\u2026` : snippet,
+  ...text3,
+  ...patchPreview ? { patchPreview } : {}
+});
+var HEADING = /^h[1-6]$/i;
+var INLINE_OR_CONTROL = /^(?:a|button|input|select|textarea|span|code|kbd|img|svg|label|small|strong|em|b|i|time|abbr|mark|sup|sub|option|video|canvas|table|thead|tbody|tr|td|th)$/i;
+var CJK = /[぀-ヿ㐀-鿿가-힯]/;
+function staticText(content) {
+  let out = "";
+  let depth = 0;
+  for (const ch of content) {
+    if (ch === "{") depth++;
+    else if (ch === "}") depth = Math.max(0, depth - 1);
+    else if (depth === 0) out += ch === "" ? " " : ch;
+  }
+  return out.replace(/&(?:mdash|#8212|#x2014);/gi, "\u2014").replace(/&(?:nbsp|#160);/gi, " ").replace(/&(?:apos|rsquo|#39);/gi, "'").replace(/&amp;/gi, "&").replace(/\s+/g, " ").trim();
+}
+var ownText = (el) => staticText(elementContext(el)?.ownContent ?? "");
+var parentOf = (el) => elementContext(el)?.parent;
+var childrenOf = (el) => elementContext(el)?.children ?? [];
+var within = (el, test) => {
+  for (let at = el; at; at = parentOf(at)) if (test(at)) return true;
+  return false;
+};
+var notCopy = (el) => within(el, (at) => /^(?:code|pre|kbd|samp|textarea|title|template|noscript|svg|option|script|style)$/i.test(at.tag) || at.classTokens.includes("sr-only"));
+var fullText = (el) => [ownText(el), ...childrenOf(el).map(fullText)].filter(Boolean).join(" ");
+var lum = (c) => relativeLuminance(c);
+var chromatic = (c, min = 50) => c !== null && c.a > 0.05 && spread(c) >= min;
+var OVERUSED = new Map(
+  ["Inter", "Roboto", "Open Sans", "Lato", "Montserrat", "Poppins", "Geist", "Space Grotesk", "Plus Jakarta Sans", "Instrument Serif", "Instrument Sans", "Fraunces", "Mona Sans", "DM Sans"].map(
+    (name) => [name.toLowerCase().replace(/[\s_-]/g, ""), name]
+  )
+);
+var overused = (face) => OVERUSED.get(face.toLowerCase().replace(/['"]/g, "").replace(/[\s_-]/g, "").replace(/^geist(?:sans|mono)$/, "geist"));
+var firstFace = (value) => splitTop(value, ",")[0]?.replace(/['"]/g, "").trim() ?? "";
+var SERIF = /serif|playfair|fraunces|recoleta|newsreader|cormorant|garamond|lora|georgia|times|baskerville|caslon|spectral|merriweather|tiempos|宋|明朝|serif sc/i;
+var BUZZWORDS = /\b(?:supercharge|streamlin(?:e|es|ed|ing)|empower(?:s|ing)?|unleash(?:es|ing)?|revolutioni[sz](?:e|es|ing)|seamless(?:ly)?|effortless(?:ly)?|cutting[- ]edge|next[- ]gen(?:eration)?|world[- ]class|best[- ]in[- ]class|enterprise[- ]grade|game[- ]chang(?:er|ing)|state[- ]of[- ]the[- ]art|turbocharge|10x (?:your|faster|productivity)|unlock (?:the )?(?:power|potential)|elevate your|take (?:your|it) \w+ to the next level|blazing(?:ly)?[- ]fast)\b/i;
+var BUZZWORDS_ZH = /赋能|一站式|颠覆性|极致体验|全方位|全链路|革命性|开启.{0,8}新(?:时代|篇章|纪元)|释放.{0,6}潜能|重新定义|无缝(?:衔接|集成|体验)|降本增效|助力(?:企业|您|你)/;
+var APHORISM = /\b(?:not|never) (?:just )?an? [^.!?]{2,40}[.!?—,;] ?(?:it'?s |but )?an? [^.!?]{2,40}[.!?]|(?:^|[.!?] )(?:no|zero) [^.!?]{2,30}[.!?] (?:no|zero|just|only) [^.!?]{2,40}[.!?]|[^.!?]{3,50}\. (?:just|only) [^.!?]{2,30}\.|(?:不是|不只是|不仅仅是)[^，。！？]{1,16}[，。]?(?:而是|更是)[^，。！？]{1,20}[。！]?/i;
+var GRADIENT = /(?:repeating-)?(?:linear|radial|conic)-gradient\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/gi;
+function craftFindings(ctx) {
+  const { workspace, model } = ctx;
+  const { vars } = model;
+  const out = [];
+  const add = (...args) => out.push(craftFinding(...args));
+  const px = (n) => `${Math.round(n * 10) / 10}px`;
+  const darkPage = lum(ctx.pageBackground) < 0.1;
+  const documented = (word) => ctx.designMd?.content.toLowerCase().includes(word.toLowerCase()) ?? false;
+  const boxes = model.boxes;
+  const raw = (box, prop) => box.style.get(prop)?.value;
+  const animation = (box) => raw(box, "animation") ?? "";
+  const borderWidth = (box, side) => model.px(box, `border-${side}-width`) ?? 0;
+  const radius = (box) => {
+    const value = raw(box, "border-radius");
+    if (!value) return 0;
+    if (/%/.test(value)) return 999;
+    return Math.max(0, ...splitTop(value.replace("/", " "), " ").map((v) => model.length(v) ?? 0));
+  };
+  const visibleShadow = (box) => shadowLayers(raw(box, "box-shadow") ?? "").filter((l) => !l.inset && (l.color === null || l.color.a > 0.02) && (l.blur > 0 || l.x !== 0 || l.y !== 0));
+  const padding = (box) => Math.min(...SIDES.map((side) => model.px(box, `padding-${side}`) ?? 0));
+  const isCard = (box) => {
+    const tag = box.el?.tag ?? "";
+    if (/^(?:\w+\.)?Card$/.test(tag)) return true;
+    if (!box.el || INLINE_OR_CONTROL.test(tag) || /^(?:body|html|main|header|footer|nav|form|dialog|ul|ol|hr|blockquote|pre)$/i.test(tag) || /^[A-Z]/.test(tag)) return false;
+    if (/^(?:absolute|fixed)$/.test(raw(box, "position") ?? "") || raw(box, "display") === "none" || box.el.classTokens.includes("hidden")) return false;
+    const bordered = SIDES.every((side) => borderWidth(box, side) >= 1);
+    const r = radius(box);
+    return r >= 4 && r < 100 && (bordered || visibleShadow(box).length > 0) && padding(box) >= 8;
+  };
+  for (const box of boxes) {
+    const { el, style } = box;
+    const tag = el?.tag.toLowerCase() ?? "";
+    const r = radius(box);
+    for (const side of SIDES) {
+      const width2 = borderWidth(box, side);
+      if (width2 < 2.5 || width2 > 12 || r < 4 || r >= 100) continue;
+      if (SIDES.some((other) => other !== side && borderWidth(box, other) > 1.5)) continue;
+      if (/^(?:blockquote|button|a|input)$/.test(tag) || el?.attributes.role === "tab" || /tab|nav|loader|spinner/i.test(box.label)) continue;
+      if (animation(box)) continue;
+      const color = toRgb(raw(box, `border-${side}-color`) ?? "");
+      const where = style.get(`border-${side}-width`);
+      if (!chromatic(color)) continue;
+      const zh = { top: "\u4E0A", right: "\u53F3", bottom: "\u4E0B", left: "\u5DE6" }[side];
+      if (side === "left" || side === "right") {
+        add("SIDE_STRIPE_CARD", "warning", where, `${box.label} { border-${side}: ${px(width2)} }`, {
+          message: `${box.label} is a rounded box with a ${px(width2)} colored bar down its ${side} side, a stock AI card look.`,
+          messageZh: `${box.label} \u662F\u5706\u89D2\u76D2\u5B50\uFF0C\u53C8\u5728${zh}\u8FB9\u52A0\u4E86 ${px(width2)} \u7684\u5F69\u8272\u7AD6\u6761\uFF0C\u8FD9\u662F AI \u751F\u6210\u5361\u7247\u7684\u5E38\u89C1\u5957\u8DEF\u3002`,
+          fix: "Use a full 1px border, a background tint, or a leading icon or label instead of the side bar.",
+          fixZh: "\u53BB\u6389\u7AD6\u6761\uFF0C\u6539\u7528\u5B8C\u6574\u7684 1px \u8FB9\u6846\u3001\u6D45\u5E95\u8272\uFF0C\u6216\u5728\u5F00\u5934\u653E\u56FE\u6807\u3001\u6807\u7B7E\u3002"
+        });
+      } else {
+        add("ACCENT_BORDER_ROUNDED", "warning", where, `${box.label} { border-${side}: ${px(width2)} }`, {
+          message: `${box.label} puts a ${px(width2)} accent border on one edge of a rounded box, so the line bends at the corners.`,
+          messageZh: `${box.label} \u5728\u5706\u89D2\u76D2\u5B50\u7684${zh}\u8FB9\u52A0\u4E86 ${px(width2)} \u7684\u5F3A\u8C03\u8272\u7C97\u8FB9\uFF0C\u7EBF\u6761\u4F1A\u5728\u5706\u89D2\u5904\u5F2F\u6298\u3002`,
+          fix: "Drop the accent border, or set border-radius to 0 on that edge.",
+          fixZh: "\u53BB\u6389\u8FD9\u6761\u7C97\u8FB9\uFF0C\u6216\u628A\u8FD9\u4E00\u4FA7\u7684\u5706\u89D2\u8BBE\u4E3A 0\u3002"
+        });
+      }
+    }
+    const image2 = raw(box, "background-image") ?? "";
+    const clip = style.get("background-clip");
+    const tailwindGradient = image2.includes("gradient(tailwind)");
+    if (clip?.value === "text" && /gradient\(/.test(image2)) {
+      const ink = toRgb(raw(box, "color") ?? "");
+      if (!ink || ink.a < 0.2) {
+        add("GRADIENT_TEXT", "warning", clip, `${box.label} { background-clip: text }`, {
+          message: `${box.label} fills text with a gradient. It decorates without adding meaning and is a common AI tell.`,
+          messageZh: `${box.label} \u7528\u6E10\u53D8\u586B\u5145\u6587\u5B57\uFF0C\u53EA\u662F\u88C5\u9970\uFF0C\u6CA1\u6709\u4F20\u8FBE\u4FE1\u606F\uFF0C\u4E5F\u662F\u5E38\u89C1\u7684 AI \u5473\u7279\u5F81\u3002`,
+          fix: "Use one solid text color; make the emphasis with weight or size.",
+          fixZh: "\u6539\u7528\u4E00\u4E2A\u7EAF\u8272\uFF0C\u7528\u5B57\u91CD\u6216\u5B57\u53F7\u6765\u5F3A\u8C03\u3002"
+        });
+      }
+    }
+    for (const gradient of tailwindGradient ? [] : image2.match(GRADIENT) ?? []) {
+      if (!/^radial/i.test(gradient)) continue;
+      const colors = colorsIn(gradient);
+      const last = colors.at(-1);
+      if (colors.length < 2 || !last || last.a > 0.02 || !chromatic(colors[0], 60)) continue;
+      if (raw(box, "background-size") || INLINE_OR_CONTROL.test(tag)) continue;
+      const at = style.get("background-image");
+      const strong = colors[0].a >= 0.3;
+      if (darkPage && strong) {
+        add("RADIAL_HALO", "warning", at, `${box.label} { background: ${gradient} }`, {
+          message: `${box.label} paints a saturated radial glow on a dark page, the gradient version of a neon shadow.`,
+          messageZh: `${box.label} \u5728\u6DF1\u8272\u9875\u9762\u4E0A\u753B\u4E86\u4E00\u56E2\u9AD8\u9971\u548C\u7684\u5F84\u5411\u5149\u6655\uFF0C\u7B49\u4E8E\u7528\u6E10\u53D8\u505A\u7684\u9713\u8679\u5149\u3002`,
+          fix: "Use a solid or subtly shifted surface color.",
+          fixZh: "\u6539\u7528\u7EAF\u8272\uFF0C\u6216\u53EA\u6709\u7EC6\u5FAE\u660E\u5EA6\u53D8\u5316\u7684\u5E95\u8272\u3002"
+        });
+      } else if (colors[0].a >= 0.08) {
+        add("RADIAL_SPOTLIGHT", "warning", at, `${box.label} { background: ${gradient} }`, {
+          message: `${box.label} drops an accent-colored spotlight behind the content, a reflex AI decoration.`,
+          messageZh: `${box.label} \u5728\u5185\u5BB9\u80CC\u540E\u653E\u4E86\u4E00\u56E2\u5F3A\u8C03\u8272\u201C\u805A\u5149\u706F\u201D\uFF0C\u662F AI \u9875\u9762\u7684\u60EF\u7528\u88C5\u9970\u3002`,
+          fix: "Remove the spotlight and let the surface stand on its own.",
+          fixZh: "\u53BB\u6389\u8FD9\u56E2\u5149\uFF0C\u8BA9\u5E95\u8272\u672C\u8EAB\u6491\u4F4F\u753B\u9762\u3002"
+        });
+      }
+    }
+    if (/repeating-(?:linear|radial|conic)-gradient\(/i.test(image2)) {
+      add("STRIPE_BACKGROUND", "info", style.get("background-image"), `${box.label} { background: repeating-gradient }`, {
+        message: `${box.label} uses repeating-gradient stripes as surface decoration.`,
+        messageZh: `${box.label} \u7528\u91CD\u590D\u6E10\u53D8\u6761\u7EB9\u5F53\u88C5\u9970\u5E95\u7EB9\u3002`,
+        fix: "Leave the surface plain or use a deliberate texture. Keep it if the stripes carry meaning, such as a disabled or pending area.",
+        fixZh: "\u6539\u6210\u5E72\u51C0\u5E95\u8272\u6216\u6709\u610F\u8BBE\u8BA1\u7684\u7EB9\u7406\uFF1B\u5982\u679C\u6761\u7EB9\u6709\u542B\u4E49\uFF08\u4F8B\u5982\u8868\u793A\u7981\u7528\u3001\u5F85\u5B9A\u533A\u57DF\uFF09\u53EF\u4EE5\u4FDD\u7559\u3002"
+      });
+    }
+    const hairlines = (image2.match(GRADIENT) ?? []).filter((g) => /^linear/i.test(g) && /\s[12]px\b/.test(g) && /transparent|,\s*0\s*\)/.test(g));
+    if (hairlines.length >= 2 && /\d+(?:px|rem)/.test(raw(box, "background-size") ?? "")) {
+      add("GRID_BACKGROUND", "info", style.get("background-image"), `${box.label} { background: grid lines }`, {
+        message: `${box.label} draws a decorative grid out of hairline gradients.`,
+        messageZh: `${box.label} \u7528\u7EC6\u7EBF\u6E10\u53D8\u753B\u4E86\u88C5\u9970\u6027\u7F51\u683C\u5E95\u7EB9\u3002`,
+        fix: "Keep grids for real canvases, maps or measuring surfaces; otherwise use a plain surface.",
+        fixZh: "\u7F51\u683C\u7559\u7ED9\u753B\u5E03\u3001\u5730\u56FE\u3001\u6D4B\u91CF\u8FD9\u7C7B\u771F\u6B63\u9700\u8981\u7684\u5730\u65B9\uFF0C\u5176\u4ED6\u5730\u65B9\u7528\u5E72\u51C0\u5E95\u8272\u3002"
+      });
+    }
+    const layers = splitTop(image2, ",").length > 1 ? image2 : "";
+    if (layers && /url\(/.test(image2)) {
+      const cover = (image2.slice(0, image2.indexOf("url(")).match(GRADIENT) ?? []).map(colorsIn);
+      if (cover.some((stops) => stops.length >= 2 && stops.every((c) => c.a >= 0.9))) {
+        add("BURIED_IMAGE", "warning", style.get("background-image"), `${box.label} { background-image }`, {
+          message: `${box.label} covers its background image with a gradient that is at least 90% opaque, so the image never shows.`,
+          messageZh: `${box.label} \u7684\u80CC\u666F\u56FE\u88AB\u4E0D\u900F\u660E\u5EA6 90% \u4EE5\u4E0A\u7684\u6E10\u53D8\u76D6\u4F4F\uFF0C\u56FE\u7247\u5B9E\u9645\u770B\u4E0D\u89C1\u3002`,
+          fix: "Lower the overlay below 0.9 alpha, or remove the image file.",
+          fixZh: "\u628A\u906E\u7F69\u900F\u660E\u5EA6\u964D\u5230 0.9 \u4EE5\u4E0B\uFF0C\u6216\u5220\u6389\u8FD9\u5F20\u56FE\u7247\u3002"
+        });
+      }
+    }
+    const opacity = Number(raw(box, "opacity") ?? "1");
+    if (tag === "img" && opacity > 0 && opacity <= 0.06) {
+      add("BURIED_IMAGE", "warning", style.get("opacity"), `${box.label} { opacity: ${opacity} }`, {
+        message: `${box.label} is an image shown at ${Math.round(opacity * 100)}% opacity, so nobody sees it.`,
+        messageZh: `${box.label} \u662F\u56FE\u7247\uFF0C\u4F46\u4E0D\u900F\u660E\u5EA6\u53EA\u6709 ${Math.round(opacity * 100)}%\uFF0C\u7528\u6237\u770B\u4E0D\u89C1\u3002`,
+        fix: "Raise the opacity until the image is visible, or remove it.",
+        fixZh: "\u628A\u4E0D\u900F\u660E\u5EA6\u8C03\u5230\u770B\u5F97\u89C1\uFF0C\u6216\u5220\u6389\u56FE\u7247\u3002"
+      });
+    }
+    const hard = visibleShadow(box).find((l) => l.blur === 0 && l.spread >= 0 && Math.max(Math.abs(l.x), Math.abs(l.y)) >= 4 && (l.color?.a ?? 1) >= 0.5);
+    if (hard && Math.abs(hard.x) >= 2 && Math.abs(hard.y) >= 2) {
+      add("HARD_OFFSET_SHADOW", "info", style.get("box-shadow"), `${box.label} { box-shadow: ${raw(box, "box-shadow")} }`, {
+        message: `${box.label} has an unblurred shadow offset by ${px(Math.max(Math.abs(hard.x), Math.abs(hard.y)))}, the neobrutalist look.`,
+        messageZh: `${box.label} \u7528\u4E86\u65E0\u6A21\u7CCA\u3001\u504F\u79FB ${px(Math.max(Math.abs(hard.x), Math.abs(hard.y)))} \u7684\u786C\u9634\u5F71\uFF0C\u5C5E\u4E8E\u65B0\u7C97\u91CE\u4E3B\u4E49\u98CE\u683C\u3002`,
+        fix: "Keep it only if the whole design follows that style; otherwise use a soft, small elevation shadow.",
+        fixZh: "\u6574\u5957\u8BBE\u8BA1\u90FD\u662F\u8FD9\u4E2A\u98CE\u683C\u624D\u4FDD\u7559\uFF0C\u5426\u5219\u6362\u6210\u67D4\u548C\u7684\u5C0F\u6295\u5F71\u3002"
+      });
+    }
+    const clipPath = raw(box, "clip-path") ?? "";
+    const polygon = /polygon\((.*)\)/.exec(clipPath)?.[1];
+    if (polygon && splitTop(polygon, ",").length >= 10 || /\bpath\(.*[csqta]/i.test(clipPath)) {
+      add("ORGANIC_CLIP_PATH", "warning", style.get("clip-path"), `${box.label} { clip-path }`, {
+        message: `${box.label} fakes a torn edge or blob with a many-point clip-path.`,
+        messageZh: `${box.label} \u7528\u5F88\u591A\u9876\u70B9\u7684 clip-path \u6A21\u62DF\u6495\u8FB9\u6216\u4E0D\u89C4\u5219\u8F6E\u5ED3\uFF0C\u770B\u8D77\u6765\u5EC9\u4EF7\u3002`,
+        fix: "Use a cut-out image with a real alpha edge, or a simple shape.",
+        fixZh: "\u6539\u7528\u5E26\u900F\u660E\u8FB9\u7F18\u7684\u771F\u5B9E\u56FE\u7247\uFF0C\u6216\u6362\u6210\u7B80\u5355\u5F62\u72B6\u3002"
+      });
+    }
+    const motion = animation(box);
+    const timing = [motion, raw(box, "transition") ?? "", raw(box, "transition-timing-function") ?? "", raw(box, "animation-timing-function") ?? ""].join(" ");
+    const bezier = [...timing.matchAll(/cubic-bezier\(\s*[-\d.]+\s*,\s*([-\d.]+)\s*,\s*[-\d.]+\s*,\s*([-\d.]+)\s*\)/g)].find((m) => Number(m[1]) < -0.1 || Number(m[1]) > 1.1 || Number(m[2]) < -0.1 || Number(m[2]) > 1.1);
+    const named = /(?:^|[\s,])([\w-]*(?:bounce|elastic|wobble|jello)[\w-]*)/i.exec(motion)?.[1];
+    if (bezier || named) {
+      const prop = named ? "animation" : ["animation", "transition", "transition-timing-function", "animation-timing-function"].find((p) => /cubic-bezier/.test(raw(box, p) ?? ""));
+      add("BOUNCE_EASING", "info", style.get(prop) ?? box.at, `${box.label} { ${named ?? bezier[0]} }`, {
+        message: `${box.label} moves with a bounce or overshoot (${named ?? bezier[0]}).`,
+        messageZh: `${box.label} \u4F7F\u7528\u4E86\u5F39\u8DF3\u6216\u56DE\u5F39\u52A8\u6548\uFF08${named ?? bezier[0]}\uFF09\u3002`,
+        fix: "Use a smooth decelerating curve such as cubic-bezier(0.22, 1, 0.36, 1).",
+        fixZh: "\u6539\u7528\u5E73\u6ED1\u51CF\u901F\u66F2\u7EBF\uFF0C\u4F8B\u5982 cubic-bezier(0.22, 1, 0.36, 1)\u3002"
+      });
+    }
+    const endless = /\binfinite\b/.test(motion) || raw(box, "animation-iteration-count") === "infinite";
+    const width = model.px(box, "width");
+    const height = model.px(box, "height");
+    if (endless && /pulse|ping|glow|breath|blink|ripple/i.test(motion) && !/load|typing|spinner|skeleton/i.test(`${box.label} ${box.at.file}`) && r >= 4 && width !== void 0 && height !== void 0 && width <= 16 && height <= 16 && Math.abs(width - height) <= 2) {
+      add("PULSING_DOT", "warning", style.get("animation") ?? box.at, `${box.label} { animation: ${motion} }`, {
+        message: `${box.label} is a small pulsing dot that suggests something is live.`,
+        messageZh: `${box.label} \u662F\u4E0D\u505C\u95EA\u52A8\u7684\u5C0F\u5706\u70B9\uFF0C\u8BA9\u4EBA\u4EE5\u4E3A\u6709\u5B9E\u65F6\u6570\u636E\u3002`,
+        fix: "Use a static dot with a clear label. Animate only when the data behind it really changes.",
+        fixZh: "\u6539\u6210\u9759\u6001\u5706\u70B9\u52A0\u6587\u5B57\u8BF4\u660E\uFF1B\u53EA\u6709\u80CC\u540E\u6570\u636E\u771F\u7684\u5728\u5B9E\u65F6\u53D8\u5316\u65F6\u624D\u505A\u52A8\u753B\u3002"
+      });
+    }
+    if (endless && !/otp|input|editor|terminal|console/i.test(box.at.file) && /\b[\w-]*(?:caret|cursor|typewriter-blink|blink)[\w-]*\b/i.test(motion) && !/^(?:input|textarea)$/.test(tag) && !(width !== void 0 && height !== void 0 && Math.abs(width - height) <= 2)) {
+      add("BLINKING_CURSOR", "info", style.get("animation") ?? box.at, `${box.label} { animation: ${motion} }`, {
+        message: `${box.label} animates a fake text cursor where nothing can be typed.`,
+        messageZh: `${box.label} \u5728\u4E0D\u80FD\u8F93\u5165\u7684\u5730\u65B9\u753B\u4E86\u95EA\u70C1\u7684\u5047\u5149\u6807\u3002`,
+        fix: "Remove it. Real editable fields draw their own caret.",
+        fixZh: "\u53BB\u6389\u5B83\uFF0C\u771F\u6B63\u7684\u8F93\u5165\u6846\u4F1A\u81EA\u5DF1\u663E\u793A\u5149\u6807\u3002"
+      });
+    }
+    if (tag === "marquee" || endless && /(?:^|[\s,])[\w-]*(?:marquee|ticker|scroll-?(?:x|left|right|horizontal)|infinite-scroll|logo-?scroll)[\w-]*/i.test(motion)) {
+      add("AUTO_MARQUEE", "warning", style.get("animation") ?? box.at, `${box.label} { animation: ${motion || "marquee"} }`, {
+        message: `${box.label} scrolls content by itself, hiding part of it at any moment.`,
+        messageZh: `${box.label} \u8BA9\u5185\u5BB9\u81EA\u52A8\u6EDA\u52A8\uFF0C\u4EFB\u4F55\u65F6\u523B\u90FD\u6709\u4E00\u90E8\u5206\u770B\u4E0D\u5230\u3002`,
+        fix: "Lay the items out in a static row or grid.",
+        fixZh: "\u6539\u6210\u9759\u6001\u7684\u4E00\u884C\u6216\u7F51\u683C\u3002"
+      });
+    }
+  }
+  const faces = /* @__PURE__ */ new Map();
+  for (const box of boxes) {
+    const value = box.style.get("font-family");
+    const face = value && overused(firstFace(value.value));
+    if (face && value && !faces.has(face)) faces.set(face, value);
+  }
+  for (const file2 of workspace.files) {
+    const imported = [...file2.content.matchAll(/import\s*\{([^}]+)\}\s*from\s*["'](?:next\/font\/google|geist\/font(?:\/\w+)?)["']/g)].flatMap((m) => m[1].split(",").map((name) => ({ name: name.trim().split(/\s+as\s+/)[0], at: m.index })));
+    const linked = [...file2.content.matchAll(/fonts\.googleapis\.com\/css2?\?[^"')\s]+/g)].flatMap((m) => [...m[0].matchAll(/family=([^:&]+)/g)].map((f) => ({ name: decodeURIComponent(f[1].replace(/\+/g, " ")), at: m.index })));
+    for (const { name, at } of [...imported, ...linked]) {
+      const face = overused(name);
+      if (face && !faces.has(face)) faces.set(face, lineCol(file2, at));
+    }
+  }
+  for (const [face, at] of faces) {
+    if (documented(face)) continue;
+    add("OVERUSED_FONT", "info", at, face, {
+      message: `${face} is the default face of most generated sites, so it adds no identity.`,
+      messageZh: `${face} \u662F\u5927\u591A\u6570\u751F\u6210\u7F51\u7AD9\u7684\u9ED8\u8BA4\u5B57\u4F53\uFF0C\u6CA1\u6709\u8FA8\u8BC6\u5EA6\u3002`,
+      fix: `Pick a typeface that fits this product, or write ${face} into DESIGN.md if it is a deliberate choice.`,
+      fixZh: `\u6362\u4E00\u6B3E\u9002\u5408\u8FD9\u4E2A\u4EA7\u54C1\u7684\u5B57\u4F53\uFF1B\u5982\u679C\u662F\u6709\u610F\u9009\u7528\uFF0C\u5199\u8FDB DESIGN.md \u5C31\u4E0D\u518D\u63D0\u793A\u3002`
+    });
+  }
+  for (const box of boxes) {
+    const root = box.el ? /^(?:body|html)$/i.test(box.el.tag) : /^(?::root|html|body)(?:\s*,\s*(?:html|body))*$/i.test(box.label);
+    const bg = root ? box.style.get("background-color") : void 0;
+    const color = bg && toRgb(bg.value);
+    if (!bg || !color || color.a < 0.9) continue;
+    if (lum(color) > 0.8 && color.r >= color.g && color.g > color.b && color.r - color.b >= 8 && color.r - color.b <= 45 && !documented(hex3(color))) {
+      add("CREAM_PALETTE", "warning", bg, `${box.label} { background: ${bg.value} }`, {
+        message: `The page background ${hex3(color)} is the warm cream most AI tools reach for when asked for "tasteful".`,
+        messageZh: `\u9875\u9762\u5E95\u8272 ${hex3(color)} \u662F\u6696\u7C73\u8272\uFF0CAI \u60F3\u663E\u5F97\u201C\u6709\u54C1\u4F4D\u201D\u65F6\u6700\u5E38\u9009\u5B83\u3002`,
+        fix: "Derive the background from the brand palette, or write this color into DESIGN.md if it is deliberate.",
+        fixZh: "\u4ECE\u54C1\u724C\u914D\u8272\u63A8\u51FA\u5E95\u8272\uFF1B\u5982\u679C\u662F\u6709\u610F\u9009\u7528\uFF0C\u628A\u5B83\u5199\u8FDB DESIGN.md\u3002"
+      });
+    }
+  }
+  if (darkPage) {
+    const cyan = boxes.map((box) => box.style.get("color")).find((v) => {
+      const c = v && toRgb(v.value);
+      return c && c.a > 0.5 && c.r < 110 && c.g > 170 && c.b > 190;
+    });
+    const purple = boxes.some((box) => ["color", "background-color", "background-image", "border-left-color"].some((prop) => colorsIn(raw(box, prop) ?? "").some((c) => c.a > 0.2 && c.b > 180 && c.r > 70 && c.r < 200 && c.g < 130 && spread(c) > 90)));
+    if (cyan && purple) {
+      add("AI_PURPLE_GRADIENT", "warning", cyan, `color: ${cyan.value}`, {
+        message: "Neon cyan text next to purple on a dark page is the stock AI color scheme.",
+        messageZh: "\u6DF1\u8272\u9875\u9762\u4E0A\u9713\u8679\u9752\u6587\u5B57\u914D\u7D2B\u8272\uFF0C\u662F AI \u751F\u6210\u754C\u9762\u7684\u5178\u578B\u914D\u8272\u3002",
+        fix: "Choose one accent color that comes from the brand.",
+        fixZh: "\u53EA\u7559\u4E00\u4E2A\u6765\u81EA\u54C1\u724C\u7684\u5F3A\u8C03\u8272\u3002"
+      });
+    }
+  }
+  for (const file2 of workspace.files) {
+    const sizes = /* @__PURE__ */ new Map();
+    for (const box of boxes) {
+      if (box.at.file !== file2.path) continue;
+      const tag = box.el?.tag.toLowerCase() ?? (/^(?:h[1-3]|p|body)$/.test(box.label) ? box.label : "");
+      const own2 = box.style.get("font-size");
+      if (!/^(?:h[1-3]|p|body)$/.test(tag) || !own2) continue;
+      const size = model.fontSize(box);
+      const role = tag === "body" ? "p" : tag;
+      const weight = Number(model.get(box, "font-weight")?.value ?? (role === "p" ? 400 : 700)) || 400;
+      if (size && (sizes.get(role)?.size ?? 0) < size) sizes.set(role, { size, weight, at: own2 });
+    }
+    if (sizes.size < 3 || !sizes.has("p")) continue;
+    const steps2 = [...sizes.values()].sort((a, b) => b.size - a.size);
+    if (steps2.every((step, i) => i === 0 || steps2[i - 1].size / step.size < 1.25)) {
+      add("FLAT_TYPE_HIERARCHY", "warning", steps2[0].at, steps2.map((s) => px(s.size)).join(" / "), {
+        message: `Heading and body sizes sit too close together (${steps2.map((s) => px(s.size)).join(", ")}); no step reaches 1.25\xD7.`,
+        messageZh: `\u6807\u9898\u548C\u6B63\u6587\u5B57\u53F7\u592A\u63A5\u8FD1\uFF08${steps2.map((s) => px(s.size)).join("\u3001")}\uFF09\uFF0C\u6CA1\u6709\u4E00\u7EA7\u5DEE\u5230 1.25 \u500D\u3002`,
+        fix: "Make at least one step clearly larger, for example 32 / 20 / 16.",
+        fixZh: "\u81F3\u5C11\u62C9\u5F00\u4E00\u7EA7\u5DEE\u8DDD\uFF0C\u4F8B\u5982 32 / 20 / 16\u3002"
+      });
+    }
+  }
+  const spacing = /* @__PURE__ */ new Map();
+  let firstSpacing;
+  for (const rule of workspace.cssRules) {
+    for (const decl of rule.properties) {
+      if (!/^(?:padding|margin|gap|row-gap|column-gap)(?:-(?:top|right|bottom|left))?$/.test(decl.prop)) continue;
+      for (const part of splitTop(resolveVars(decl.value, vars), " ")) {
+        const value = model.length(part);
+        if (!value || value < 4) continue;
+        firstSpacing ??= { file: rule.file, line: decl.line, col: decl.col };
+        spacing.set(px(value), (spacing.get(px(value)) ?? 0) + 1);
+      }
+    }
+  }
+  const spacingTotal = [...spacing.values()].reduce((a, b) => a + b, 0);
+  const [topSpacing] = [...spacing].sort((a, b) => b[1] - a[1]);
+  if (firstSpacing && topSpacing && spacingTotal >= 12 && spacing.size <= 3 && topSpacing[1] / spacingTotal >= 0.6) {
+    add("MONOTONOUS_SPACING", "warning", firstSpacing, `${topSpacing[0]} \xD7 ${topSpacing[1]}`, {
+      message: `${topSpacing[1]} of ${spacingTotal} spacing values are ${topSpacing[0]}, so nothing groups or separates.`,
+      messageZh: `${spacingTotal} \u5904\u95F4\u8DDD\u91CC\u6709 ${topSpacing[1]} \u5904\u90FD\u662F ${topSpacing[0]}\uFF0C\u770B\u4E0D\u51FA\u54EA\u4E9B\u5185\u5BB9\u662F\u4E00\u7EC4\u3002`,
+      fix: "Use small gaps inside a group and clearly larger ones between sections.",
+      fixZh: "\u7EC4\u5185\u7528\u5C0F\u95F4\u8DDD\uFF0C\u533A\u5757\u4E4B\u95F4\u660E\u663E\u653E\u5927\u3002"
+    });
+  }
+  for (const pair of ctx.contrastPairs) {
+    const fg = parseColor(pair.foreground);
+    const bg = parseColor(pair.background);
+    if (!fg || !bg || spread(fg) > 28 || spread(bg) < 60 || lum(fg) < 0.06 || lum(fg) > 0.65 || lum(bg) > 0.75 || lum(bg) < 0.02) continue;
+    add("GRAY_ON_COLOR", "warning", { file: pair.file, line: pair.line, col: 1 }, `${pair.foreground} on ${pair.background}`, {
+      message: `Gray text ${pair.foreground} looks washed out on the colored background ${pair.background} (${pair.selectorOrTag}).`,
+      messageZh: `${pair.selectorOrTag} \u5728\u6709\u8272\u5E95 ${pair.background} \u4E0A\u7528\u7070\u5B57 ${pair.foreground}\uFF0C\u770B\u8D77\u6765\u53D1\u7070\u53D1\u810F\u3002`,
+      fix: "Use white or near-white text, or a much darker or lighter shade of the background hue.",
+      fixZh: "\u6539\u7528\u767D\u8272\u6216\u63A5\u8FD1\u767D\u8272\uFF0C\u6216\u7528\u5E95\u8272\u540C\u8272\u76F8\u7684\u66F4\u6DF1\u3001\u66F4\u6D45\u8272\u3002"
+    });
+  }
+  for (const box of boxes) {
+    const { el, style } = box;
+    const selectorLeaf = box.rule ? box.label.split(/[\s>]+/).at(-1) : "";
+    const tag = el?.tag.toLowerCase() ?? (/^[a-z][a-z0-9]*$/.test(selectorLeaf) ? selectorLeaf : "");
+    const text3 = el && !notCopy(el) ? fullText(el) : "";
+    const own2 = el && !notCopy(el) ? ownText(el) : "";
+    const paragraph = tag === "p" || tag === "li" && text3.length >= 60 || own2.length >= 80 && !HEADING.test(tag);
+    const bodyRule = !el && /^(?:p|body)$/.test(tag);
+    const isBody = paragraph && (text3.length >= 40 || el !== void 0 && text3 === "" && tag === "p") || bodyRule;
+    const leading = style.get("line-height");
+    const leadingValue = leading && (isBody || el && tag === "body") ? model.leading(box) : void 0;
+    if (leading && leadingValue !== void 0 && leadingValue > 0.5 && leadingValue < 1.3 && (model.fontSize(box) ?? 16) < 24 && (bodyRule || tag === "body" || text3.length >= 80)) {
+      add("TIGHT_LEADING", "warning", leading, `${box.label} { line-height: ${leading.value} }`, {
+        message: `${box.label} sets line-height ${Math.round(leadingValue * 100) / 100} on body text; lines crowd each other.`,
+        messageZh: `${box.label} \u7684\u6B63\u6587\u884C\u9AD8\u53EA\u6709 ${Math.round(leadingValue * 100) / 100}\uFF0C\u884C\u4E0E\u884C\u6324\u5728\u4E00\u8D77\u3002`,
+        fix: "Use a line-height between 1.5 and 1.7 for body text.",
+        fixZh: "\u6B63\u6587\u884C\u9AD8\u7528 1.5\u20131.7\u3002"
+      }, leading.source === "line-height" ? "line-height: 1.5;" : void 0);
+    }
+    const tracking = style.get("letter-spacing");
+    const em = tracking && model.tracking(box);
+    if (tracking && em !== void 0) {
+      const size2 = model.fontSize(box) ?? 16;
+      if (em <= (size2 >= 40 ? -0.09 : -0.06) - 1e-6) {
+        add("CRUSHED_TRACKING", "warning", tracking, `${box.label} { letter-spacing: ${tracking.value} }`, {
+          message: `${box.label} pulls letters together by ${Math.round(em * 1e3) / 1e3}em, so shapes start to merge.`,
+          messageZh: `${box.label} \u7684\u5B57\u8DDD\u6536\u7D27\u5230 ${Math.round(em * 1e3) / 1e3}em\uFF0C\u5B57\u6BCD\u5F00\u59CB\u7C98\u8FDE\u3002`,
+          fix: "Stay above -0.03em, and only on large type.",
+          fixZh: "\u5B57\u8DDD\u4E0D\u8981\u5C0F\u4E8E -0.03em\uFF0C\u800C\u4E14\u53EA\u7528\u5728\u5927\u5B57\u4E0A\u3002"
+        }, tracking.source === "letter-spacing" ? "letter-spacing: -0.02em;" : void 0);
+      } else if (em > 0.05 + 1e-6 && isBody && model.get(box, "text-transform")?.value !== "uppercase" && !CJK.test(text3) && (bodyRule || text3.length >= 60)) {
+        add("WIDE_BODY_TRACKING", "warning", tracking, `${box.label} { letter-spacing: ${tracking.value} }`, {
+          message: `${box.label} spreads body text by ${Math.round(em * 1e3) / 1e3}em, which slows reading.`,
+          messageZh: `${box.label} \u628A\u6B63\u6587\u5B57\u8DDD\u62C9\u5230 ${Math.round(em * 1e3) / 1e3}em\uFF0C\u8BFB\u8D77\u6765\u66F4\u6162\u3002`,
+          fix: "Use normal letter-spacing for body text; keep wide tracking for short uppercase labels.",
+          fixZh: "\u6B63\u6587\u7528\u9ED8\u8BA4\u5B57\u8DDD\uFF0C\u5BBD\u5B57\u8DDD\u53EA\u7559\u7ED9\u77ED\u7684\u5927\u5199\u6807\u7B7E\u3002"
+        }, tracking.source === "letter-spacing" ? "letter-spacing: normal;" : void 0);
+      }
+    }
+    const align = style.get("text-align");
+    if (align?.value === "justify" && model.get(box, "hyphens")?.value !== "auto" && !CJK.test(text3)) {
+      add("JUSTIFIED_TEXT", "warning", align, `${box.label} { text-align: justify }`, {
+        message: `${box.label} justifies text without hyphenation, which opens uneven gaps between words.`,
+        messageZh: `${box.label} \u4E24\u7AEF\u5BF9\u9F50\u4F46\u6CA1\u5F00\u65AD\u5B57\uFF0C\u5355\u8BCD\u4E4B\u95F4\u4F1A\u51FA\u73B0\u5927\u5C0F\u4E0D\u4E00\u7684\u7A7A\u9699\u3002`,
+        fix: "Use text-align: left, or add hyphens: auto.",
+        fixZh: "\u6539\u6210\u5DE6\u5BF9\u9F50\uFF0C\u6216\u52A0\u4E0A hyphens: auto\u3002"
+      }, align.source === "text-align" ? "text-align: left;" : void 0);
+    }
+    const sizeValue = style.get("font-size");
+    const size = sizeValue && model.fontSize(box);
+    if (sizeValue && size) {
+      if (size < 12 && (tag === "p" && (bodyRule || text3.length >= 40) || tag === "body" || own2.length >= 80)) {
+        add("TINY_BODY_TEXT", "warning", sizeValue, `${box.label} { font-size: ${sizeValue.value} }`, {
+          message: `${box.label} sets body text at ${px(size)}, below the 12px floor.`,
+          messageZh: `${box.label} \u7684\u6B63\u6587\u53EA\u6709 ${px(size)}\uFF0C\u4F4E\u4E8E 12px \u4E0B\u9650\u3002`,
+          fix: "Use at least 14px for body text; 16px is ideal.",
+          fixZh: "\u6B63\u6587\u81F3\u5C11 14px\uFF0C\u6700\u597D 16px\u3002"
+        }, sizeValue.source === "font-size" ? "font-size: 14px;" : void 0);
+      } else if (size < 11 && !within2(el, /^(?:svg|sup|sub)$/i) && (/^(?:a|button|label|td|th|li|time|small|input|select|option|summary)$/.test(tag) || own2.length >= 3 && new RegExp("\\p{L}{2}", "u").test(own2))) {
+        add("UNDERSIZED_UI_TEXT", "warning", sizeValue, `${box.label} { font-size: ${sizeValue.value} }`, {
+          message: `${box.label} shows interface text at ${px(size)}; under 11px it is hard to read and to tap.`,
+          messageZh: `${box.label} \u7684\u754C\u9762\u6587\u5B57\u53EA\u6709 ${px(size)}\uFF0C\u5C0F\u4E8E 11px \u65F6\u96BE\u770B\u6E05\u4E5F\u96BE\u70B9\u4E2D\u3002`,
+          fix: "Use at least 12px for labels, links and table text.",
+          fixZh: "\u6807\u7B7E\u3001\u94FE\u63A5\u3001\u8868\u683C\u6587\u5B57\u81F3\u5C11 12px\u3002"
+        }, sizeValue.source === "font-size" ? "font-size: 12px;" : void 0);
+      }
+      if (tag === "h1" && text3 && size >= 72 && (CJK.test(text3) ? text3.length > 16 : text3.length > 40)) {
+        add("OVERSIZED_H1", "warning", sizeValue, `${box.label} ${text3.slice(0, 60)}`, {
+          message: `A ${text3.length}-character headline at ${px(size)} fills the first screen on its own.`,
+          messageZh: `${text3.length} \u4E2A\u5B57\u7B26\u7684\u6807\u9898\u7528\u4E86 ${px(size)}\uFF0C\u4E00\u4E2A\u6807\u9898\u5C31\u5360\u6EE1\u9996\u5C4F\u3002`,
+          fix: "Set long headlines around 40\u201356px, or shorten the copy.",
+          fixZh: "\u957F\u6807\u9898\u7528 40\u201356px\uFF0C\u6216\u628A\u6587\u6848\u6539\u77ED\u3002"
+        });
+      }
+    }
+    if (tag === "h1" && el && model.get(box, "font-style")?.value === "italic" && SERIF.test(firstFace(model.get(box, "font-family")?.value ?? "").replace(/sans-serif/i, ""))) {
+      const shown = model.fontSize(box);
+      if (shown === void 0 || shown >= 40) {
+        add("ITALIC_SERIF_HERO", "warning", box.at, box.label, {
+          message: `${box.label} is an oversized italic serif headline, by now the standard AI startup hero.`,
+          messageZh: `${box.label} \u662F\u8D85\u5927\u659C\u4F53\u886C\u7EBF\u6807\u9898\uFF0C\u5DF2\u7ECF\u6210\u4E86 AI \u521B\u4E1A\u516C\u53F8\u9996\u5C4F\u7684\u6807\u914D\u3002`,
+          fix: "Set it upright or use a non-serif display face. Keep it for a genuinely editorial design.",
+          fixZh: "\u6539\u6210\u6B63\u4F53\uFF0C\u6216\u6362\u975E\u886C\u7EBF\u7684\u5C55\u793A\u5B57\u4F53\uFF1B\u771F\u6B63\u7684\u6742\u5FD7\u98CE\u683C\u53EF\u4EE5\u4FDD\u7559\u3002"
+        });
+      }
+    }
+    const transform2 = style.get("text-transform");
+    if (transform2?.value === "uppercase" && el && own2.length >= 80 && !CJK.test(own2)) {
+      add("ALL_CAPS_BODY", "warning", transform2, `${box.label} ${own2.slice(0, 60)}`, {
+        message: `${box.label} sets ${own2.length} characters in capitals; whole sentences in caps are slow to read.`,
+        messageZh: `${box.label} \u628A ${own2.length} \u4E2A\u5B57\u7B26\u7684\u6574\u53E5\u8BDD\u90FD\u8BBE\u6210\u5927\u5199\uFF0C\u8BFB\u8D77\u6765\u5F88\u6162\u3002`,
+        fix: "Use sentence case; keep capitals for short labels.",
+        fixZh: "\u6574\u53E5\u7528\u6B63\u5E38\u5927\u5C0F\u5199\uFF0C\u5168\u5927\u5199\u53EA\u7559\u7ED9\u77ED\u6807\u7B7E\u3002"
+      });
+    }
+    if (el && own2.length >= 2 && !INLINE_OR_CONTROL.test(tag) && !HEADING.test(tag) && !/^[A-Z]/.test(el.tag)) {
+      const framed = SIDES.every((side) => borderWidth(box, side) >= 1 && (toRgb(raw(box, `border-${side}-color`) ?? "#000")?.a ?? 1) > 0.1);
+      const inner = Math.min(model.px(box, "padding-left") ?? 0, model.px(box, "padding-right") ?? 0);
+      const centered = /flex|grid/.test(raw(box, "display") ?? "") || raw(box, "text-align") === "center" || raw(box, "width") !== void 0;
+      const unknown2 = [...style].some(([prop, v]) => prop.startsWith("padding") && model.length(v.value) === void 0);
+      if (framed && inner < 4 && !centered && !unknown2) {
+        const at = style.get("border-left-width");
+        add("CRAMPED_PADDING", "warning", at, `${box.label} { padding: ${px(inner)} }`, {
+          message: `${box.label} has a border but only ${px(inner)} of side padding, so text touches the edge.`,
+          messageZh: `${box.label} \u6709\u8FB9\u6846\uFF0C\u5DE6\u53F3\u5185\u8FB9\u8DDD\u5374\u53EA\u6709 ${px(inner)}\uFF0C\u6587\u5B57\u8D34\u7740\u8FB9\u3002`,
+          fix: "Add at least 8px of padding, 12\u201316px for cards.",
+          fixZh: "\u81F3\u5C11\u52A0 8px \u5185\u8FB9\u8DDD\uFF0C\u5361\u7247\u7528 12\u201316px\u3002"
+        });
+      }
+    }
+    if (tag === "img" && el) {
+      const rawAttrs = elementContext(el)?.rawAttrs ?? "";
+      const dynamic = /\{\s*\.\.\.|(?:^|\s)(?::src|v-bind|\[src\]|data-src|srcset|srcSet|data-srcset)\b|src\s*=\s*\{/.test(rawAttrs);
+      const src = el.attributes.src;
+      const broken = src === void 0 ? !dynamic : !dynamic && (/^(?:|#|true|about:blank|undefined|null)$/.test(src.trim()) || /(?:^|\/\/)(?:via\.placeholder\.com|placehold(?:er|\.co|\.it)|example\.com)|path\/to\/|^\/?(?:placeholder|your-image|image)\.(?:png|jpe?g|svg|webp)$/i.test(src));
+      if (broken) {
+        add("BROKEN_IMAGE", "error", box.at, `<img src="${src ?? ""}">`, {
+          message: src ? `<img> points at a placeholder (${src}).` : "<img> has no src, so it ships as an empty box.",
+          messageZh: src ? `<img> \u6307\u5411\u5360\u4F4D\u56FE\uFF08${src}\uFF09\u3002` : "<img> \u6CA1\u6709 src\uFF0C\u4E0A\u7EBF\u540E\u662F\u4E00\u4E2A\u7A7A\u6846\u3002",
+          fix: "Use a real image, or remove the tag.",
+          fixZh: "\u6362\u6210\u771F\u5B9E\u56FE\u7247\uFF0C\u6216\u5220\u6389\u8FD9\u4E2A\u6807\u7B7E\u3002"
+        });
+      }
+    }
+  }
+  const tinyLabel = (box, text3) => {
+    const size = model.fontSize(box);
+    const upper = model.get(box, "text-transform")?.value === "uppercase" || /small-caps/.test(raw(box, "font-variant") ?? raw(box, "font-variant-caps") ?? "") || /[A-Z]{3}/.test(text3) && text3 === text3.toUpperCase();
+    return text3.length > 0 && text3.length <= 40 && upper && (model.tracking(box) ?? 0) >= 0.04 && (size === void 0 || size <= 16);
+  };
+  const pill = (box) => radius(box) >= 12 && (model.px(box, "padding-left") ?? 0) >= 6 && (model.fontSize(box) ?? 16) <= 14 && (borderWidth(box, "left") >= 1 || box.style.has("background-color"));
+  for (const el of workspace.elements) {
+    const box = model.boxOf.get(el);
+    const children = childrenOf(el);
+    if (isCard(box)) {
+      let outer = parentOf(el);
+      while (outer && !isCard(model.boxOf.get(outer))) outer = parentOf(outer);
+      if (outer) {
+        add("NESTED_CARDS", "warning", box.at, box.label, {
+          message: `${box.label} is a card inside another card (line ${outer.line}).`,
+          messageZh: `${box.label} \u662F\u5361\u7247\u91CC\u53C8\u5957\u7684\u4E00\u5C42\u5361\u7247\uFF08\u5916\u5C42\u5728\u7B2C ${outer.line} \u884C\uFF09\u3002`,
+          fix: "Flatten it: group with spacing, a heading or a divider instead of another container.",
+          fixZh: "\u53BB\u6389\u4E00\u5C42\uFF0C\u7528\u95F4\u8DDD\u3001\u5C0F\u6807\u9898\u6216\u5206\u9694\u7EBF\u6765\u5206\u7EC4\u3002"
+        });
+      } else {
+        const seen = /* @__PURE__ */ new Map();
+        const place = (at) => at === el ? "" : `${place(parentOf(at))}>${at.tag}`;
+        const visit2 = (at) => {
+          if (/^(?:table|ul|ol|select|svg|pre|code)$/i.test(at.tag)) return;
+          const text3 = ownText(at).toLowerCase();
+          if (new RegExp("\\p{L}{2}", "u").test(text3) && text3.length >= 3) seen.set(text3, [...seen.get(text3) ?? [], at]);
+          childrenOf(at).forEach(visit2);
+        };
+        visit2(el);
+        for (const [text3, hits] of seen) {
+          if (new Set(hits.map(place)).size < 3) continue;
+          add("REPEATED_CARD_TEXT", "warning", model.boxOf.get(hits[2]).at, text3, {
+            message: `"${text3}" appears ${hits.length} times inside one card.`,
+            messageZh: `\u201C${text3}\u201D\u5728\u540C\u4E00\u5F20\u5361\u7247\u91CC\u51FA\u73B0\u4E86 ${hits.length} \u6B21\u3002`,
+            fix: "Say it once, where it matters most.",
+            fixZh: "\u53EA\u5728\u6700\u9700\u8981\u7684\u4F4D\u7F6E\u5199\u4E00\u6B21\u3002"
+          });
+        }
+      }
+    }
+    const wideShadow = (b) => radius(b) >= 4 && SIDES.every((s) => borderWidth(b, s) >= 1 && borderWidth(b, s) <= 1.5) && visibleShadow(b).some((l) => l.blur >= 32);
+    const cards = children.map((c) => model.boxOf.get(c)).filter(wideShadow);
+    if (cards.length >= 3 || cards.length === 1 && /\.map\s*\(/.test(elementContext(el)?.ownContent ?? "")) {
+      add("THIN_BORDER_WIDE_SHADOW", "info", cards[0].style.get("box-shadow") ?? cards[0].at, cards[0].label, {
+        message: `Every card in this row has both a hairline border and a wide soft shadow.`,
+        messageZh: "\u8FD9\u4E00\u6392\u5361\u7247\u90FD\u540C\u65F6\u7528\u4E86\u7EC6\u8FB9\u6846\u548C\u5927\u8303\u56F4\u67D4\u548C\u9634\u5F71\uFF0C\u662F\u751F\u6210\u754C\u9762\u7684\u5E38\u89C1\u6837\u5B50\u3002",
+        fix: "Pick one: a defined border or a soft elevation.",
+        fixZh: "\u4E8C\u9009\u4E00\uFF1A\u8981\u4E48\u6E05\u6670\u8FB9\u6846\uFF0C\u8981\u4E48\u67D4\u548C\u6295\u5F71\u3002"
+      });
+    }
+    if (children.length >= 2 && !/row/.test(raw(box, "flex-direction") ?? (/(?:^|-)flex/.test(raw(box, "display") ?? "") ? "row" : ""))) {
+      const [first, second] = children;
+      const tile = model.boxOf.get(first);
+      const w = model.px(tile, "width");
+      const h = model.px(tile, "height");
+      const inner = childrenOf(first);
+      const icon = inner.length === 1 && (inner[0].tag === "svg" || /Icon$/.test(inner[0].tag) || /^[A-Z]/.test(inner[0].tag) || inner[0].tag === "i") && !ownText(first);
+      const emoji3 = inner.length === 0 && new RegExp("^\\p{Extended_Pictographic}\uFE0F?$", "u").test(ownText(first));
+      const heading = second && (HEADING.test(second.tag) || /^CardTitle$/.test(second.tag));
+      if (heading && (icon || emoji3) && w && h && w >= 28 && w <= 72 && Math.abs(w - h) <= 2 && radius(tile) >= 4 && (tile.style.has("background-color") || tile.style.has("background-image") || borderWidth(tile, "left") >= 1)) {
+        add("ICON_TILE_STACK", "warning", tile.at, tile.label, {
+          message: `${tile.label} stacks a small rounded icon tile above a heading, the stock AI feature card.`,
+          messageZh: `${tile.label} \u628A\u5706\u89D2\u5C0F\u65B9\u5757\u56FE\u6807\u53E0\u5728\u6807\u9898\u4E0A\u65B9\uFF0C\u662F AI \u529F\u80FD\u5361\u7247\u7684\u901A\u7528\u6A21\u677F\u3002`,
+          fix: "Put the icon beside the heading, drop its container, or remove it.",
+          fixZh: "\u628A\u56FE\u6807\u653E\u5230\u6807\u9898\u65C1\u8FB9\uFF0C\u6216\u53BB\u6389\u65B9\u5757\u5E95\uFF0C\u6216\u5E72\u8106\u4E0D\u8981\u56FE\u6807\u3002"
+        });
+      }
+    }
+    if (HEADING.test(el.tag)) {
+      const siblings = parentOf(el) ? childrenOf(parentOf(el)) : [];
+      const before = siblings[siblings.indexOf(el) - 1];
+      if (before && !HEADING.test(before.tag) && !/^(?:nav|img|svg|button|input|label)$/i.test(before.tag)) {
+        const label = model.boxOf.get(before);
+        const text3 = fullText(before);
+        const inner = [before, ...childrenOf(before)].map((c) => model.boxOf.get(c));
+        const caps = inner.some((b) => tinyLabel(b, text3));
+        const h1 = el.tag.toLowerCase() === "h1";
+        if (h1 && text3 && text3.length <= 60 && (caps || inner.some(pill))) {
+          add("HERO_EYEBROW", "warning", label.at, `${label.label} ${text3}`, {
+            message: `"${text3}" is a small label sitting right above the main headline, the default AI hero.`,
+            messageZh: `\u201C${text3}\u201D\u662F\u7D27\u8D34\u4E3B\u6807\u9898\u4E0A\u65B9\u7684\u5C0F\u6807\u7B7E\uFF0C\u8FD9\u662F AI \u9996\u5C4F\u7684\u9ED8\u8BA4\u5199\u6CD5\u3002`,
+            fix: "Drop it, or work the words into the headline.",
+            fixZh: "\u53BB\u6389\u5B83\uFF0C\u6216\u628A\u8FD9\u51E0\u4E2A\u5B57\u5199\u8FDB\u6807\u9898\u3002"
+          });
+        } else if (!h1 && caps) {
+          add("KICKER_ABOVE_HEADING", "warning", label.at, `${label.label} ${text3}`, {
+            message: `"${text3}" is a tiny uppercase label above a section heading.`,
+            messageZh: `\u201C${text3}\u201D\u662F\u7AE0\u8282\u6807\u9898\u4E0A\u65B9\u7684\u5168\u5927\u5199\u5C0F\u6807\u7B7E\u3002`,
+            fix: "Delete it and let the heading carry the section.",
+            fixZh: "\u5220\u6389\u5B83\uFF0C\u8BA9\u6807\u9898\u81EA\u5DF1\u8BF4\u6E05\u695A\u3002"
+          });
+        }
+      }
+    }
+    const clips = /^(?:hidden|clip)$/.test(raw(box, "overflow") ?? "");
+    if (clips) {
+      const popover = descendants(el).find((d) => {
+        const b = model.boxOf.get(d);
+        const name = `${d.attributes.role ?? ""} ${d.classTokens.join(" ")}`;
+        return raw(b, "position") === "absolute" && (/(?:^|[\s_-])(?:menu|listbox|tooltip|popover|dropdown)(?:$|[\s_-])/i.test(name) || baseClasses(d).some((c) => /^(?:top|bottom)-full$/.test(c)));
+      });
+      if (popover) {
+        add("CLIPPED_POPOVER", "info", box.style.get("overflow"), `${box.label} > ${model.boxOf.get(popover).label}`, {
+          message: `${box.label} hides overflow but holds a menu or tooltip (line ${popover.line}) that has to extend past it.`,
+          messageZh: `${box.label} \u9690\u85CF\u4E86\u6EA2\u51FA\u5185\u5BB9\uFF0C\u91CC\u9762\u5374\u6709\u8981\u4F38\u51FA\u53BB\u7684\u83DC\u5355\u6216\u63D0\u793A\u6846\uFF08\u7B2C ${popover.line} \u884C\uFF09\uFF0C\u4F1A\u88AB\u88C1\u6389\u3002`,
+          fix: "Let the overflow show, or move the floating layer outside this container.",
+          fixZh: "\u5141\u8BB8\u6EA2\u51FA\uFF0C\u6216\u628A\u6D6E\u5C42\u79FB\u5230\u8FD9\u4E2A\u5BB9\u5668\u5916\u9762\u3002"
+        });
+      }
+    }
+    if (el.tag.toLowerCase() === "svg") {
+      const shapes = descendants(el);
+      const primitives = shapes.filter((s) => /^(?:rect|circle|ellipse|polygon)$/i.test(s.tag));
+      const [, , vw = 0, vh = 0] = (el.attributes.viewBox ?? "").split(/[\s,]+/).map(Number);
+      const w = model.px(box, "width") ?? (Number.parseFloat(el.attributes.width ?? "") || vw);
+      const labels = shapes.filter((s) => /^text$/i.test(s.tag)).length;
+      if (primitives.length >= 12 && new Set(primitives.map((p) => p.tag)).size >= 2 && w >= 200 && vh >= 100 && labels <= 2 && !/chart|graph|map|qr|logo/i.test(`${el.classTokens.join(" ")} ${el.attributes["aria-label"] ?? ""}`)) {
+        add("SHAPE_ILLUSTRATION", "info", box.at, `<svg viewBox="${el.attributes.viewBox ?? ""}"> \xD7 ${primitives.length}`, {
+          message: `This SVG builds a picture out of ${primitives.length} basic shapes and reads as placeholder clip art.`,
+          messageZh: `\u8FD9\u4E2A SVG \u7528 ${primitives.length} \u4E2A\u57FA\u672C\u56FE\u5F62\u62FC\u51FA\u4E00\u5E45\u753B\uFF0C\u770B\u8D77\u6765\u50CF\u5360\u4F4D\u63D2\u56FE\u3002`,
+          fix: "Use real artwork, a product screenshot or a photo at this size.",
+          fixZh: "\u8FD9\u4E48\u5927\u7684\u4F4D\u7F6E\u6362\u6210\u6B63\u5F0F\u63D2\u753B\u3001\u4EA7\u54C1\u622A\u56FE\u6216\u7167\u7247\u3002"
+        });
+      }
+    }
+  }
+  for (const file2 of workspace.files) {
+    const elements = workspace.elements.filter((el) => el.file === file2.path);
+    if (elements.length === 0) continue;
+    const at = (el) => ({ file: el.file, line: el.line, col: el.col });
+    const headings = elements.filter((el) => HEADING.test(el.tag));
+    const top = (el) => {
+      let current = el;
+      for (let p = parentOf(current); p; p = parentOf(p)) current = p;
+      return current;
+    };
+    headings.forEach((heading, i) => {
+      const previous = headings[i - 1];
+      if (!previous || top(previous) !== top(heading)) return;
+      const from = Number(previous.tag[1]);
+      const to = Number(heading.tag[1]);
+      if (to > from + 1) {
+        add("SKIPPED_HEADING", "warning", at(heading), `<h${from}> \u2192 <h${to}>`, {
+          message: `Heading jumps from h${from} (line ${previous.line}) to h${to}; screen-reader users lose the outline.`,
+          messageZh: `\u6807\u9898\u4ECE h${from}\uFF08\u7B2C ${previous.line} \u884C\uFF09\u76F4\u63A5\u8DF3\u5230 h${to}\uFF0C\u8BFB\u5C4F\u7528\u6237\u4F1A\u4E22\u5931\u5C42\u7EA7\u3002`,
+          fix: `Use h${from + 1} here and keep the look with CSS.`,
+          fixZh: `\u8FD9\u91CC\u7528 h${from + 1}\uFF0C\u5916\u89C2\u7528 CSS \u8C03\u3002`
+        });
+      }
+    });
+    const copy = elements.filter((el) => !notCopy(el)).map((el) => ({ el, text: ownText(el) })).filter((c) => c.text);
+    const numbered = copy.filter(({ el, text: text3 }) => {
+      if (!/^(?:\d\d|0\d\s*[/.—–-].{0,24}|§\s*\d+)$/.test(text3) || /^(?:td|th|li|time|h[1-6])$/i.test(el.tag)) return false;
+      const parent = parentOf(el);
+      const near = parent ? [...childrenOf(parent), ...parentOf(parent) ? childrenOf(parentOf(parent)) : []] : [];
+      return near.some((n) => HEADING.test(n.tag) || childrenOf(n).some((c) => HEADING.test(c.tag)));
+    });
+    if (numbered.length >= 3) {
+      add("NUMBERED_SECTIONS", "info", at(numbered[0].el), numbered.map((n) => n.text).slice(0, 5).join(" \xB7 "), {
+        message: `${numbered.length} headings carry small index labels (${numbered.slice(0, 4).map((n) => n.text).join(", ")}).`,
+        messageZh: `${numbered.length} \u4E2A\u6807\u9898\u65C1\u90FD\u6709\u5C0F\u7F16\u53F7\uFF08${numbered.slice(0, 4).map((n) => n.text).join("\u3001")}\uFF09\u3002`,
+        fix: "Remove the numbers unless the order matters, as in steps.",
+        fixZh: "\u9664\u975E\u987A\u5E8F\u6709\u610F\u4E49\uFF08\u4F8B\u5982\u6B65\u9AA4\uFF09\uFF0C\u5426\u5219\u53BB\u6389\u7F16\u53F7\u3002"
+      });
+    }
+    const all = copy.map((c) => c.text).join("\n");
+    const dashes = all.match(/—|(?<=\w )--(?= \w)/g)?.length ?? 0;
+    if (dashes >= 8 && all.length / dashes <= 500 && !CJK.test(all)) {
+      const first = copy.find((c) => /—|--/.test(c.text));
+      add("EM_DASH_OVERUSE", "info", at(first.el), `${dashes} \xD7 \u2014`, {
+        message: `${dashes} em dashes in ${all.length} characters of copy is an AI writing rhythm.`,
+        messageZh: `${all.length} \u4E2A\u5B57\u7B26\u7684\u6587\u6848\u91CC\u6709 ${dashes} \u4E2A\u7834\u6298\u53F7\uFF0C\u662F\u5178\u578B\u7684 AI \u884C\u6587\u8282\u594F\u3002`,
+        fix: "Replace most of them with periods, commas or colons.",
+        fixZh: "\u591A\u6570\u6539\u6210\u53E5\u53F7\u3001\u9017\u53F7\u6216\u5192\u53F7\u3002"
+      });
+    }
+    const rebuttals = copy.filter((c) => c.text.length <= 400 && APHORISM.test(c.text));
+    if (rebuttals.length >= 3) {
+      add("APHORISTIC_COPY", "warning", at(rebuttals[0].el), rebuttals[0].text, {
+        message: `${rebuttals.length} blocks use the "Not X. Y." punchline, for example "${rebuttals[0].text.slice(0, 80)}".`,
+        messageZh: `\u6709 ${rebuttals.length} \u5904\u6587\u6848\u7528\u4E86\u201C\u4E0D\u662F X\uFF0C\u662F Y\u201D\u5F0F\u7684\u91D1\u53E5\uFF0C\u4F8B\u5982\u201C${rebuttals[0].text.slice(0, 80)}\u201D\u3002`,
+        fix: "Keep one at most; say plainly what the product does in the others.",
+        fixZh: "\u6700\u591A\u7559\u4E00\u5904\uFF0C\u5176\u4F59\u76F4\u63A5\u8BF4\u4EA7\u54C1\u505A\u4EC0\u4E48\u3002"
+      });
+    }
+    for (const { el, text: text3 } of copy) {
+      const word = BUZZWORDS.exec(text3)?.[0] ?? BUZZWORDS_ZH.exec(text3)?.[0];
+      if (word) {
+        add("MARKETING_BUZZWORD", "warning", at(el), text3.slice(0, 120), {
+          message: `"${word}" is a stock marketing phrase that says nothing about this product.`,
+          messageZh: `\u201C${word}\u201D\u662F\u901A\u7528\u8425\u9500\u5957\u8BDD\uFF0C\u6CA1\u6709\u8BF4\u660E\u4EA7\u54C1\u5177\u4F53\u505A\u4EC0\u4E48\u3002`,
+          fix: "Replace it with the specific thing the product does, ideally with a number.",
+          fixZh: "\u6362\u6210\u4EA7\u54C1\u5177\u4F53\u505A\u7684\u4E8B\uFF0C\u6700\u597D\u5E26\u4E0A\u6570\u5B57\u3002"
+        });
+      }
+      const theater = /\b(?:security|productivity|compliance|accessibility|innovation|agile|design|privacy|process) theat(?:er|re)\b|\b(?:is|was|just|pure|mere) theat(?:er|re)\b/i.exec(text3)?.[0];
+      if (theater) {
+        add("THEATER_PHRASE", "info", at(el), text3.slice(0, 120), {
+          message: `"${theater}" is a stock dismissal in generated copy.`,
+          messageZh: `\u201C${theater}\u201D\u662F\u751F\u6210\u6587\u6848\u91CC\u5E38\u89C1\u7684\u8D2C\u4F4E\u5957\u8BDD\u3002`,
+          fix: "Say plainly what does or does not happen.",
+          fixZh: "\u76F4\u63A5\u8BF4\u6E05\u505A\u5230\u4E86\u4EC0\u4E48\u3001\u6CA1\u505A\u5230\u4EC0\u4E48\u3002"
+        });
+      }
+    }
+  }
+  for (const hit of hoverShifts(workspace, model)) {
+    add("HOVER_LAYOUT_SHIFT", "warning", hit.at, hit.snippet, {
+      message: `${hit.snippet} changes ${hit.prop} on hover or focus, so neighbors jump as the pointer passes.`,
+      messageZh: `${hit.snippet} \u5728\u60AC\u505C\u6216\u805A\u7126\u65F6\u6539\u53D8 ${hit.prop}\uFF0C\u9F20\u6807\u7ECF\u8FC7\u65F6\u65C1\u8FB9\u7684\u5185\u5BB9\u4F1A\u8DF3\u52A8\u3002`,
+      fix: "Reserve the space at rest (for example a transparent border), or change color, shadow, outline or transform instead.",
+      fixZh: "\u5E73\u65F6\u5C31\u7559\u597D\u4F4D\u7F6E\uFF08\u4F8B\u5982\u52A0\u900F\u660E\u8FB9\u6846\uFF09\uFF0C\u6216\u53EA\u6539\u989C\u8272\u3001\u9634\u5F71\u3001\u8F6E\u5ED3\u3001transform\u3002"
+    });
+  }
+  if (ctx.designMd) out.push(...designMdFindings(ctx.designMd, workspace, model));
+  return out;
+}
+var hex3 = (c) => `#${[c.r, c.g, c.b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+function within2(el, tag) {
+  return el !== void 0 && within(el, (at) => tag.test(at.tag));
+}
+function descendants(el) {
+  return childrenOf(el).flatMap((child) => [child, ...descendants(child)]);
+}
+function lineCol(file2, offset) {
+  const before = file2.content.slice(0, offset).split("\n");
+  return { file: file2.path, line: before.length, col: before.at(-1).length + 1 };
+}
+function hoverShifts(workspace, model) {
+  const out = [];
+  const norm = (selector) => selector.replace(/\s+/g, " ").trim();
+  const rest = /* @__PURE__ */ new Map();
+  for (const rule of workspace.cssRules) {
+    for (const part of splitTop(rule.selector, ",")) {
+      const style = rest.get(norm(part)) ?? /* @__PURE__ */ new Map();
+      for (const decl of rule.properties) for (const [prop, value] of expandDeclarationSafe(decl.prop, decl.value, model.vars)) style.set(prop, value);
+      rest.set(norm(part), style);
+    }
+  }
+  const shifts = (prop) => /^(?:border-(?:top|right|bottom|left)-width|padding-(?:top|right|bottom|left)|margin(?:-(?:top|right|bottom|left))?|font-weight|font-size|letter-spacing)$/.test(prop);
+  for (const rule of workspace.cssRules) {
+    if (rule.mediaQuery && /hover|print/.test(rule.mediaQuery) === false && !/^@layer/.test(rule.mediaQuery)) continue;
+    for (const part of splitTop(rule.selector, ",")) {
+      const leaf = part.trim().split(/[\s>]+/).at(-1) ?? "";
+      if (!/:(?:hover|focus|focus-visible)$/.test(leaf) || /:(?:hover|focus)/.test(part.trim().slice(0, -leaf.length))) continue;
+      const base = rest.get(norm(part.replace(/:(?:hover|focus|focus-visible)$/, "")));
+      if (!base || base.get("position") === "absolute" || base.get("position") === "fixed") continue;
+      const changed = rule.properties.find(
+        (decl) => expandDeclarationSafe(decl.prop, decl.value, model.vars).some(([prop, value]) => {
+          if (!shifts(prop)) return false;
+          const before = base.get(prop) ?? (/^(?:border|padding|margin)/.test(prop) ? "0px" : prop === "font-weight" ? "400" : void 0);
+          if (before === void 0) return false;
+          const a = prop === "font-weight" ? weightOf(before) : model.length(before);
+          const b = prop === "font-weight" ? weightOf(value) : model.length(value);
+          return a !== void 0 && b !== void 0 && Math.abs(a - b) >= (prop === "font-weight" ? 100 : 1);
+        })
+      );
+      if (changed) out.push({ at: { file: rule.file, line: changed.line, col: changed.col }, snippet: norm(part), prop: changed.prop });
+    }
+  }
+  for (const box of model.boxes) {
+    if (!box.el) continue;
+    const base = (token2) => baseClasses(box.el).some((c) => c === token2 || c === "border");
+    const token = box.el.classTokens.find((cls) => {
+      const m = /^(?:hover|focus|focus-visible):(.+)$/.exec(cls);
+      if (!m) return false;
+      const name = m[1];
+      if (/^border(?:-[xytrbl])?(?:-\d+)?$/.test(name)) return !base(name) && !baseClasses(box.el).some((c) => /^border(?:-[xytrbl])?(?:-\d+)?$/.test(c)) && !(model.px(box, "border-left-width") || model.px(box, "border-bottom-width"));
+      if (/^font-(?:medium|semibold|bold|extrabold)$/.test(name)) return !baseClasses(box.el).includes(name);
+      return /^p[xytrbl]?-/.test(name);
+    });
+    if (token && !/^(?:absolute|fixed)$/.test(box.style.get("position")?.value ?? "")) out.push({ at: box.at, snippet: `${box.label}`, prop: token });
+  }
+  return out;
+}
+var weightOf = (value) => ({ normal: 400, bold: 700 })[value] ?? (Number(value) || void 0);
+function expandDeclarationSafe(prop, value, vars) {
+  const resolved = resolveVars(value, vars);
+  const m = /^(padding|margin|border-width|border(?:-(?:top|right|bottom|left))?)$/.exec(prop);
+  if (!m) return [[prop, resolved]];
+  if (prop.startsWith("margin")) {
+    const parts = splitTop(resolved, " ");
+    const [t, r = t, b = t, l = r] = parts;
+    return [["margin-top", t ?? "0"], ["margin-right", r ?? "0"], ["margin-bottom", b ?? "0"], ["margin-left", l ?? "0"]];
+  }
+  return expandDeclaration(prop, resolved);
+}
+function designMdFindings(design, workspace, model) {
+  const out = [];
+  const doc = design.content;
+  const lower = doc.toLowerCase().replace(/['"]/g, "");
+  const lines = doc.split("\n");
+  const docColors = colorsIn(doc);
+  const numbers = (test) => new Set(lines.filter((line) => test.test(line)).flatMap((line) => [...line.matchAll(/(\d+(?:\.\d+)?)(px|rem)\b/g)].map((m) => Number(m[1]) * (m[2] === "rem" ? 16 : 1))));
+  const radii = numbers(/radius|rounded|圆角/i);
+  const sizes = numbers(/font.?size|type (?:scale|ramp)|字号|\b(?:display|headline|title|body|caption|label)\b.*(?:px|rem)/i);
+  const hasFonts = /font|typeface|typography|字体/i.test(doc);
+  const seen = /* @__PURE__ */ new Set();
+  const check2 = (prop, value, at) => {
+    const once = (kind, name, make) => {
+      const key2 = `${kind}:${name.toLowerCase()}`;
+      if (!seen.has(key2)) {
+        seen.add(key2);
+        make();
+      }
+    };
+    if (prop === "font-family" && hasFonts) {
+      const face = firstFace(value);
+      if (face && !/^(?:inherit|initial|unset|unresolved.*|var.*|system-ui|-apple-system|ui-.*|sans-serif|serif|monospace|blinkmacsystemfont)$/i.test(face) && !lower.includes(face.toLowerCase())) {
+        once("font", face, () => out.push(craftFinding("DESIGN_MD_FONT", "warning", at, `font-family: ${value}`, {
+          message: `${face} is not in DESIGN.md.`,
+          messageZh: `DESIGN.md \u91CC\u6CA1\u6709 ${face} \u8FD9\u4E2A\u5B57\u4F53\u3002`,
+          fix: "Use a documented typeface, or add this one to DESIGN.md.",
+          fixZh: "\u6362\u6210 DESIGN.md \u91CC\u5199\u660E\u7684\u5B57\u4F53\uFF0C\u6216\u628A\u5B83\u8865\u8FDB DESIGN.md\u3002"
+        })));
+      }
+    }
+    if (docColors.length >= 3 && /color|background|^border|^fill$|^stroke$|shadow/.test(prop)) {
+      for (const color of colorsIn(value)) {
+        if (color.a < 0.95 || hex3(color) === "#ffffff" || hex3(color) === "#000000") continue;
+        if (docColors.some((d) => Math.abs(d.r - color.r) + Math.abs(d.g - color.g) + Math.abs(d.b - color.b) <= 6)) continue;
+        once("color", hex3(color), () => out.push(craftFinding("DESIGN_MD_COLOR", "info", at, `${prop}: ${value}`, {
+          message: `${hex3(color)} is outside the DESIGN.md palette.`,
+          messageZh: `${hex3(color)} \u4E0D\u5728 DESIGN.md \u7684\u8272\u677F\u91CC\u3002`,
+          fix: "Use the nearest documented color, or add this one on purpose.",
+          fixZh: "\u6362\u6210\u8272\u677F\u91CC\u6700\u63A5\u8FD1\u7684\u989C\u8272\uFF0C\u6216\u6709\u610F\u628A\u5B83\u8865\u8FDB\u53BB\u3002"
+        })));
+      }
+    }
+    const length = model.length(value);
+    if (prop === "border-radius" && radii.size >= 2 && length !== void 0 && length > 0 && length < 100 && !radii.has(length)) {
+      once("radius", value, () => out.push(craftFinding("DESIGN_MD_RADIUS", "info", at, `border-radius: ${value}`, {
+        message: `border-radius ${value} is not on the DESIGN.md scale (${[...radii].sort((a, b) => a - b).join(", ")}px).`,
+        messageZh: `\u5706\u89D2 ${value} \u4E0D\u5728 DESIGN.md \u7684\u6863\u4F4D\u91CC\uFF08${[...radii].sort((a, b) => a - b).join("\u3001")}px\uFF09\u3002`,
+        fix: "Use a documented radius step.",
+        fixZh: "\u6362\u6210 DESIGN.md \u91CC\u7684\u5706\u89D2\u6863\u4F4D\u3002"
+      })));
+    }
+    if (prop === "font-size" && sizes.size >= 3 && length !== void 0 && !sizes.has(length)) {
+      once("size", value, () => out.push(craftFinding("DESIGN_MD_FONT_SIZE", "info", at, `font-size: ${value}`, {
+        message: `font-size ${value} is off the DESIGN.md type scale.`,
+        messageZh: `\u5B57\u53F7 ${value} \u4E0D\u5728 DESIGN.md \u7684\u5B57\u53F7\u9636\u68AF\u91CC\u3002`,
+        fix: "Use a documented size step.",
+        fixZh: "\u6362\u6210 DESIGN.md \u91CC\u7684\u5B57\u53F7\u3002"
+      })));
+    }
+  };
+  for (const rule of workspace.cssRules) {
+    for (const decl of rule.properties) {
+      if (!decl.prop.startsWith("--")) check2(decl.prop, decl.value.replace(/\s*!important/i, ""), { file: rule.file, line: decl.line, col: decl.col });
+    }
+  }
+  for (const el of workspace.elements) {
+    const at = { file: el.file, line: el.line, col: el.col };
+    for (const [prop, value] of Object.entries(el.inlineStyles)) check2(prop, value, at);
+    for (const token of el.classTokens) {
+      const m = /^(?:[\w-]+:)*(text|bg|border|rounded|fill|stroke)-\[([^\]]+)\]$/.exec(token);
+      if (!m) continue;
+      const color = toRgb(m[2].replace(/_/g, " "));
+      if (color) check2("color", m[2], at);
+      else if (m[1] === "rounded") check2("border-radius", m[2], at);
+      else if (m[1] === "text") check2("font-size", m[2], at);
+    }
+  }
+  return out;
+}
+function ignoredRules(files) {
+  const ignored = /* @__PURE__ */ new Map();
+  for (const file2 of files) {
+    if (!file2.content.includes("domcraft-ignore")) continue;
+    file2.content.split("\n").forEach((line, i) => {
+      const m = /domcraft-ignore\b([\sA-Z0-9_,]*)/.exec(line);
+      if (m) ignored.set(file2.path, [...ignored.get(file2.path) ?? [], { line: i + 1, rules: m[1].match(/[A-Z][A-Z0-9_]+/g) ?? [] }]);
+    });
+  }
+  return (finding) => ignored.get(finding.file)?.some((c) => (c.line === finding.line || c.line === finding.line - 1) && (c.rules.length === 0 || c.rules.includes(finding.ruleId))) ?? false;
+}
+
+// src/core/page-rules.ts
+async function probePage(viewportOnly) {
+  const hits = [];
+  const perRule = /* @__PURE__ */ new Map();
+  const describe3 = (el) => ({
+    tag: el.tagName.toLowerCase(),
+    id: el.id,
+    classes: [...el.classList],
+    text: (el.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 120)
+  });
+  const add = (rule, el, detail, detailZh) => {
+    const count = perRule.get(rule) ?? 0;
+    if (count >= 8) return;
+    perRule.set(rule, count + 1);
+    hits.push({ rule, ...describe3(el), detail, detailZh });
+  };
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const CJK2 = /[぀-ヿ㐀-鿿가-힯]/g;
+  const vw = document.documentElement.clientWidth;
+  const vh = innerHeight;
+  const step = Math.max(200, vh * 0.8);
+  for (let y = 0, n = 0; y < document.documentElement.scrollHeight && n < 40; y += step, n++) {
+    scrollTo({ top: y, behavior: "instant" });
+    await wait(60);
+  }
+  scrollTo({ top: 0, behavior: "instant" });
+  await wait(400);
+  const own2 = (el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent ?? "").join(" ").replace(/\s+/g, " ").trim();
+  const textRects = (el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return [...range.getClientRects()].filter((r) => r.width > 1 && r.height > 1);
+  };
+  const linesOf = (el) => {
+    const lines = [];
+    for (const r of textRects(el)) {
+      const line = lines.find((l) => Math.min(l.bottom, r.bottom) - Math.max(l.top, r.top) > Math.min(l.bottom - l.top, r.height) * 0.5);
+      if (line) {
+        line.left = Math.min(line.left, r.left);
+        line.right = Math.max(line.right, r.right);
+        line.top = Math.min(line.top, r.top);
+        line.bottom = Math.max(line.bottom, r.bottom);
+      } else lines.push({ top: r.top, bottom: r.bottom, left: r.left, right: r.right });
+    }
+    return lines.sort((a, b) => a.top - b.top);
+  };
+  const chain = (el) => {
+    const out = [];
+    for (let at = el; at; at = at.parentElement) out.push(at);
+    return out;
+  };
+  const skip = "script,style,noscript,template,svg,pre,code,[aria-hidden=true],[hidden],dialog:not([open]),[role=dialog],[role=menu],[role=tooltip],[role=listbox],[popover]";
+  const skipLink = (el) => Boolean(el.closest(".sr-only,.visually-hidden,.screen-reader-text")) || el.tagName === "A" && /^(?:skip|jump) |^跳(?:到|转|至)/i.test((el.textContent ?? "").trim());
+  const texts = [...document.body.querySelectorAll("*")].filter((el) => !el.closest(skip) && own2(el).length > 1 && el.getClientRects().length > 0 && el.checkVisibility() && !skipLink(el));
+  const invisible = (el) => getComputedStyle(el).visibility !== "visible" || chain(el).some((at) => Number(getComputedStyle(at).opacity) < 0.05);
+  const shown = texts.filter((el) => !invisible(el));
+  const alpha = (color) => {
+    const m = /rgba?\(([^)]+)\)/.exec(color);
+    const parts = m?.[1]?.split(/[\s,/]+/) ?? [];
+    return m ? parts.length > 3 ? Number(parts[3]) : 1 : color === "transparent" ? 0 : 1;
+  };
+  const offscreen = (r) => r.right <= 0 || r.left >= vw || r.width < 2;
+  const scrollsX = (el) => chain(el).slice(1).some((at) => /auto|scroll/.test(getComputedStyle(at).overflowX) && at !== document.documentElement && at !== document.body);
+  const moved = (el) => chain(el).some((at) => getComputedStyle(at).animationName !== "none" || /marquee|carousel|swiper|slick/i.test(String(at.className)));
+  for (const el of shown) {
+    const style = getComputedStyle(el);
+    const lines = linesOf(el);
+    if (!lines.length || moved(el) || /^(?:fixed)$/.test(style.position)) continue;
+    const right = Math.max(...lines.map((l) => l.right));
+    const left = Math.min(...lines.map((l) => l.left));
+    if (offscreen({ left, right, width: right - left })) continue;
+    if (style.textOverflow === "ellipsis" || Number(style.webkitLineClamp) > 0) continue;
+    const clipper = chain(el).find((at) => /hidden|clip/.test(getComputedStyle(at).overflowX) && at !== document.body && at !== document.documentElement);
+    if (clipper && !scrollsX(el)) {
+      const box = clipper.getBoundingClientRect();
+      if (box.width > 8 && right > box.right + 3 && left < box.right && getComputedStyle(clipper).textOverflow !== "ellipsis") {
+        add("TEXT_OVERFLOW", el, `${Math.round(right - box.right)}px cut off at ${vw}px wide`, `\u5728 ${vw}px \u5BBD\u65F6\u88AB\u88C1\u6389 ${Math.round(right - box.right)}px`);
+        continue;
+      }
+    }
+    if (right > vw + 3 && left < vw && !scrollsX(el) && !clipper) add("TEXT_OVERFLOW", el, `runs ${Math.round(right - vw)}px past the ${vw}px viewport`, `\u8D85\u51FA ${vw}px \u89C6\u53E3 ${Math.round(right - vw)}px`);
+  }
+  const edge = vw <= 480 ? 12 : 16;
+  for (const el of shown) {
+    if (own2(el).length < 60 || !/^(?:p|li|div|span|dd)$/i.test(el.tagName) || scrollsX(el) || moved(el)) continue;
+    const lines = linesOf(el);
+    if (lines.length < 2) continue;
+    const left = Math.min(...lines.map((l) => l.left));
+    const right = Math.max(...lines.map((l) => l.right));
+    if (left >= -1 && right <= vw + 1 && (left < edge - 0.5 || right > vw - edge + 0.5) && !(left >= edge && right <= vw - 4)) {
+      add("BODY_TEXT_AT_EDGE", el, `${Math.round(Math.min(left, vw - right))}px from the edge at ${vw}px wide`, `\u5728 ${vw}px \u5BBD\u65F6\u79BB\u5C4F\u5E55\u8FB9\u53EA\u6709 ${Math.round(Math.min(left, vw - right))}px`);
+    }
+  }
+  if (viewportOnly) return hits;
+  const length = (list2) => list2.reduce((sum, el) => sum + own2(el).length, 0);
+  const hidden = texts.filter(invisible);
+  const total = length(texts);
+  if (total >= 200 && length(hidden) / total >= 0.3) {
+    const share = Math.round(length(hidden) / total * 100);
+    add("CONTENT_HIDDEN", hidden[0], `${share}% of the page text is still invisible after scrolling through it`, `\u6EDA\u52A8\u4E00\u904D\u540E\u4ECD\u6709 ${share}% \u7684\u6587\u5B57\u770B\u4E0D\u89C1`);
+  }
+  for (const el of shown) {
+    const style = getComputedStyle(el);
+    const text3 = own2(el);
+    const cjk = (text3.match(CJK2) ?? []).length > text3.length * 0.3;
+    const heading = /^h[1-6]$/i.test(el.tagName);
+    const lines = linesOf(el);
+    const width = (l) => l.right - l.left;
+    if (lines.length >= 2 && !heading && text3.length >= 80 && style.columnCount === "auto") {
+      const full = lines.slice(0, -1);
+      const size = Number.parseFloat(style.fontSize);
+      const all = (el.textContent ?? "").replace(/\s+/g, " ").trim().length;
+      const ink = lines.reduce((sum, l) => sum + width(l), 0);
+      const perLine = full.map((l) => Math.round(width(l) / ink * all));
+      const limit = cjk ? 50 : 88;
+      const long = perLine.filter((n) => n > limit);
+      if (size > 0 && long.length >= 1 && lines.length >= 2 && Math.max(...perLine) > limit) {
+        add("LONG_LINES", el, `about ${Math.max(...perLine)} characters per line`, `\u6BCF\u884C\u7EA6 ${Math.max(...perLine)} \u4E2A\u5B57\u7B26`);
+      }
+    }
+    if (!heading && el.tagName === "P" && lines.length >= 3 && text3.length >= 80 && !/pretty|balance/.test(style.textWrapStyle ?? style.textWrap ?? "")) {
+      const last = lines.at(-1);
+      const size = Number.parseFloat(style.fontSize);
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let tail;
+      while (walker.nextNode()) if ((walker.currentNode.textContent ?? "").trim()) tail = walker.currentNode;
+      const raw = (tail?.textContent ?? "").trimEnd();
+      const lastWord = raw.split(/\s+/).at(-1) ?? "";
+      let single = cjk && width(last) <= size * 2.2;
+      if (!cjk && tail && lastWord) {
+        const range = document.createRange();
+        range.setStart(tail, raw.length - lastWord.length);
+        range.setEnd(tail, raw.length);
+        const word = range.getBoundingClientRect();
+        single = Math.abs(word.left - last.left) <= 1 && word.top >= last.top - 2 && width(last) < Math.max(...lines.map(width)) * 0.5;
+      }
+      if (single) add("LAST_LINE_ORPHAN", el, `"${cjk ? text3.slice(-2) : lastWord}" sits alone on the last line`, `\u6700\u540E\u4E00\u884C\u53EA\u5269\u201C${cjk ? text3.slice(-2) : lastWord}\u201D`);
+    }
+    if (heading && lines.length >= 2 && !/balance|pretty/.test(style.textWrapStyle ?? style.textWrap ?? "") && !el.querySelector("br")) {
+      const longest = Math.max(...lines.map(width));
+      const last = width(lines.at(-1));
+      if (last < longest * 0.35) add("UNBALANCED_HEADING", el, `last line is ${Math.round(last / longest * 100)}% of the longest`, `\u6700\u540E\u4E00\u884C\u53EA\u6709\u6700\u957F\u884C\u7684 ${Math.round(last / longest * 100)}%`);
+    }
+  }
+  const tight = [];
+  let measured = 0;
+  for (const heading of document.querySelectorAll("h2,h3,h4")) {
+    const before = heading.previousElementSibling;
+    const after = heading.nextElementSibling;
+    if (!before || !after || !shown.includes(heading)) continue;
+    const prev = textRects(before).at(-1);
+    const next = textRects(after)[0];
+    const me = heading.getBoundingClientRect();
+    if (!prev || !next || prev.bottom > me.top + 2 || next.top < me.bottom - 2 || prev.right < me.left || prev.left > me.right) continue;
+    if ((before.textContent ?? "").trim().length < 30) continue;
+    measured++;
+    if (me.top - prev.bottom <= next.top - me.bottom) tight.push(heading);
+  }
+  if (measured >= 3 && tight.length / measured >= 0.6) {
+    add("HEADING_RHYTHM", tight[0], `${tight.length} of ${measured} headings sit as close to the text above as to their own`, `${measured} \u4E2A\u6807\u9898\u91CC\u6709 ${tight.length} \u4E2A\u79BB\u4E0A\u6587\u548C\u79BB\u81EA\u5DF1\u7684\u5185\u5BB9\u4E00\u6837\u8FD1\uFF0C\u751A\u81F3\u66F4\u8FD1`);
+  }
+  for (const box of document.querySelectorAll("div,section,ul")) {
+    const style = getComputedStyle(box);
+    if (!/hidden|clip|auto|scroll/.test(style.overflowX)) continue;
+    const outer = box.getBoundingClientRect();
+    if (outer.width < 200 || offscreen(outer)) continue;
+    for (const card of box.querySelectorAll(":scope > *, :scope > * > *")) {
+      const cs = getComputedStyle(card);
+      const r = card.getBoundingClientRect();
+      if (Number.parseFloat(cs.borderTopLeftRadius) < 4 || Number.parseFloat(cs.borderTopWidth) < 1 && cs.boxShadow === "none" || r.width < outer.width * 0.6 || r.height < 40) continue;
+      const left = r.left - outer.left;
+      const right = outer.right - r.right;
+      if (left >= 8 && right <= 1 && right > -40 || right >= 8 && left <= 1 && left > -40) {
+        add("EDGE_FLUSH_CARDS", card, `${Math.round(left)}px on the left, ${Math.round(right)}px on the right`, `\u5DE6\u8FB9\u7559 ${Math.round(left)}px\uFF0C\u53F3\u8FB9\u7559 ${Math.round(right)}px`);
+        break;
+      }
+    }
+  }
+  for (const row of document.querySelectorAll("main *, body > *, body > * > *, header *")) {
+    const style = getComputedStyle(row);
+    if (!/flex|grid/.test(style.display) || row.children.length < 2 || row.children.length > 4) continue;
+    const r = row.getBoundingClientRect();
+    if (r.top > vh * 0.4 || r.width < vw * 0.6) continue;
+    const columns = [...row.children].filter((c) => !/^(?:aside|nav|script|style)$/i.test(c.tagName) && !/sticky|fixed|absolute/.test(getComputedStyle(c).position)).map((c) => {
+      const inner = [...c.querySelectorAll("*")].filter((d) => own2(d) || /^(?:img|video|canvas|svg)$/i.test(d.tagName)).map((d) => d.getBoundingClientRect()).filter((b) => b.height > 0);
+      const box = c.getBoundingClientRect();
+      return { el: c, box, height: inner.length ? Math.max(...inner.map((b) => b.bottom)) - Math.min(...inner.map((b) => b.top)) : 0 };
+    });
+    if (columns.length < 2 || !columns.every((c) => c.height > 0 && c.box.width > vw * 0.2) || columns.some((c, i) => i > 0 && c.box.left < columns[i - 1].box.right - 4)) continue;
+    const tall = columns.reduce((a, b) => b.height > a.height ? b : a);
+    const short = columns.reduce((a, b) => b.height < a.height ? b : a);
+    if (tall.height > vh * 1.4 && short.height < vh && tall.height > short.height * 2) {
+      add("COLUMN_OVERFLOW", tall.el, `one column is ${Math.round(tall.height)}px tall, the other ${Math.round(short.height)}px`, `\u4E00\u680F\u9AD8 ${Math.round(tall.height)}px\uFF0C\u53E6\u4E00\u680F\u53EA\u6709 ${Math.round(short.height)}px`);
+      break;
+    }
+  }
+  let checked = 0;
+  for (const el of shown) {
+    if (checked++ > 400) break;
+    if (chain(el).some((at) => /fixed|sticky/.test(getComputedStyle(at).position)) || getComputedStyle(el).pointerEvents === "none" || moved(el)) continue;
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    const clips = chain(el).slice(1).filter((at) => at !== document.body && at !== document.documentElement && /hidden|clip|auto|scroll/.test(getComputedStyle(at).overflow)).map((at) => at.getBoundingClientRect());
+    const points = linesOf(el).slice(0, 4).flatMap((l) => [0.15, 0.5, 0.85].map((f) => [l.left + (l.right - l.left) * f, (l.top + l.bottom) / 2])).filter(([x, y]) => x > 0 && x < vw && y > 0 && y < vh && clips.every((c) => x >= c.left && x <= c.right && y >= c.top && y <= c.bottom));
+    if (points.length < 3) continue;
+    let blocker;
+    const covered = points.filter(([x, y]) => {
+      for (const top of document.elementsFromPoint(x, y)) {
+        if (top === el || el.contains(top) || top.contains(el)) return false;
+        const cs = getComputedStyle(top);
+        if (chain(top).some((at) => /fixed|sticky/.test(getComputedStyle(at).position))) return false;
+        if (chain(top).some((at) => Number(getComputedStyle(at).opacity) < 0.9)) continue;
+        if (alpha(cs.backgroundColor) >= 0.9 || /^(?:IMG|VIDEO|CANVAS)$/.test(top.tagName)) {
+          blocker = top;
+          return true;
+        }
+      }
+      return false;
+    });
+    if (blocker && covered.length / points.length >= 0.3) {
+      const share = Math.round(covered.length / points.length * 100);
+      const name = `<${blocker.tagName.toLowerCase()}${blocker.classList[0] ? ` class="${blocker.classList[0]}"` : ""}>`;
+      add("TEXT_OCCLUDED", el, `about ${share}% of it is under ${name}`, `\u7EA6 ${share}% \u88AB ${name} \u76D6\u4F4F`);
+    }
+  }
+  scrollTo({ top: 0, behavior: "instant" });
+  return hits;
+}
+var PAGE_TEXT = {
+  SCRIPT_ERROR: { severity: "error", en: "A script failed while the page loaded", zh: "\u9875\u9762\u52A0\u8F7D\u65F6\u811A\u672C\u62A5\u9519", fix: "Fix this error first; it can hide content and break controls.", fixZh: "\u5148\u4FEE\u8FD9\u4E2A\u9519\u8BEF\uFF0C\u5B83\u53EF\u80FD\u8BA9\u5185\u5BB9\u4E0D\u663E\u793A\u3001\u6309\u94AE\u5931\u7075\u3002" },
+  CONTENT_HIDDEN: { severity: "error", en: "Content never becomes visible", zh: "\u5185\u5BB9\u4E00\u76F4\u6CA1\u6709\u663E\u793A\u51FA\u6765", fix: "Show content by default and let JavaScript only animate its entrance.", fixZh: "\u5185\u5BB9\u9ED8\u8BA4\u5C31\u53EF\u89C1\uFF0CJavaScript \u53EA\u8D1F\u8D23\u5165\u573A\u52A8\u753B\u3002" },
+  TEXT_OCCLUDED: { severity: "error", en: "Text is covered by another element", zh: "\u6587\u5B57\u88AB\u522B\u7684\u5143\u7D20\u76D6\u4F4F", fix: "Give the layers room, or move the text above the covering element.", fixZh: "\u7ED9\u4E24\u5C42\u7559\u51FA\u7A7A\u95F4\uFF0C\u6216\u628A\u6587\u5B57\u79FB\u5230\u4E0A\u5C42\u3002" },
+  TEXT_OVERFLOW: { severity: "error", en: "Text runs out of its container", zh: "\u6587\u5B57\u8D85\u51FA\u5BB9\u5668", fix: "Let the text wrap, remove the fixed width, or add a deliberate scroll area.", fixZh: "\u5141\u8BB8\u6362\u884C\uFF0C\u53BB\u6389\u56FA\u5B9A\u5BBD\u5EA6\uFF0C\u6216\u660E\u786E\u505A\u6210\u53EF\u6EDA\u52A8\u533A\u57DF\u3002" },
+  EDGE_FLUSH_CARDS: { severity: "warning", en: "A card touches one side of its container", zh: "\u5361\u7247\u4E00\u4FA7\u8D34\u7740\u5BB9\u5668\u8FB9", fix: "Keep the same inset on both sides.", fixZh: "\u4E24\u4FA7\u7559\u76F8\u540C\u7684\u8FB9\u8DDD\u3002" },
+  COLUMN_OVERFLOW: { severity: "warning", en: "One opening column runs far past the other", zh: "\u9996\u5C4F\u4E00\u680F\u6BD4\u53E6\u4E00\u680F\u957F\u592A\u591A", fix: "Balance the columns, or move the long content below the opening row.", fixZh: "\u5E73\u8861\u4E24\u680F\uFF0C\u6216\u628A\u957F\u5185\u5BB9\u79FB\u5230\u9996\u5C4F\u4E0B\u9762\u3002" },
+  BODY_TEXT_AT_EDGE: { severity: "warning", en: "Body text sits against the screen edge", zh: "\u6B63\u6587\u8D34\u7740\u5C4F\u5E55\u8FB9", fix: "Give the container at least 16px of side padding.", fixZh: "\u5BB9\u5668\u5DE6\u53F3\u81F3\u5C11\u7559 16px\u3002" },
+  LONG_LINES: { severity: "warning", en: "Lines are too long to read comfortably", zh: "\u6BCF\u884C\u592A\u957F\uFF0C\u4E0D\u597D\u8BFB", fix: "Set max-width to 65\u201375ch on text containers (about 35\u201340 characters for Chinese).", fixZh: "\u6587\u5B57\u5BB9\u5668\u8BBE max-width\uFF1A\u82F1\u6587 65\u201375ch\uFF0C\u4E2D\u6587\u7EA6 35\u201340 \u5B57\u3002" },
+  HEADING_RHYTHM: { severity: "warning", en: "Headings do not bind to their own content", zh: "\u6807\u9898\u6CA1\u6709\u548C\u81EA\u5DF1\u7684\u5185\u5BB9\u9760\u5728\u4E00\u8D77", fix: "Make the space above a heading clearly larger than the space below it.", fixZh: "\u6807\u9898\u4E0A\u65B9\u7684\u95F4\u8DDD\u8981\u660E\u663E\u5927\u4E8E\u4E0B\u65B9\u3002" },
+  LAST_LINE_ORPHAN: { severity: "info", en: "The last line holds a single word", zh: "\u6BB5\u843D\u6700\u540E\u4E00\u884C\u53EA\u5269\u4E00\u4E2A\u8BCD", fix: "Add text-wrap: pretty to body text.", fixZh: "\u6B63\u6587\u52A0 text-wrap: pretty\u3002" },
+  UNBALANCED_HEADING: { severity: "info", en: "The heading wraps unevenly", zh: "\u6807\u9898\u6362\u884C\u957F\u77ED\u60AC\u6B8A", fix: "Add text-wrap: balance to headings.", fixZh: "\u6807\u9898\u52A0 text-wrap: balance\u3002" }
+};
+function sourceOf(hit, elements) {
+  const text3 = hit.text.toLowerCase();
+  let best;
+  for (const el of elements) {
+    if (el.tag.toLowerCase() !== hit.tag) continue;
+    let score = 0;
+    if (hit.id) {
+      if (el.elementId === hit.id) score += 100;
+      else if (el.elementId) continue;
+    }
+    if (el.classTokens.length) {
+      const shared = el.classTokens.filter((c) => hit.classes.includes(c)).length;
+      if (shared === 0) continue;
+      score += shared / el.classTokens.length * 40 + Math.min(shared, 8);
+    } else if (hit.classes.length) score -= 5;
+    const own2 = ownText(el).toLowerCase();
+    if (own2.length >= 4) {
+      if (!text3.includes(own2.slice(0, 60))) continue;
+      score += 60;
+    } else if (elementContext(el)?.ownContent.includes("{")) score += 5;
+    if (score >= 25 && (!best || score > best.score)) best = { el, score };
+  }
+  return best?.el;
+}
+function mergePage(audit, files, report) {
+  const elements = report.hits.length ? parseWorkspace(files).elements : [];
+  const seen = /* @__PURE__ */ new Set();
+  const found = [];
+  for (const hit of report.hits) {
+    const text3 = PAGE_TEXT[hit.rule];
+    const el = hit.tag ? sourceOf(hit, elements) : void 0;
+    const at = el ? { file: el.file, line: el.line, col: el.col } : { file: report.url, line: 1, col: 1 };
+    const snippet = hit.tag ? `<${hit.tag}${hit.classes.length ? ` class="${hit.classes.slice(0, 4).join(" ")}"` : ""}> ${hit.text.slice(0, 80)}` : hit.detail;
+    const key2 = `${hit.rule}|${at.file}|${at.line}|${el ? "" : snippet}`;
+    if (seen.has(key2)) continue;
+    seen.add(key2);
+    found.push(
+      craftFinding(hit.rule, text3.severity, at, snippet, {
+        message: `${text3.en}: ${hit.detail}${hit.tag ? ` (<${hit.tag}> "${hit.text.slice(0, 60)}")` : ""}.`,
+        messageZh: `${text3.zh}\uFF1A${hit.detailZh}${hit.tag ? `\uFF08<${hit.tag}>\u201C${hit.text.slice(0, 60)}\u201D\uFF09` : ""}\u3002`,
+        fix: text3.fix,
+        fixZh: text3.fixZh
+      })
+    );
+  }
+  const ignored = ignoredRules(files);
+  const merged = summarize({ ...audit, checkedRules: [...audit.checkedRules, ...PAGE_RULES] }, [...audit.findings, ...found.filter((f) => !ignored(f))]);
+  return { ...merged, page: { url: report.url, viewports: report.viewports } };
+}
+
+// src/browser.ts
+var PageUnavailable = class extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "PageUnavailable";
+  }
+};
+function findBrowser(env2 = process.env, platform = process.platform, exists = import_node_fs13.existsSync) {
+  if (env2.DOMCRAFT_CHROME) return exists(env2.DOMCRAFT_CHROME) ? env2.DOMCRAFT_CHROME : void 0;
+  const candidates = [];
+  if (platform === "darwin") {
+    for (const root of ["/Applications", (0, import_node_path16.join)(env2.HOME ?? "", "Applications")]) {
+      for (const name of ["Google Chrome", "Microsoft Edge", "Chromium", "Brave Browser"]) candidates.push(`${root}/${name}.app/Contents/MacOS/${name}`);
+    }
+  } else if (platform === "win32") {
+    for (const root of [env2.PROGRAMFILES, env2["PROGRAMFILES(X86)"], env2.LOCALAPPDATA]) {
+      if (root) candidates.push(`${root}\\Google\\Chrome\\Application\\chrome.exe`, `${root}\\Microsoft\\Edge\\Application\\msedge.exe`, `${root}\\BraveSoftware\\Brave-Browser\\Application\\brave.exe`);
+    }
+  } else {
+    for (const dir of (env2.PATH ?? "").split(import_node_path16.delimiter)) {
+      for (const name of ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge", "brave-browser"]) if (dir) candidates.push((0, import_node_path16.join)(dir, name));
+    }
+  }
+  return candidates.find(exists);
+}
+var VIEWPORTS = [
+  { width: 1440, height: 900, mobile: false },
+  { width: 390, height: 844, mobile: true }
+];
+var Cdp = class _Cdp {
+  #socket;
+  #next = 1;
+  #pending = /* @__PURE__ */ new Map();
+  onEvent = () => void 0;
+  constructor(socket) {
+    this.#socket = socket;
+    socket.addEventListener("message", (event) => {
+      const message = JSON.parse(String(event.data));
+      if (message.id === void 0) return this.onEvent(message.method ?? "", message.params ?? {});
+      const waiting = this.#pending.get(message.id);
+      this.#pending.delete(message.id);
+      if (message.error) waiting?.reject(new Error(message.error.message));
+      else waiting?.resolve(message.result ?? {});
+    });
+    socket.addEventListener("close", () => {
+      for (const waiting of this.#pending.values()) waiting.reject(new Error("the browser closed"));
+      this.#pending.clear();
+    });
+  }
+  static open(url2) {
+    return new Promise((resolve4, reject) => {
+      const socket = new WebSocket(url2);
+      socket.addEventListener("open", () => resolve4(new _Cdp(socket)));
+      socket.addEventListener("error", () => reject(new PageUnavailable("Could not connect to the local browser.")));
+    });
+  }
+  send(method, params = {}, sessionId) {
+    const id = this.#next++;
+    return new Promise((resolve4, reject) => {
+      this.#pending.set(id, { resolve: resolve4, reject });
+      this.#socket.send(JSON.stringify({ id, method, params, ...sessionId && { sessionId } }));
+    });
+  }
+  close() {
+    this.#socket.close();
+  }
+};
+var within3 = (promise2, ms, message) => {
+  let timer;
+  return Promise.race([promise2, new Promise((_, reject) => timer = setTimeout(() => reject(new PageUnavailable(message)), ms))]).finally(() => clearTimeout(timer));
+};
+function debuggerUrl(child) {
+  return new Promise((resolve4, reject) => {
+    let log = "";
+    child.stderr.on("data", (chunk) => {
+      log += String(chunk);
+      const url2 = /DevTools listening on (ws:\/\/\S+)/.exec(log)?.[1];
+      if (url2) resolve4(url2);
+    });
+    child.once("error", (error62) => reject(new PageUnavailable(`Could not start the local browser: ${error62.message}`)));
+    child.once("exit", () => reject(new PageUnavailable("The local browser exited before it was ready.")));
+  });
+}
+async function inspectPage(rawUrl, options = {}) {
+  let url2;
+  try {
+    url2 = new URL(/^[a-z][\w+.-]*:\/\//i.test(rawUrl) ? rawUrl : `http://${rawUrl}`);
+  } catch {
+    throw new PageUnavailable(`Not a web address: ${rawUrl}`);
+  }
+  if (!/^https?:$/.test(url2.protocol)) throw new PageUnavailable("Page checks open http:// and https:// addresses only.");
+  const browser = options.browser ?? findBrowser();
+  if (!browser) throw new PageUnavailable("Page checks need Chrome, Edge or Chromium on this machine. Install one, or set DOMCRAFT_CHROME to its path.");
+  const timeout = options.timeoutMs ?? 3e4;
+  const profile = (0, import_node_fs13.mkdtempSync)((0, import_node_path16.join)((0, import_node_os7.tmpdir)(), "domcraft-page-"));
+  const child = (0, import_node_child_process3.spawn)(
+    browser,
+    ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-background-networking", "--disable-sync", "--use-mock-keychain", "--password-store=basic", "--mute-audio", "--hide-scrollbars", "about:blank"],
+    { stdio: ["ignore", "ignore", "pipe"], windowsHide: true }
+  );
+  const exited = new Promise((done) => child.once("exit", () => done()));
+  let cdp;
+  try {
+    cdp = await Cdp.open(await within3(debuggerUrl(child), timeout, "The local browser did not start in time."));
+    const hits = [];
+    const errors = /* @__PURE__ */ new Map();
+    for (const viewport of VIEWPORTS) {
+      const { targetId } = await cdp.send("Target.createTarget", { url: "about:blank" });
+      const { sessionId } = await cdp.send("Target.attachToTarget", { targetId, flatten: true });
+      let loaded = () => {
+      };
+      const load = new Promise((done) => loaded = done);
+      cdp.onEvent = (method, params) => {
+        if (method === "Page.loadEventFired") loaded();
+        if (method === "Runtime.exceptionThrown") {
+          const details = params.exceptionDetails;
+          const message = (details.exception?.description ?? details.text ?? "error").split("\n")[0].slice(0, 200);
+          const where = details.url ? ` (${details.url.split(/[?#]/)[0]}:${(details.lineNumber ?? 0) + 1})` : "";
+          errors.set(message, { rule: "SCRIPT_ERROR", tag: "", id: "", classes: [], text: "", detail: message + where, detailZh: message + where });
+        }
+      };
+      await cdp.send("Emulation.setDeviceMetricsOverride", { ...viewport, deviceScaleFactor: 1 }, sessionId);
+      await cdp.send("Page.enable", {}, sessionId);
+      await cdp.send("Runtime.enable", {}, sessionId);
+      const opened = await within3(cdp.send("Page.navigate", { url: url2.href }, sessionId), timeout, `${url2.href} did not respond in time.`);
+      if (opened.errorText) throw new PageUnavailable(`Could not open ${url2.href}: ${String(opened.errorText)}. Is the dev server running?`);
+      await Promise.race([load, new Promise((done) => setTimeout(done, Math.min(timeout, 12e3)))]);
+      await new Promise((done) => setTimeout(done, 800));
+      const result = await within3(
+        cdp.send("Runtime.evaluate", { expression: `(${probePage.toString()})(${viewport.mobile})`, awaitPromise: true, returnByValue: true }, sessionId),
+        timeout,
+        "The page checks did not finish in time."
+      );
+      const failure2 = result.exceptionDetails;
+      if (failure2) throw new PageUnavailable(`The page checks failed: ${failure2.exception?.description?.split("\n")[0] ?? "unknown error"}`);
+      hits.push(...result.result.value ?? []);
+      await cdp.send("Target.closeTarget", { targetId });
+    }
+    return { url: url2.href, viewports: VIEWPORTS.map((v) => `${v.width}\xD7${v.height}`), hits: [...errors.values(), ...hits] };
+  } finally {
+    await cdp?.send("Browser.close").catch(() => void 0);
+    cdp?.close();
+    const force = setTimeout(() => child.kill("SIGKILL"), 3e3);
+    await exited;
+    clearTimeout(force);
+    try {
+      (0, import_node_fs13.rmSync)(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+    } catch {
+    }
+  }
+}
+
+// src/work.ts
+var import_node_fs15 = require("node:fs");
 
 // src/core/design-system.ts
 var DESIGN_SYSTEM_PRESETS = {
@@ -43509,6 +45290,13 @@ function tryFix(finding, audit, lines, extra) {
       break;
     case "OFF_GRID_SPACING":
     case "MOBILE_OVERFLOW_RISK":
+    // 单个属性换一个值就能解决的排版问题
+    case "TIGHT_LEADING":
+    case "CRUSHED_TRACKING":
+    case "WIDE_BODY_TRACKING":
+    case "JUSTIFIED_TEXT":
+    case "TINY_BODY_TEXT":
+    case "UNDERSIZED_UI_TEXT":
       break;
     default:
       return { reason: finding.fix };
@@ -43942,20 +45730,20 @@ var DEMO_BUNDLE = {
 };
 
 // src/core/workspace.ts
-var import_node_fs13 = require("node:fs");
-var import_node_path16 = require("node:path");
+var import_node_fs14 = require("node:fs");
+var import_node_path17 = require("node:path");
 var UI_EXTENSIONS = /* @__PURE__ */ new Set([".html", ".htm", ".jsx", ".tsx", ".vue", ".css", ".scss", ".svelte"]);
 var IGNORED_DIRS = /* @__PURE__ */ new Set(["node_modules", ".git", "dist", "build", ".next", ".nuxt", ".output", "coverage", ".turbo"]);
 var MAX_WORKSPACE_FILES = 120;
 var MAX_FILE_BYTES = 512 * 1024;
 function collectWorkspaceFiles(repoPath, limit = MAX_WORKSPACE_FILES, skipped = []) {
-  if (!repoPath || !(0, import_node_fs13.existsSync)(repoPath)) return [];
+  if (!repoPath || !(0, import_node_fs14.existsSync)(repoPath)) return [];
   const results = [];
   function walk(dir) {
     if (results.length >= limit) return;
     let entries;
     try {
-      entries = (0, import_node_fs13.readdirSync)(dir, { withFileTypes: true });
+      entries = (0, import_node_fs14.readdirSync)(dir, { withFileTypes: true });
     } catch {
       return;
     }
@@ -43964,37 +45752,39 @@ function collectWorkspaceFiles(repoPath, limit = MAX_WORKSPACE_FILES, skipped = 
       if (results.length >= limit) return;
       if (entry2.isDirectory()) {
         if (!IGNORED_DIRS.has(entry2.name) && !entry2.name.startsWith(".")) {
-          walk((0, import_node_path16.join)(dir, entry2.name));
+          walk((0, import_node_path17.join)(dir, entry2.name));
         }
         continue;
       }
       if (!entry2.isFile()) continue;
-      if (!UI_EXTENSIONS.has((0, import_node_path16.extname)(entry2.name).toLowerCase())) continue;
-      const full = (0, import_node_path16.join)(dir, entry2.name);
+      if (!UI_EXTENSIONS.has((0, import_node_path17.extname)(entry2.name).toLowerCase()) && entry2.name.toLowerCase() !== "design.md") continue;
+      const full = (0, import_node_path17.join)(dir, entry2.name);
       try {
-        const st = (0, import_node_fs13.statSync)(full);
+        const st = (0, import_node_fs14.statSync)(full);
         if (st.size > MAX_FILE_BYTES) {
-          skipped.push({ path: (0, import_node_path16.relative)(repoPath, full).replaceAll("\\", "/") || entry2.name, bytes: st.size });
+          skipped.push({ path: (0, import_node_path17.relative)(repoPath, full).replaceAll("\\", "/") || entry2.name, bytes: st.size });
           continue;
         }
         results.push({
-          path: (0, import_node_path16.relative)(repoPath, full).replaceAll("\\", "/") || entry2.name,
-          content: (0, import_node_fs13.readFileSync)(full, "utf8")
+          path: (0, import_node_path17.relative)(repoPath, full).replaceAll("\\", "/") || entry2.name,
+          content: (0, import_node_fs14.readFileSync)(full, "utf8")
         });
       } catch {
       }
     }
   }
   try {
-    const st = (0, import_node_fs13.statSync)(repoPath);
+    const st = (0, import_node_fs14.statSync)(repoPath);
     if (st.isFile()) {
       if (st.size > MAX_FILE_BYTES) {
         skipped.push({ path: repoPath, bytes: st.size });
         return [];
       }
-      return [{ path: repoPath, content: (0, import_node_fs13.readFileSync)(repoPath, "utf8") }];
+      return [{ path: repoPath, content: (0, import_node_fs14.readFileSync)(repoPath, "utf8") }];
     }
     walk(repoPath);
+    const design = (0, import_node_fs14.readdirSync)(repoPath).find((name) => name.toLowerCase() === "design.md");
+    if (design && !results.some((f) => f.path === design) && (0, import_node_fs14.statSync)((0, import_node_path17.join)(repoPath, design)).size <= MAX_FILE_BYTES) results.push({ path: design, content: (0, import_node_fs14.readFileSync)((0, import_node_path17.join)(repoPath, design), "utf8") });
   } catch {
     return [];
   }
@@ -44035,7 +45825,7 @@ var NoSource = class extends Error {
   }
 };
 function repoFiles(repoPath, skipped = []) {
-  if (!(0, import_node_fs14.existsSync)(repoPath)) throw new NoSource(`Path does not exist: ${repoPath}`, "pathMissing", repoPath);
+  if (!(0, import_node_fs15.existsSync)(repoPath)) throw new NoSource(`Path does not exist: ${repoPath}`, "pathMissing", repoPath);
   return collectWorkspaceFiles(repoPath, void 0, skipped);
 }
 var LIMIT_KB = Math.round(MAX_FILE_BYTES / 1024);
@@ -44060,7 +45850,7 @@ function resolveFiles(input2, skipped = []) {
       repoPath
     );
   }
-  if (collected.length === 0) throw new NoSource(`No UI source files (HTML, JSX/TSX, Vue, Svelte, CSS/SCSS) found in ${repoPath}. Pass files or another repoPath.`, "noUiFiles", repoPath);
+  if (collected.every((f) => /\.md$/i.test(f.path))) throw new NoSource(`No UI source files (HTML, JSX/TSX, Vue, Svelte, CSS/SCSS) found in ${repoPath}. Pass files or another repoPath.`, "noUiFiles", repoPath);
   return collected;
 }
 function createDomCraft(account, host) {
@@ -44081,8 +45871,10 @@ function createDomCraft(account, host) {
     // 免费：不看账号，也不等收费服务
     async audit(input2 = {}) {
       const skipped = [];
-      const files = resolveFiles(input2, skipped);
-      const result = auditWorkspace(files);
+      const url2 = input2.url?.trim();
+      const files = url2 && !input2.files?.length && !input2.repoPath?.trim() ? [] : resolveFiles(input2, skipped);
+      const source = auditWorkspace(files);
+      const result = url2 ? mergePage(files.length ? source : { ...source, checkedRules: [] }, files, await inspectPage(url2)) : source;
       const note = skippedNote(skipped);
       if (note) {
         result.skippedFiles = skipped;
@@ -44162,18 +45954,19 @@ function createMcpServer(options = {}) {
     "domcraft_audit",
     {
       title: "Audit UI Craft Score & Anti-AI-Slop Rules",
-      description: "Run DomCraft's 12 deterministic anti-AI-slop & WCAG sRGB contrast rules (AA and AAA reported) across HTML, JSX/TSX, Vue, and CSS files. Returns a 0-100 UI Craft Score, findings with file:line:col, and suggested fixes.",
+      description: "Check frontend source with DomCraft's deterministic rules: AI-slop looks and copy, WCAG sRGB contrast (AA and AAA), typography, accessibility and broken layout, across HTML, JSX/TSX, Vue, Svelte and CSS. 72 rules in all: 57 read the source, 4 compare with DESIGN.md when the project has one, 11 need `url` and check the rendered page. Returns a 0-100 UI Craft Score, findings with file:line:col, and suggested fixes.",
       inputSchema: {
         repoPath: external_exports.string().optional().describe("Absolute path to the workspace/repository to scan"),
-        files: external_exports.array(SourceFileSchema).optional().describe("Optional inline source files to audit directly")
+        files: external_exports.array(SourceFileSchema).optional().describe("Optional inline source files to audit directly"),
+        url: external_exports.string().optional().describe("Optional address of the running page, such as http://localhost:3000. Opens it headless in the Chrome or Edge already on this machine and adds the page rules")
       }
     },
-    async ({ repoPath, files }) => {
+    async ({ repoPath, files, url: url2 }) => {
       try {
-        const result = await service.audit({ repoPath, files });
+        const result = await service.audit({ repoPath, files, url: url2 });
         const lines = [
           result.summary,
-          ...result.findings.slice(0, 15).map((f) => `- [${f.ruleId}] (${f.severity}) ${f.file}:${f.line}:${f.col} \u2014 ${f.message} Fix: ${f.fix}`)
+          ...[...result.findings].sort((a, b) => b.weight - a.weight).slice(0, 20).map((f) => `- [${f.ruleId}] (${f.severity}) ${f.file}:${f.line}:${f.col} \u2014 ${f.message} Fix: ${f.fix}`)
         ];
         return {
           content: [{ type: "text", text: lines.join("\n") }],
@@ -44181,7 +45974,7 @@ function createMcpServer(options = {}) {
         };
       } catch (error62) {
         if (error62 instanceof ProRequired) return refused(hostName());
-        if (error62 instanceof NoSource) return failed(error62.message);
+        if (error62 instanceof NoSource || error62 instanceof PageUnavailable) return failed(error62.message);
         throw error62;
       }
     }
@@ -44207,7 +46000,7 @@ function createMcpServer(options = {}) {
         };
       } catch (error62) {
         if (error62 instanceof ProRequired) return refused(hostName());
-        if (error62 instanceof NoSource) return failed(error62.message);
+        if (error62 instanceof NoSource || error62 instanceof PageUnavailable) return failed(error62.message);
         throw error62;
       }
     }
@@ -44233,7 +46026,7 @@ function createMcpServer(options = {}) {
         };
       } catch (error62) {
         if (error62 instanceof ProRequired) return refused(hostName());
-        if (error62 instanceof NoSource) return failed(error62.message);
+        if (error62 instanceof NoSource || error62 instanceof PageUnavailable) return failed(error62.message);
         throw error62;
       }
     }
@@ -44260,7 +46053,7 @@ function createMcpServer(options = {}) {
         };
       } catch (error62) {
         if (error62 instanceof ProRequired) return refused(hostName());
-        if (error62 instanceof NoSource) return failed(error62.message);
+        if (error62 instanceof NoSource || error62 instanceof PageUnavailable) return failed(error62.message);
         throw error62;
       }
     }
@@ -44286,9 +46079,9 @@ function createMcpServer(options = {}) {
 }
 
 // src/server.ts
-var import_node_fs15 = require("node:fs");
+var import_node_fs16 = require("node:fs");
 var import_node_http = require("node:http");
-var import_node_path17 = require("node:path");
+var import_node_path18 = require("node:path");
 var PAGE_FILES = {
   "/": ["index.html", "text/html; charset=utf-8"],
   "/main.js": ["main.js", "text/javascript; charset=utf-8"],
@@ -44335,7 +46128,7 @@ async function readJson(req) {
 function completedCounter(file2) {
   const read = () => {
     try {
-      return Math.max(0, Number.parseInt((0, import_node_fs15.readFileSync)(file2, "utf8"), 10) || 0);
+      return Math.max(0, Number.parseInt((0, import_node_fs16.readFileSync)(file2, "utf8"), 10) || 0);
     } catch {
       return 0;
     }
@@ -44344,8 +46137,8 @@ function completedCounter(file2) {
     read,
     add() {
       try {
-        (0, import_node_fs15.mkdirSync)((0, import_node_path17.dirname)(file2), { recursive: true });
-        (0, import_node_fs15.writeFileSync)(file2, String(read() + 1));
+        (0, import_node_fs16.mkdirSync)((0, import_node_path18.dirname)(file2), { recursive: true });
+        (0, import_node_fs16.writeFileSync)(file2, String(read() + 1));
       } catch {
       }
     }
@@ -44362,7 +46155,7 @@ async function startServer(options) {
   const product = options.product ?? PRODUCT;
   const account = options.account;
   const domcraft = createDomCraft(account, options.host ?? "browser");
-  const completed = completedCounter((0, import_node_path17.join)(productHome(product), "completed"));
+  const completed = completedCounter((0, import_node_path18.join)(productHome(product), "completed"));
   const fallbackRepo = options.defaultRepoPath ?? "";
   const accountRoutes = account ? createAccountRoutes({
     resolve: (request) => account.bind(request.host, request.account),
@@ -44412,7 +46205,7 @@ async function startServer(options) {
           const repoPath = typeof body.repoPath === "string" && body.repoPath.trim() ? body.repoPath.trim() : fallbackRepo || void 0;
           try {
             if (path === "/api/audit") {
-              const result = await domcraft.audit({ files, repoPath });
+              const result = await domcraft.audit({ files, repoPath, ...typeof body.url === "string" && body.url.trim() && { url: body.url.trim() } });
               return sendJson(res, 200, result);
             }
             if (path === "/api/locate") {
@@ -44444,6 +46237,7 @@ async function startServer(options) {
             if (error62 instanceof ProRequired) {
               return sendJson(res, 402, { error: "proRequired" });
             }
+            if (error62 instanceof PageUnavailable) return sendJson(res, 400, { error: error62.message, code: "pageUnavailable", detail: error62.message });
             if (error62 instanceof NoSource) return sendJson(res, 400, { error: error62.message, code: error62.code, detail: error62.detail });
             throw error62;
           }
@@ -44452,10 +46246,10 @@ async function startServer(options) {
       }
       const page = req.method === "GET" ? PAGE_FILES[path] : void 0;
       if (page) {
-        const file2 = (0, import_node_path17.resolve)(options.webDir, page[0]);
-        if (file2.startsWith((0, import_node_path17.resolve)(options.webDir)) && (0, import_node_fs15.existsSync)(file2)) {
+        const file2 = (0, import_node_path18.resolve)(options.webDir, page[0]);
+        if (file2.startsWith((0, import_node_path18.resolve)(options.webDir)) && (0, import_node_fs16.existsSync)(file2)) {
           res.writeHead(200, { "content-type": page[1], "cache-control": "no-store" });
-          return void res.end((0, import_node_fs15.readFileSync)(file2));
+          return void res.end((0, import_node_fs16.readFileSync)(file2));
         }
       }
       sendJson(res, 404, { error: "not found" });
@@ -44485,7 +46279,9 @@ var HELP = `${PRODUCT.name} ${PRODUCT.version} \u2014 AI Slop UI Linter & WCAG C
 Usage: ${PRODUCT.slug} <mcp|serve|audit|locate|design-md|install|uninstall|version>
   mcp                           run as an MCP server on stdio
   serve [--port N] [--open]     start the local Visual UI Studio on 127.0.0.1
-  audit [--repo path] [--json]  run 12-rule anti-AI-slop & WCAG contrast audit
+  audit [--repo path] [--json]  check source files for AI slop, WCAG contrast and readability
+  audit --url http://localhost:3000 [--repo path]
+                                also open the page in local Chrome/Edge and check the rendered layout
   locate <query> [--repo path]  locate element/selector to file:line:col
   design-md [--preset id]       generate DESIGN.md & :root CSS variables
   install [--hosts a,b]         install into hosts on this machine (${HOST_IDS2.join(", ")})
@@ -44493,21 +46289,21 @@ Usage: ${PRODUCT.slug} <mcp|serve|audit|locate|design-md|install|uninstall|versi
   version                       print version
 `;
 function programDir() {
-  const entry2 = process.argv[1] ? (0, import_node_fs16.realpathSync)(process.argv[1]) : "";
-  if (entry2.endsWith(`${PRODUCT.slug}.cjs`)) return (0, import_node_path18.dirname)(entry2);
-  return (0, import_node_path18.join)((0, import_node_path18.dirname)(entry2), "..", "dist", "bin");
+  const entry2 = process.argv[1] ? (0, import_node_fs17.realpathSync)(process.argv[1]) : "";
+  if (entry2.endsWith(`${PRODUCT.slug}.cjs`)) return (0, import_node_path19.dirname)(entry2);
+  return (0, import_node_path19.join)((0, import_node_path19.dirname)(entry2), "..", "dist", "bin");
 }
 function webDir() {
-  const beside = (0, import_node_path18.join)(programDir(), "web");
-  if ((0, import_node_fs16.existsSync)((0, import_node_path18.join)(beside, "index.html"))) return beside;
-  const built = (0, import_node_path18.join)(programDir(), "..", "dist", "bin", "web");
-  if ((0, import_node_fs16.existsSync)((0, import_node_path18.join)(built, "index.html"))) return built;
+  const beside = (0, import_node_path19.join)(programDir(), "web");
+  if ((0, import_node_fs17.existsSync)((0, import_node_path19.join)(beside, "index.html"))) return beside;
+  const built = (0, import_node_path19.join)(programDir(), "..", "dist", "bin", "web");
+  if ((0, import_node_fs17.existsSync)((0, import_node_path19.join)(built, "index.html"))) return built;
   return beside;
 }
 function openInBrowser(url2) {
   if (process.env[`${PRODUCT.envPrefix}_NO_BROWSER`] === "1" || !/^https?:\/\//.test(url2)) return;
   const [command, args] = process.platform === "darwin" ? ["open", [url2]] : process.platform === "win32" ? ["rundll32", ["url.dll,FileProtocolHandler", url2]] : ["xdg-open", [url2]];
-  (0, import_node_child_process3.spawn)(command, args, { stdio: "ignore", detached: true }).on("error", () => void 0).unref();
+  (0, import_node_child_process4.spawn)(command, args, { stdio: "ignore", detached: true }).on("error", () => void 0).unref();
 }
 function printSteps(steps2) {
   for (const step of steps2) {
@@ -44522,6 +46318,7 @@ async function runCli(argv = process.argv.slice(2), machine = thisMachine()) {
     strict: false,
     options: {
       repo: { type: "string" },
+      url: { type: "string" },
       hosts: { type: "string" },
       host: { type: "string" },
       preset: { type: "string" },
@@ -44593,7 +46390,8 @@ async function runCli(argv = process.argv.slice(2), machine = thisMachine()) {
     }
     if (command === "audit") {
       const repoPath = typeof values.repo === "string" ? values.repo : process.cwd();
-      const result = await service.audit({ repoPath });
+      const url2 = typeof values.url === "string" ? values.url : void 0;
+      const result = await service.audit(url2 && typeof values.repo !== "string" ? { url: url2 } : { repoPath, url: url2 });
       if (values.json) process.stdout.write(JSON.stringify(result, null, 2) + "\n");
       else process.stdout.write(`${result.summary}
 `);
