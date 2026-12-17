@@ -37,4 +37,4 @@ This package contains written guidelines only: no checker, no scripts. Judge the
 
 ## Documentation & Visual Studio
 
-Full documentation, interactive WCAG contrast studio, and IDE integrations: https://zhiyuanv.com/domcraft.html and https://github.com/gifts1912/DomCraft.
+Full documentation, interactive WCAG contrast studio, and IDE integrations: https://zhiyuanv.com/domcraft.html and https://github.com/gifts1912/frontend-ui-design-linter-domcraft.

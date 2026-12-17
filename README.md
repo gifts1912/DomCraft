@@ -35,11 +35,11 @@ Install **AI Slop UI Linter & WCAG Contrast · DomCraft** (`inkmap.domcraft-vsco
 
 ### ChatGPT & OpenAI Codex (Universal Agent Plugin & GitHub Marketplace)
 
-- **ChatGPT Web & Desktop (`chatgpt.com/plugins`)**: Download `domcraft-chatgpt-plugin.zip` from [GitHub Releases](https://github.com/gifts1912/DomCraft/releases/latest) and click **Add → Upload plugin archive**.
+- **ChatGPT Web & Desktop (`chatgpt.com/plugins`)**: Download `domcraft-chatgpt-plugin.zip` from [GitHub Releases](https://github.com/gifts1912/frontend-ui-design-linter-domcraft/releases/latest) and click **Add → Upload plugin archive**.
 - **Codex CLI & Enterprise GitHub Marketplace**:
 
 ```bash
-codex plugin marketplace add gifts1912/DomCraft
+codex plugin marketplace add gifts1912/frontend-ui-design-linter-domcraft
 ```
 
 ## Features
@@ -111,5 +111,5 @@ DomCraft Pro is a one-time purchase with lifetime access: **¥19.9** in mainland
 ## Links
 
 - Homepage: https://zhiyuanv.com/domcraft.html
-- Issues & Support: https://github.com/gifts1912/DomCraft/issues
+- Issues & Support: https://github.com/gifts1912/frontend-ui-design-linter-domcraft/issues
 - Privacy Policy: https://zhiyuanv.com/software.html#domcraft-privacy

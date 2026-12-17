@@ -11,4 +11,4 @@ UI design guidelines for Claude. When you ask Claude to review or polish a web p
 
 This is a guidelines-only package with no scripts or background services. Claude applies the rules by reading your code. The automated checker (72 rules, source locator, visual Studio) is the separate DomCraft app: https://zhiyuanv.com/domcraft.html
 
-Source and support: https://github.com/gifts1912/DomCraft
+Source and support: https://github.com/gifts1912/frontend-ui-design-linter-domcraft

@@ -9,7 +9,7 @@
       "name": "domcraft",
       "source": "./packages/claude-plugin",
       "description": "UI design guidelines for Claude: 17 craft rules against AI slop UI (purple gradients, neon glow, off-grid spacing), WCAG contrast targets, readable text and 10 design system styles. Guidelines only; the automated checker is a separate DomCraft app.",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "author": {
         "name": "Zhiyuan Vision",
         "email": "contact@zhiyuanv.com",
@@ -18,7 +18,7 @@
       "license": "SEE LICENSE IN LICENSE.md",
       "category": "development",
       "homepage": "https://zhiyuanv.com/domcraft.html",
-      "repository": "https://github.com/gifts1912/DomCraft",
+      "repository": "https://github.com/gifts1912/frontend-ui-design-linter-domcraft",
       "keywords": [
         "ai slop ui",
         "ui linter",
@@ -71,7 +71,7 @@
     }
   ],
   "metadata": {
-    "version": "0.3.2",
+    "version": "0.3.3",
     "description": "UI design guidelines for Claude: 17 craft rules against AI slop UI (purple gradients, neon glow, off-grid spacing), WCAG contrast targets, readable text and 10 design system styles. Guidelines only; the automated checker is a separate DomCraft app."
   }
 }

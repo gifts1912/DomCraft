@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3 (2026-12-17)
+
+- The public repository is now `gifts1912/frontend-ui-design-linter-domcraft`. The old address redirects; installs and settings stay as they are.
+
 ## 0.3.2 (2026-12-17)
 
 - Fixed: the DomCraft panel did not open in newer DeepSeek Harness versions (0.3.0 and its previews).
