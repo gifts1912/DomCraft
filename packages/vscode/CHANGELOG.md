@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.5 (2026-12-18)
+
+- In DeepSeek Harness, after your third audit DomCraft asks once whether you'd star it on GitHub. "Later" asks again after five more audits; once you've clicked through, it never asks again.
+
 ## 0.3.4 (2026-12-17)
 
 - Fixed: in VS Code, links in the panel (the website, buying, other tools) did nothing. They now open in your browser after VS Code asks once.
