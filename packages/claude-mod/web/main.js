@@ -4264,6 +4264,9 @@ var purchaseAllowed = (host) => !NO_PURCHASE_HOSTS.has(key(host));
 var adsAllowed = (host) => !NO_ADS_HOSTS.has(key(host));
 var planPage = (locale) => locale === "zh" ? "https://www.zhiyuanv.com/domcraft.html" : "https://www.zhiyuanv.com/en/domcraft.html";
 
+// packages/harness/src/shared.ts
+var auditDoneMessage = "domcraft:audit-done";
+
 // web/page.ts
 var PAGE_TEXT = {
   zh: {
@@ -4744,6 +4747,9 @@ async function mountPage() {
     if (res) {
       leaveDemo();
       renderAudit(res);
+      if (new URLSearchParams(window.location.search).get("host") === "deepseek-harness" && window.parent !== window) {
+        window.parent.postMessage({ type: auditDoneMessage }, "*");
+      }
     }
   };
   const onLocate = async () => {
