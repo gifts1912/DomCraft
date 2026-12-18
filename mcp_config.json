@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "domcraft-mcp@0.3.3",
+        "domcraft-mcp@0.3.4",
         "mcp"
       ]
     }

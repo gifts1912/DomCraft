@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.4 (2026-12-17)
+
+- Fixed: in VS Code, links in the panel (the website, buying, other tools) did nothing. They now open in your browser after VS Code asks once.
+- People without a license could not see suggestions of other tools after the trial; checking stays free.
+
 ## 0.3.3 (2026-12-17)
 
 - The public repository is now `gifts1912/frontend-ui-design-linter-domcraft`. The old address redirects; installs and settings stay as they are.

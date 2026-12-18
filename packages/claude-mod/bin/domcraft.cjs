@@ -8672,6 +8672,8 @@ function eligible(item, pick2) {
     return false;
   if (item.placements && (!pick2.placement || !item.placements.includes(pick2.placement)))
     return false;
+  if (pick2.explicitPlacement && !item.placements)
+    return false;
   if (item.forms && !item.forms.includes(pick2.form))
     return false;
   if (item.startsAt && Date.parse(item.startsAt) > now)
@@ -8734,6 +8736,14 @@ function pickPromoDecision(pick2) {
   }
   return { item: withVariant(chosen, void 0, pick2.placement) };
 }
+var PROMO_TOOLS_PLACEMENT = "tools_menu";
+function pickPromoTools(pick2) {
+  const { state, now } = pick2;
+  if (state.disabled)
+    return [];
+  const apps = /* @__PURE__ */ new Set();
+  return pick2.items.filter((item) => item.placements?.includes(PROMO_TOOLS_PLACEMENT) && item.app !== pick2.self && !pick2.isInstalled(item.app) && !state.apps?.[item.app] && !(item.startsAt && Date.parse(item.startsAt) > now) && !(item.endsAt && Date.parse(item.endsAt) <= now)).sort((a2, b2) => (b2.priority ?? 0) - (a2.priority ?? 0)).filter((item) => !apps.has(item.app) && apps.add(item.app)).slice(0, 5).map((item) => withVariant(item, void 0, PROMO_TOOLS_PLACEMENT));
+}
 function applyPromoEvent(state, id, event, form, now, app) {
   const seen = state.items[id] ?? { shows: 0 };
   switch (event) {
@@ -8777,7 +8787,7 @@ var GENERATED_PRODUCTS = [
   { id: "inkmap", name: "Inkmap", homeDir: ".inkmap" },
   { id: "invosift", name: "InvoSift", homeDir: ".invosift" },
   { id: "keepfix", name: "KeepFix", homeDir: ".keepfix" },
-  { id: "noterecall", name: "NoteRecall", homeDir: ".noterecall" },
+  { id: "noterecall", name: "NoteHandoff", homeDir: ".noterecall" },
   { id: "pactpulse", name: "PactPulse", homeDir: ".pactpulse" },
   { id: "payslice", name: "PaySlice", homeDir: ".payslice" },
   { id: "plaintone", name: "PlainTone", homeDir: ".plaintone" },
@@ -10936,7 +10946,28 @@ function createPromoKit(config3) {
     const id = env2("PROMO_PREVIEW");
     return id ? items.find((item) => item.id === id) : void 0;
   }
+  async function current(request) {
+    const file2 = env2("PROMO_MANIFEST_FILE");
+    return file2 ? parsePromoManifest(readJson2(file2)) : manifest(request, request.origin);
+  }
   return {
+    async tools(request) {
+      try {
+        origin = request.origin ?? origin;
+        host = request.host ?? host;
+        tier = request.tier;
+        const state = readState();
+        if (state.disabled)
+          return [];
+        const live = await current({ ...request, completed: 0 });
+        const items = pickPromoTools({ items: live?.items ?? [], state, self: config3.app, isInstalled, now: Date.now() }).map(withoutPicture);
+        for (const item of items)
+          picked.set(item.id, { item, form: request.form });
+        return items;
+      } catch {
+        return [];
+      }
+    },
     async next(request) {
       try {
         origin = request.origin ?? origin;
@@ -10946,8 +10977,7 @@ function createPromoKit(config3) {
         if (state.disabled)
           return void 0;
         const debug = env2("PROMO_DEBUG") === "1";
-        const manifestFile2 = env2("PROMO_MANIFEST_FILE");
-        const live = manifestFile2 ? parsePromoManifest(readJson2(manifestFile2)) : await manifest(request, request.origin);
+        const live = await current(request);
         const fallback = typeof config3.fallback === "function" ? config3.fallback(request.locale) : config3.fallback ?? [];
         const items = live ? live.items : sanitizePromoItems(fallback);
         const rules = live?.rules ?? PROMO_RULES;
@@ -10966,6 +10996,7 @@ function createPromoKit(config3) {
           form: request.form,
           tier: request.tier,
           placement: request.placement,
+          explicitPlacement: request.explicitPlacement,
           completed: debug ? 1e6 : request.completed,
           shownThisSession,
           self: config3.app,
@@ -11388,7 +11419,7 @@ var FEEDBACK_CATEGORIES = /* @__PURE__ */ new Set(["bug", "feature", "billing", 
 var PROMO_EVENTS = /* @__PURE__ */ new Set(["shown", "clicked", "dismissed", "dismissed_app", "opted_out"]);
 var GET_PATHS = /* @__PURE__ */ new Set(["state", "events", "feedback", "feedback-thread"]);
 var POST_PATHS = /* @__PURE__ */ new Set(["checkout", "order-pro", "phone-send", "phone-verify", "signout", "subscription-cancel", "refund-order", "track", "feedback", "feedback-reply", "review-open"]);
-var PROMO_PATHS = /* @__PURE__ */ new Set(["promo", "promo-event", "promo-off"]);
+var PROMO_PATHS = /* @__PURE__ */ new Set(["promo", "promo-tools", "promo-event", "promo-off"]);
 var Refusal = class extends Error {
   status;
   body;
@@ -11687,7 +11718,7 @@ data: ${JSON.stringify(shown)}
         if (promo.enabled && !await promo.enabled(binding, request))
           return { item: null };
         const state = await present(await binding.service.state(), binding, request);
-        if (!hasAccess(state))
+        if (!hasAccess(state) && !await promo.allowed?.(binding, request))
           return { item: null };
         const item = await promo.kit.next({
           form: binding.account === "restore" ? "inline" : formOf(body.form),
@@ -11699,6 +11730,20 @@ data: ${JSON.stringify(shown)}
           origin: promo.origin()
         });
         return { item: item ?? null };
+      }
+      case "promo-tools": {
+        if (!binding.service || promo.enabled && !await promo.enabled(binding, request))
+          return { tools: [] };
+        const state = await present(await binding.service.state(), binding, request);
+        return {
+          tools: await promo.kit.tools({
+            form: "inline",
+            tier: state.pro && !state.trial ? "pro" : "trial",
+            locale: promo.locale(),
+            host: binding.host,
+            origin: promo.origin()
+          })
+        };
       }
       case "promo-event": {
         const id = text2(body.id);
@@ -11886,7 +11931,7 @@ var import_node_path16 = require("node:path");
 // package.json
 var package_default = {
   name: "domcraft",
-  version: "0.3.3",
+  version: "0.3.4",
   private: true,
   type: "module",
   description: "AI slop UI linter & WCAG contrast: audit HTML, JSX, Vue and CSS with 72 local rules (purple gradients, neon glow, off-grid spacing), get contrast fixes, locate elements to file:line, apply 10 design system presets. No LLM calls.",
@@ -12017,6 +12062,8 @@ function createAccount(product = PRODUCT) {
         origin,
         locale: kit.detectOsLocale,
         completed,
+        // 检查自己的代码是免费的，没付费的人不是被挡在付费墙外的人，一样可以看到推荐
+        allowed: () => true,
         enabled(binding) {
           asked = binding.service;
           return adsAllowed(binding.host);
